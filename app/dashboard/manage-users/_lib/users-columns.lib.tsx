@@ -1,12 +1,12 @@
 "use client";
 
-import { ColumnDef } from "@tanstack/react-table";
-import {
-  ChevronUp,
-  ChevronDown,
-  MoreHorizontal,
-} from "lucide-react";
+import type {
+  ColumnDef,
+  SortingFn,
+} from "@tanstack/react-table";
+import { MoreHorizontal } from "lucide-react";
 
+import DataTableColumnHeader from "@/components/data-table-column-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -22,6 +22,7 @@ import {
   JUDGE,
   JUDGE_AND_MENTOR,
   PARTICIPANT,
+  TSHIRT_SIZES,
   WAITLISTED,
 } from "@/constants";
 import { UseConfirmDeleteDialogReturn } from "@/hooks";
@@ -30,6 +31,21 @@ import {
   getTimeFromMilliseconds,
 } from "@/lib";
 import type { User } from "@/types";
+
+import {
+  NO_DIETARY_RESTRICTION,
+  NO_OTHER_DIETARY_RESTRICTION_VALUES,
+  USERS_COLUMN_LABELS,
+} from "../constants";
+
+/** Sort T-shirt sizes from smallest to largest (the order in `TSHIRT_SIZES`). */
+const sortByTShirtSize: SortingFn<User> = (
+  rowA,
+  rowB,
+  columnId
+) =>
+  TSHIRT_SIZES.indexOf(rowA.getValue<string>(columnId)) -
+  TSHIRT_SIZES.indexOf(rowB.getValue<string>(columnId));
 
 /**
  * Get users table columns based on role.
@@ -77,25 +93,13 @@ export const getUsersColumns = (
     },
     {
       accessorKey: "first_name",
-      header: ({ column }) => {
-        return (
-          <Button
-            variant="ghost"
-            onClick={() =>
-              column.toggleSorting(
-                column.getIsSorted() === "asc"
-              )
-            }
-          >
-            First Name
-            {column.getIsSorted() === "asc" ? (
-              <ChevronUp />
-            ) : (
-              <ChevronDown />
-            )}
-          </Button>
-        );
-      },
+      sortingFn: "alphanumeric",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.first_name}
+        />
+      ),
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">
@@ -103,29 +107,16 @@ export const getUsersColumns = (
           </div>
         );
       },
-      enableHiding: false,
     },
     {
       accessorKey: "last_name",
-      header: ({ column }) => {
-        return (
-          <Button
-            variant="ghost"
-            onClick={() =>
-              column.toggleSorting(
-                column.getIsSorted() === "asc"
-              )
-            }
-          >
-            Last Name
-            {column.getIsSorted() === "asc" ? (
-              <ChevronUp />
-            ) : (
-              <ChevronDown />
-            )}
-          </Button>
-        );
-      },
+      sortingFn: "alphanumeric",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.last_name}
+        />
+      ),
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">
@@ -133,11 +124,16 @@ export const getUsersColumns = (
           </div>
         );
       },
-      enableHiding: false,
     },
     {
       accessorKey: "email",
-      header: "Email",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.email}
+        />
+      ),
+      sortingFn: "alphanumeric",
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">
@@ -145,7 +141,6 @@ export const getUsersColumns = (
           </div>
         );
       },
-      enableHiding: false,
     },
   ];
 
@@ -154,8 +149,20 @@ export const getUsersColumns = (
 
   if (role === PARTICIPANT || role === WAITLISTED) {
     roleSpecificColumns.push({
-      accessorKey: "github_username",
-      header: "GitHub Username",
+      id: "github_username",
+      // Empty usernames sort as undefined, so they stay at the end.
+      accessorFn: (user) =>
+        ("github_username" in user &&
+          user.github_username) ||
+        undefined,
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.github_username}
+        />
+      ),
+      sortingFn: "alphanumeric",
+      sortUndefined: "last",
       cell: ({ row }) => {
         const user = row.original;
         if (
@@ -170,13 +177,18 @@ export const getUsersColumns = (
         }
         return null;
       },
-      enableHiding: false,
     });
   } else if (role === JUDGE || role === JUDGE_AND_MENTOR) {
     roleSpecificColumns.push(
       {
         accessorKey: "affiliated_company",
-        header: "Affiliated Company",
+        header: ({ column }) => (
+          <DataTableColumnHeader
+            column={column}
+            title={USERS_COLUMN_LABELS.affiliated_company}
+          />
+        ),
+        sortingFn: "alphanumeric",
         cell: ({ row }) => {
           const user = row.original;
           if (
@@ -191,11 +203,16 @@ export const getUsersColumns = (
           }
           return null;
         },
-        enableHiding: false,
       },
       {
         accessorKey: "modality",
-        header: "Modality",
+        header: ({ column }) => (
+          <DataTableColumnHeader
+            column={column}
+            title={USERS_COLUMN_LABELS.modality}
+          />
+        ),
+        sortingFn: "alphanumeric",
         cell: ({ row }) => {
           const user = row.original;
           if (
@@ -210,13 +227,26 @@ export const getUsersColumns = (
           }
           return null;
         },
-        enableHiding: false,
       },
       ...(role === JUDGE_AND_MENTOR
         ? [
             {
-              accessorKey: "mentoring_timeslot",
-              header: "Mentoring Timeslot",
+              id: "mentoring_timeslot",
+              // No timeslot sorts as undefined, so it stays at the end.
+              accessorFn: (user: User) =>
+                ("mentoring_timeslot" in user &&
+                  user.mentoring_timeslot) ||
+                undefined,
+              header: ({ column }) => (
+                <DataTableColumnHeader
+                  column={column}
+                  title={
+                    USERS_COLUMN_LABELS.mentoring_timeslot
+                  }
+                />
+              ),
+              sortingFn: "alphanumeric",
+              sortUndefined: "last",
               cell: ({
                 row,
               }: {
@@ -239,26 +269,17 @@ export const getUsersColumns = (
     );
 
     roleSpecificMetadataColumns.push({
-      accessorKey: "updated_at",
-      header: ({ column }) => {
-        return (
-          <Button
-            variant="ghost"
-            onClick={() =>
-              column.toggleSorting(
-                column.getIsSorted() === "asc"
-              )
-            }
-          >
-            Onboarded
-            {column.getIsSorted() === "asc" ? (
-              <ChevronUp />
-            ) : (
-              <ChevronDown />
-            )}
-          </Button>
-        );
-      },
+      id: "onboarded",
+      // Sort by the Yes/No value that the cell shows: No = 0, Yes = 1.
+      accessorFn: (user) =>
+        "onboarded" in user && user.onboarded ? 1 : 0,
+      sortingFn: "basic",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.onboarded}
+        />
+      ),
       cell: ({ row }) => {
         const user = row.original;
         if (
@@ -289,14 +310,32 @@ export const getUsersColumns = (
           <div className="text-left text-muted-foreground">{`${getDateFromMilliseconds(row.original.updated_at)}, ${getTimeFromMilliseconds(row.original.updated_at)}`}</div>
         );
       },
-      enableHiding: false,
     });
   }
 
   const eventPlanningColumns: ColumnDef<User>[] = [
     {
-      accessorKey: "dietary_restrictions",
-      header: "Dietary Restrictions",
+      id: "dietary_restrictions",
+      // Sort without the "None" option. A user with no other option sorts as undefined, so
+      // the user stays at the end.
+      accessorFn: (user) => {
+        const restrictions =
+          user.dietary_restrictions.filter(
+            (restriction) =>
+              restriction !== NO_DIETARY_RESTRICTION
+          );
+        return restrictions.length > 0
+          ? restrictions.join(", ")
+          : undefined;
+      },
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.dietary_restrictions}
+        />
+      ),
+      sortingFn: "alphanumeric",
+      sortUndefined: "last",
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">
@@ -308,8 +347,29 @@ export const getUsersColumns = (
       },
     },
     {
-      accessorKey: "other_dietary_restrictions",
-      header: "Other Dietary Restrictions",
+      id: "other_dietary_restrictions",
+      // A blank box or a typed "None", "N/A", or "NA" sorts as undefined, so the user stays
+      // at the end.
+      accessorFn: (user) => {
+        const value =
+          user.other_dietary_restrictions.trim();
+        return value === "" ||
+          NO_OTHER_DIETARY_RESTRICTION_VALUES.includes(
+            value.toLowerCase()
+          )
+          ? undefined
+          : value;
+      },
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={
+            USERS_COLUMN_LABELS.other_dietary_restrictions
+          }
+        />
+      ),
+      sortingFn: "alphanumeric",
+      sortUndefined: "last",
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">
@@ -321,7 +381,13 @@ export const getUsersColumns = (
     },
     {
       accessorKey: "tshirt_size",
-      header: "T-Shirt Size",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.tshirt_size}
+        />
+      ),
+      sortingFn: sortByTShirtSize,
       cell: ({ row }) => {
         return (
           <Badge variant="secondary">
@@ -329,38 +395,24 @@ export const getUsersColumns = (
           </Badge>
         );
       },
-      enableHiding: false,
     },
   ];
 
   const metadataColumns: ColumnDef<User>[] = [
     {
       accessorKey: "created_at",
-      header: ({ column }) => {
-        return (
-          <Button
-            variant="ghost"
-            onClick={() =>
-              column.toggleSorting(
-                column.getIsSorted() === "asc"
-              )
-            }
-          >
-            Joined At
-            {column.getIsSorted() === "asc" ? (
-              <ChevronUp />
-            ) : (
-              <ChevronDown />
-            )}
-          </Button>
-        );
-      },
+      sortingFn: "basic",
+      header: ({ column }) => (
+        <DataTableColumnHeader
+          column={column}
+          title={USERS_COLUMN_LABELS.created_at}
+        />
+      ),
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">{`${getDateFromMilliseconds(row.original.created_at)}, ${getTimeFromMilliseconds(row.original.created_at)}`}</div>
         );
       },
-      enableHiding: false,
     },
   ];
 

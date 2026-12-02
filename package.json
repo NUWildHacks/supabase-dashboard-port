@@ -11,7 +11,8 @@
     "format:check": "prettier --check .",
     "lint": "eslint",
     "lint:fix": "eslint --fix .",
-    "push-events": "node scripts/push-events.mjs"
+    "push-events": "node scripts/push-events.mjs",
+    "push-migrations": "node scripts/push-migrations.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

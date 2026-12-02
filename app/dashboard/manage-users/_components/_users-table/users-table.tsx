@@ -41,6 +41,10 @@ import {
   usePromoteUsersDialog,
   useUsersTable,
 } from "../../_hooks";
+import {
+  USERS_COLUMN_LABELS,
+  type UsersColumnId,
+} from "../../constants";
 
 type UsersTableProps = {
   userId: User["id"];
@@ -63,7 +67,7 @@ const UsersTable = ({
 
   const {
     role,
-    setRole,
+    handleRoleChange,
     search,
     setSearch,
     table,
@@ -71,6 +75,8 @@ const UsersTable = ({
     selectedUserIds,
     usersColumns,
     handleDownloadCSV,
+    canClearFilters,
+    handleClearFilters,
   } = useUsersTable(users, handleOpenConfirmDeleteDialog);
 
   // Unselect only the promoted users, so other selected users stay selected.
@@ -99,7 +105,7 @@ const UsersTable = ({
               <Select
                 value={role}
                 onValueChange={(value) =>
-                  setRole(value as User["role"])
+                  handleRoleChange(value as User["role"])
                 }
               >
                 <SelectTrigger
@@ -177,26 +183,37 @@ const UsersTable = ({
                           column.toggleVisibility(!!value)
                         }
                       >
-                        {column.columnDef.header?.toString()}
+                        {USERS_COLUMN_LABELS[
+                          column.id as UsersColumnId
+                        ] ?? column.id}
                       </DropdownMenuCheckboxItem>
                     );
                   })}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-          <InputGroup className="md:max-w-[350px] min-w-[200px] w-full">
-            <InputGroupInput
-              id="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search users..."
-              className="truncate"
-              aria-label="Search users"
-            />
-            <InputGroupAddon>
-              <SearchIcon />
-            </InputGroupAddon>
-          </InputGroup>
+          <div className="flex w-full md:w-auto gap-4">
+            <Button
+              variant="outline"
+              onClick={handleClearFilters}
+              disabled={!canClearFilters}
+            >
+              Clear filters
+            </Button>
+            <InputGroup className="md:max-w-[350px] min-w-[200px] w-full">
+              <InputGroupInput
+                id="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search users..."
+                className="truncate"
+                aria-label="Search users"
+              />
+              <InputGroupAddon>
+                <SearchIcon />
+              </InputGroupAddon>
+            </InputGroup>
+          </div>
         </div>
         <DataTable columns={usersColumns} table={table} />
         <div className="flex justify-between items-center">

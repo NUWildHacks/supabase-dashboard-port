@@ -24,10 +24,12 @@ import {
 import { User } from "@/types";
 
 import { getUsersColumns } from "../_lib/client";
+import { DEFAULT_USERS_SORTING } from "../constants";
 
 export type UseUsersTableReturn = {
   role: User["role"];
-  setRole: (role: User["role"]) => void;
+  /** Change the role filter and reset the sort to the default. */
+  handleRoleChange: (role: User["role"]) => void;
   search: string;
   setSearch: (search: string) => void;
   table: Table<User>;
@@ -36,15 +38,19 @@ export type UseUsersTableReturn = {
   selectedUserIds: User["id"][];
   usersColumns: ColumnDef<User>[];
   handleDownloadCSV: () => void;
+  /** True when the sort is not the default or a column is hidden. */
+  canClearFilters: boolean;
+  /** Reset the sort to the default and show every column again. */
+  handleClearFilters: () => void;
 };
 
 export const useUsersTable = (
   data: User[],
   handleOpenConfirmDeleteDialog: UseConfirmDeleteDialogReturn<User>["handleOpenConfirmDeleteDialog"]
 ): UseUsersTableReturn => {
-  const [sorting, setSorting] = useState<SortingState>([
-    { id: "created_at", desc: true },
-  ]);
+  const [sorting, setSorting] = useState<SortingState>(
+    DEFAULT_USERS_SORTING
+  );
   const [columnFilters, setColumnFilters] =
     useState<ColumnFiltersState>([]);
   const [rowSelection, setRowSelection] =
@@ -61,6 +67,18 @@ export const useUsersTable = (
     includeAll: false,
     defaultCategory: PARTICIPANT,
   });
+
+  // Reset the sort when the role changes: some columns exist only for some roles (for example
+  // "Onboarded" for judges), and a sort on a column that is not there is not valid.
+  const handleRoleChange = (newRole: User["role"]) => {
+    setRole(newRole);
+    setSorting(DEFAULT_USERS_SORTING);
+  };
+
+  const handleClearFilters = () => {
+    setSorting(DEFAULT_USERS_SORTING);
+    setColumnVisibility({});
+  };
 
   const filteredUsers = useMemo(() => {
     let result = data;
@@ -140,9 +158,20 @@ export const useUsersTable = (
     (user) => user.id
   );
 
+  const isDefaultSorting =
+    sorting.length === DEFAULT_USERS_SORTING.length &&
+    sorting.every(
+      (sort, index) =>
+        sort.id === DEFAULT_USERS_SORTING[index].id &&
+        sort.desc === DEFAULT_USERS_SORTING[index].desc
+    );
+  // Only the columns of the selected role count: a hidden column of another role does not show.
+  const canClearFilters =
+    !isDefaultSorting || !table.getIsAllColumnsVisible();
+
   return {
     role,
-    setRole,
+    handleRoleChange,
     search,
     setSearch,
     table,
@@ -150,5 +179,7 @@ export const useUsersTable = (
     selectedUserIds,
     usersColumns,
     handleDownloadCSV,
+    canClearFilters,
+    handleClearFilters,
   };
 };
