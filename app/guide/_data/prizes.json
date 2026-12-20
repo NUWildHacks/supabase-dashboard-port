@@ -1,27 +1,31 @@
 {
   "notices": {
-    "info": "Prizes may be distributed in-person or shipped post-hackathon. Each member of each winning team will get the prize. Prizes will be distributed during closing ceremony."
+    "info": "Prizes may be distributed in-person or shipped post-hackathon. Each member of each winning team will get the prize. Prizes will be distributed during closing ceremony. All winners will also receive a custom Wildcard deck of cards presented by Rive."
   },
+
   "grandPrizes": [
     {
       "title": "1st Place Overall",
-      "description": "This prize is awarded to the first-place project across all tracks.",
-      "award": "To be Announced",
+      "description": "This prize is awarded to the first-place project.",
+      "award": "Anker Soundcore Space Q45 Noise Cancelling Headphones",
       "emoji": "🥇"
     },
+
     {
       "title": "2nd Place Overall",
-      "description": "This prize is awarded to the second-place project across all tracks.",
-      "award": "To be Announced",
+      "description": "This prize is awarded to the second-place project.",
+      "award": "Polaroid Go Gen 2 Instant Camera",
       "emoji": "🥈"
     },
+
     {
       "title": "3rd Place Overall",
-      "description": "This prize is awarded to the third-place project across all tracks.",
-      "award": "To be Announced",
+      "description": "This prize is awarded to the third-place project.",
+      "award": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
       "emoji": "🥉"
     }
   ],
+
   "trackPrizes": [
     {
       "title": "Track 1 - Past",
