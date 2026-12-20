@@ -81,8 +81,8 @@ export const saturdaySpaces: MapRow[] = [
     name: text("Help Desk / WildSnacks"),
     location: [
       {
-        content: "Tech A110",
-        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=A110&room-floor=1&room-id=3&room-ingress=",
+        content: "Tech L211",
+        href: "https://www.mccormick.northwestern.edu/contact/tech-room-finder-map.php?id=L211&room-floor=2&room-id=792&room-ingress=",
       },
     ],
     description: "Help Desk and Snacks",
