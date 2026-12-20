@@ -13,9 +13,14 @@ const text = (content: string): InlineSegment[] => [
   { content },
 ];
 
+// TODO: update Saturday breakfast options
+export const saturdayBreakfastOptions: MealOptionRow[] = [
+  { option: text("To be Announced") },
+];
+
 // TODO: update Saturday lunch options
 export const saturdayLunchOptions: MealOptionRow[] = [
-  { option: text("to be determined") },
+  { option: text("To be Announced") },
   // { option: text("Carne Asada Burrito") },
   // { option: text("Grilled Chicken Burrito") },
   // { option: text("Fried Tofu Burrito") },
@@ -34,11 +39,10 @@ export const saturdayLunchOptions: MealOptionRow[] = [
 ];
 
 export const saturdayDinnerOptions: MealOptionRow[] = [
-  { option: text("to be determined") },
-  // { option: text("Pepperoni Pizza") },
-  // { option: text("Cheese Pizza") },
-  // { option: text("Sausage Pizza") },
-  // { option: text("Veggie Pizza") },
+  { option: text("Pepperoni Pizza") },
+  { option: text("Cheese Pizza") },
+  { option: text("Veggie Pizza") },
+  { option: text("Veggie Pizza with No Cheese") },
   // {
   //   option: text("Garden Veggie Papa Bowl"),
   //   notes: text(

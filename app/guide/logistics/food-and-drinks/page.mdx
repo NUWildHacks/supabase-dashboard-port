@@ -2,8 +2,9 @@ import { Callout } from "@/app/guide/_components/Callout";
 import { InlineSegments } from "@/app/guide/_components/InlineSegments";
 import logistics from "@/app/guide/_data/logistics.json";
 import {
-  saturdayDinnerOptions,
+  saturdayBreakfastOptions,
   saturdayLunchOptions,
+  saturdayDinnerOptions,
 } from "@/app/guide/_data/meal-options-data";
 
 # Meals, Snacks, and Drinks
@@ -17,10 +18,12 @@ A hackathon is all about development. We want you to focus on that, so we'll pro
 
 See <a href="#meal-options">meal options</a> below for each distribution period.
 
+[//]: # (TODO: update link below for devpost link)
+
 <Callout type="warning" emoji="⚠️">
   <strong>
     You must have your <a href={logistics.meals.wildhackerLink}>WildHacker Code</a> ready and have submitted a project
-    on <a href="https://wildhacks-2026.devpost.com/">DevPost</a> to receive meals. You can edit your project after
+    on <a href="https://devpost.com/">DevPost</a> to receive meals. You can edit your project after
     submission.
   </strong>
 </Callout>
@@ -29,7 +32,27 @@ See <a href="#meal-options">meal options</a> below for each distribution period.
 
 ## Meal Options
 
-[//]: # (### Saturday Lunch from [Tomate]\(https://www.tomatefreshkitchen.com/\))
+### Saturday Breakfast from [Einstein Bros. Bagels](https://www.einsteinbros.com/)
+<table className="guide-rich-table">
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Dietary Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {saturdayBreakfastOptions.map((item, index) => (
+      <tr key={`sat-lunch-${index}`}>
+        <td data-label="Option">
+          <InlineSegments segments={item.option} />
+        </td>
+        <td data-label="Dietary Notes">{item.notes ? <InlineSegments segments={item.notes} /> : ""}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+### Saturday Lunch from [Tomate](https://www.tomatefreshkitchen.com/)
 
 <table className="guide-rich-table">
   <thead>
@@ -50,7 +73,7 @@ See <a href="#meal-options">meal options</a> below for each distribution period.
   </tbody>
 </table>
 
-[//]: # (### Saturday Dinner from [Papa John's Pizza]\(https://www.papajohns.com/\))
+### Saturday Dinner from [Papa John's Pizza](https://www.papajohns.com/)
 
 <table className="guide-rich-table">
   <thead>
