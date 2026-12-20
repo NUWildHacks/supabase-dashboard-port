@@ -1,7 +1,8 @@
 "use client";
 
 import { Info, SearchIcon } from "lucide-react";
-import Link from "next/link";
+// TODO: uncomment this import once the TODO below is complete
+// import Link from "next/link";
 
 import {
   Alert,
@@ -105,13 +106,17 @@ const JudgingDisplay = ({
           <AlertDescription>
             <span className="text-sm font-normal">
               Please familiarize yourself with the{" "}
-              <Link
+              {/* TODO: allow link once judging guide is updated */}
+              {/*
+                  <Link
                 href="/guide/judging-guide"
                 className="underline underline-offset-4"
               >
                 judging guide
               </Link>{" "}
-              before you begin looking at projects.
+              */}
+              judging guide before you begin looking at
+              projects.
             </span>
           </AlertDescription>
         </Alert>
