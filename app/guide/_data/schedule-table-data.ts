@@ -131,14 +131,26 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
     ],
   },
 
+  // {
+  //   time: "10:30 - 11:00 AM",
+  //   event: [
+  //     {
+  //       content: "Team Formation Event",
+  //     },
+  //   ],
+  //   location: "Tech L211",
+  // },
+
   {
     time: "12:30 PM",
     event: [
       {
         content: "Lunch",
-        // href: "/guide/logistics/food-and-drinks#saturday-lunch-from-tomate",
+        href: "/guide/logistics/food-and-drinks#saturday-lunch-from-tomate",
       },
-      // { content: " from Tomate Fresh Kitchen" },
+      {
+        content: " from Tomate Fresh Kitchen",
+      },
     ],
     location: "Tech L211",
   },
@@ -148,9 +160,11 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
     event: [
       {
         content: "Dinner",
-        // href: "/guide/logistics/food-and-drinks#saturday-dinner-from-papa-johns-pizza",
+        href: "/guide/logistics/food-and-drinks#saturday-dinner-from-papa-johns-pizza",
       },
-      // { content: " from Papa John's Pizza" },
+      {
+        content: " from Papa John's Pizza",
+      },
     ],
     location: "Tech L211",
   },
@@ -212,10 +226,6 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
 //   location: "Tech L170",
 // },
 // {
-//   time: "11:00 - 11:30 AM",
-//   event: [{ content: "Team Formation Event" }],
-//   location: "To be Announced",
-// },
 // {
 //   time: "1:00 - 5:00 PM",
 //   event: [{ content: "Mentors Block 1" }],
