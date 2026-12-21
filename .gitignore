@@ -46,3 +46,6 @@ serviceAccountKey.json
 next-env.d.ts
 
 certificates
+
+# local files
+TODO.md
