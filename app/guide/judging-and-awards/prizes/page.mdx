@@ -4,7 +4,7 @@ import prizes from "@/app/guide/_data/prizes.json";
 
 {prizes.notices.info}
 
-[//]: # ({prizes.notices.warning})
+{prizes.notices.warning}
 
 ## Grand Prizes
 
@@ -23,6 +23,48 @@ import prizes from "@/app/guide/_data/prizes.json";
           {prize.emoji} {prize.title}
         </td>
         <td data-label="Description">{prize.description}</td>
+        <td data-label="Award">{prize.award}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Track Prizes
+
+<table className="guide-rich-table">
+  <thead>
+    <tr>
+      <th>Track</th>
+      <th>Award</th>
+    </tr>
+  </thead>
+  <tbody>
+    {prizes.trackPrizes.map((prize) => (
+      <tr key={prize.title}>
+        <td data-label="Track">
+          {prize.title}
+        </td>
+        <td data-label="Award">{prize.award}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## "Best Use of" Prizes
+
+<table className="guide-rich-table">
+  <thead>
+    <tr>
+      <th>Challenge</th>
+      <th>Award</th>
+    </tr>
+  </thead>
+  <tbody>
+    {prizes.bestUsePrizes.map((prize) => (
+      <tr key={prize.title}>
+        <td data-label="Challenge">
+          {prize.emoji} {prize.title}
+        </td>
         <td data-label="Award">{prize.award}</td>
       </tr>
     ))}

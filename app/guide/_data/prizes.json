@@ -1,78 +1,99 @@
 {
   "notices": {
-    "info": "Prizes may be distributed in-person or shipped post-hackathon. Each member of each winning team will get the prize. Prizes will be distributed during closing ceremony. All winners will also receive a custom Wildcard deck of cards presented by Rive."
+    "info": "Prizes may be distributed in-person or shipped post-hackathon. Each member of each winning team will get the prize. Prizes will be distributed during closing ceremony."
   },
 
   "grandPrizes": [
     {
       "title": "1st Place Overall",
       "description": "This prize is awarded to the first-place project.",
-      "award": "Anker Soundcore Space Q45 Noise Cancelling Headphones",
+      "award": "Anker Soundcore Space Q45 Noise Cancelling Headphones, Custom Wildcard Deck of Cards",
       "emoji": "🥇"
     },
 
     {
       "title": "2nd Place Overall",
       "description": "This prize is awarded to the second-place project.",
-      "award": "Polaroid Go Gen 2 Instant Camera",
+      "award": "Polaroid Go Gen 2 Instant Camera, Custom Wildcard Deck of Cards",
       "emoji": "🥈"
     },
 
     {
       "title": "3rd Place Overall",
       "description": "This prize is awarded to the third-place project.",
-      "award": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
+      "award": "JBL Go 4 Ultra-Portable Bluetooth Speaker, Custom Wildcard Deck of Cards",
       "emoji": "🥉"
     }
   ],
 
   "trackPrizes": [
     {
-      "title": "Track 1 - Past",
-      "award": "MP3 Player with Bluetooth",
+      "title": "Track 1 - Rive",
+      "award": "To be Announced",
       "emoji": "1️⃣"
     },
     {
-      "title": "Track 2 - Present",
-      "award": "Pickle Ball Set",
+      "title": "Track 2 - Buildkite",
+      "award": "To be Announced",
       "emoji": "2️⃣"
-    },
-    {
-      "title": "Track 3 - Future",
-      "award": "Projector",
-      "emoji": "3️⃣"
     }
   ],
-  "mlhPrizes": [
+
+  "bestUsePrizes": [
     {
-      "title": "Best Use of Gemini API",
-      "award": "Google Swag Kits",
-      "emoji": "💻"
+      "title": "Best Use of Rive",
+      "award": "To be Announced",
+      "emoji": " "
     },
     {
-      "title": "Best Use of ElevenLabs",
-      "award": "Wireless Earbuds",
-      "emoji": "💻"
+      "title": "Best Use of Notability",
+      "award": "Merchandise and a Year of Notability Pro",
+      "emoji": " "
     },
     {
-      "title": "Best Use of Solana",
-      "award": "Ledger Nano S Plus",
-      "emoji": "💻"
+      "title": "Best Use of Base44",
+      "award": "To be Announced",
+      "emoji": " "
     },
     {
-      "title": "Best Use of DigitalOcean",
-      "award": "Retro Wireless Mouse",
-      "emoji": "💻"
+      "title": "Best Use of Clay",
+      "award": "4000 Data Credits and 4000 Actions",
+      "emoji": " "
     },
     {
-      "title": "Best .Tech Domain Name",
-      "award": "Desktop Microphone & a Free .Tech Domain Name for up to 10 years!",
-      "emoji": "💻"
+      "title": "Best Use of Firecrawl",
+      "award": "One Month of Firecrawl Standard Plan",
+      "emoji": " "
+    },
+    {
+      "title": "Best Use of AssemblyAI",
+      "award": "$500 in AssemblyAI Credits",
+      "emoji": " "
+    },
+    {
+      "title": "Best Use of Backboard.io",
+      "award": "$100 in Backboard Credits",
+      "emoji": " "
+    },
+    {
+      "title": "Best Use of Typesense",
+      "award": "To be Announced",
+      "emoji": " "
+    },
+    {
+      "title": "Best Use of Fireflies.ai",
+      "award": "To be Announced",
+      "emoji": " "
+    },
+    {
+      "title": "Best Use of Mobbin",
+      "award": "One Year of Mobbin Pro",
+      "emoji": " "
+    },
+    {
+      "title": "Best Use of Adaption",
+      "award": "$1000 in Adaption credits, Builder Tier, Merchandise",
+      "emoji": " "
     }
-  ],
-  "crowdFavorite": {
-    "title": "Crowd Favorite",
-    "award": "Otamatone Japanese Instrument",
-    "emoji": "😄"
-  }
+  ]
 }
