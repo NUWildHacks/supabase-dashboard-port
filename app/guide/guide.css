@@ -1448,9 +1448,7 @@
 .guide-content
   .guide-schedule-table
   .guide-schedule-cell-time {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .guide-content
@@ -1678,17 +1676,6 @@
     .guide-schedule-cell-event::before {
     display: block;
     margin-bottom: 0.2rem;
-  }
-
-  .guide-content
-    .guide-schedule-table
-    .guide-schedule-cell-date,
-  .guide-content
-    .guide-schedule-table
-    .guide-schedule-cell-time {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .guide-content
