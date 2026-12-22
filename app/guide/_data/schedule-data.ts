@@ -80,12 +80,12 @@ export const scheduleEvents: CalendarEvent[] = [
   // },
 
   {
-    title: "Canva Workshop",
+    title: "Canva Ambassador Canva Workshop",
     description: "Details to be announced!",
     start: new Date("2027-01-13T18:00:00-06:00"),
     end: new Date("2027-01-13T18:45:00-06:00"),
     location: "Tech L361",
-    url: "/guide/workshops#canva-workshop",
+    url: "/guide/workshops#canva-ambassador-canva-workshop",
     // TODO: update with proper zoom link
     // zoom: "https://northwestern.zoom.us/j/92894172756",
   },

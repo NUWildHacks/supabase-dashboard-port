@@ -22,8 +22,8 @@ export const workshopWeekRows: WorkshopWeekRow[] = [
     time: "6:00 PM - 6:45 PM",
     event: [
       {
-        content: "Canva Workshop",
-        href: "/guide/workshops#canva-workshop",
+        content: "Canva Ambassador Canva Workshop",
+        href: "/guide/workshops#canva-ambassador-canva-workshop",
       },
     ],
     location: "Tech L361",
