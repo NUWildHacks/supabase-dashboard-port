@@ -9,7 +9,7 @@ import type { GuideSearchEntry } from "../_data/guide-search-data";
 /** Shown on every guide page: last updated, prev/next nav, copyright. */
 // TODO: update last updated value with a more recent value (change this when
 // you freeze the dashboard or something)
-const GUIDE_LAST_UPDATED = "November 9, 2026";
+const GUIDE_LAST_UPDATED = "December 21, 2026";
 
 type GuideContentFooterProps = {
   entries: GuideSearchEntry[];

@@ -4,16 +4,6 @@ import type { CalendarEvent } from "../_components/calendar-utils";
 
 export const scheduleEvents: CalendarEvent[] = [
   // {
-  //   title: "DISC X WildHacks Git/GitHub Workshop",
-  //   description:
-  //     "Join us on April 6th from 6:00–7:30 PM in TCHM177 for a hands-on workshop where you'll learn how to manage your projects, collaborate with others, and start building your developer portfolio! We'll cover all the essentials including how to set up repositories to understanding version control and writing pull requests. This session will give you the foundation you need to work like a pro.",
-  //   start: new Date("2026-04-06T18:00:00-05:00"),
-  //   end: new Date("2026-04-06T19:30:00-05:00"),
-  //   location: "Tech M177",
-  //   url: "/guide/workshops#disc-x-wildhacks-gitgithub-workshop",
-  //   zoom: "https://northwestern.zoom.us/j/92894172756",
-  // },
-  // {
   //   title:
   //     "CANCELLED — Colorstack X WildHacks SQL & Databases Workshop",
   //   description:
@@ -90,6 +80,17 @@ export const scheduleEvents: CalendarEvent[] = [
   // },
 
   {
+    title: "Canva Workshop",
+    description: "Details to be announced!",
+    start: new Date("2027-01-13T18:00:00-06:00"),
+    end: new Date("2027-01-13T18:45:00-06:00"),
+    location: "Tech L361",
+    url: "/guide/workshops#canva-workshop",
+    // TODO: update with proper zoom link
+    // zoom: "https://northwestern.zoom.us/j/92894172756",
+  },
+
+  {
     title: "Check-In",
     description:
       "Check-in for WildHacks 2027. Have your student ID and WildHacker Code ready.",
@@ -138,7 +139,7 @@ export const scheduleEvents: CalendarEvent[] = [
     description:
       "Saturday lunch provided by Tomate Fresh Kitchen",
     start: new Date("2027-01-16T12:30:00-06:00"),
-    end: new Date("2027-01-16T01:00:00-06:00"),
+    end: new Date("2027-01-16T13:00:00-06:00"),
     location: "Tech L211",
     url: "/guide/logistics/food-and-drinks",
   },

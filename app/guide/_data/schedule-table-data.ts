@@ -16,85 +16,86 @@ export type DayScheduleRow = {
   highlight?: "deadline";
 };
 
-// export const workshopWeekRows: WorkshopWeekRow[] = [
-//   {
-//     date: "April 6, 2026",
-//     time: "6:00 PM - 7:30 PM",
-//     event: [
-//       {
-//         content: "DISC X WildHacks Git/GitHub Workshop",
-//         href: "/guide/workshops#disc-x-wildhacks-git-github-workshop",
-//       },
-//     ],
-//     location: "Tech M177",
-//   },
-//   {
-//     date: "April 7, 2026",
-//     time: "6:00 PM - 7:00 PM",
-//     event: [
-//       {
-//         content: "CANCELLED — ColorStack X WildHacks SQL & Databases Workshop",
-//         href: "/guide/workshops#colorstack-x-wildhacks-sql-databases-workshop",
-//       },
-//     ],
-//     location: "Tech M166",
-//   },
-//   {
-//     date: "April 8, 2026",
-//     time: "6:00 PM - 7:30 PM",
-//     event: [
-//       {
-//         content: "IMC Trading x WildHacks Tech Talk",
-//         href: "/guide/workshops#imc-trading-x-wildhacks-tech-talk",
-//       },
-//     ],
-//     location: "Tech LR3",
-//   },
-//   {
-//     date: "April 9, 2026",
-//     time: "5:30 PM - 6:30 PM",
-//     event: [
-//       {
-//         content: "ColorStack X WildHacks Python & FastAPI Workshop",
-//         href: "/guide/workshops#colorstack-x-wildhacks-python-fastapi-workshop",
-//       },
-//     ],
-//     location: "Tech A110",
-//   },
-//   {
-//     date: "April 9, 2026",
-//     time: "7:00 PM - 8:00 PM",
-//     event: [
-//       {
-//         content: "IEEE X WildHacks Command Line/Linux Workshop",
-//         href: "/guide/workshops#ieee-x-wildhacks-command-linelinux-workshop",
-//       },
-//     ],
-//     location: "Tech M128",
-//   },
-//   {
-//     date: "April 10, 2026",
-//     time: "5:00 PM - 6:30 PM",
-//     event: [
-//       {
-//         content: "EMCO X WildHacks Frontend Web Dev Workshop",
-//         href: "/guide/workshops#emco-x-wildhacks-frontend-web-dev-workshop",
-//       },
-//     ],
-//     location: "Tech M177",
-//   },
-//   {
-//     date: "April 11, 2026",
-//     time: "1:30 PM - 2:15 PM",
-//     event: [
-//       {
-//         content: "Finding Your Path in Tech with Women in Computing",
-//         href: "/guide/workshops#finding-your-path-in-tech-with-women-in-computing",
-//       },
-//     ],
-//     location: "Tech LR5",
-//   },
-// ];
+export const workshopWeekRows: WorkshopWeekRow[] = [
+  {
+    date: "January 13, 2027",
+    time: "6:00 PM - 6:45 PM",
+    event: [
+      {
+        content: "Canva Workshop",
+        href: "/guide/workshops#canva-workshop",
+      },
+    ],
+    location: "Tech L361",
+  },
+
+  //   {
+  //     date: "April 7, 2026",
+  //     time: "6:00 PM - 7:00 PM",
+  //     event: [
+  //       {
+  //         content: "CANCELLED — ColorStack X WildHacks SQL & Databases Workshop",
+  //         href: "/guide/workshops#colorstack-x-wildhacks-sql-databases-workshop",
+  //       },
+  //     ],
+  //     location: "Tech M166",
+  //   },
+  //   {
+  //     date: "April 8, 2026",
+  //     time: "6:00 PM - 7:30 PM",
+  //     event: [
+  //       {
+  //         content: "IMC Trading x WildHacks Tech Talk",
+  //         href: "/guide/workshops#imc-trading-x-wildhacks-tech-talk",
+  //       },
+  //     ],
+  //     location: "Tech LR3",
+  //   },
+  //   {
+  //     date: "April 9, 2026",
+  //     time: "5:30 PM - 6:30 PM",
+  //     event: [
+  //       {
+  //         content: "ColorStack X WildHacks Python & FastAPI Workshop",
+  //         href: "/guide/workshops#colorstack-x-wildhacks-python-fastapi-workshop",
+  //       },
+  //     ],
+  //     location: "Tech A110",
+  //   },
+  //   {
+  //     date: "April 9, 2026",
+  //     time: "7:00 PM - 8:00 PM",
+  //     event: [
+  //       {
+  //         content: "IEEE X WildHacks Command Line/Linux Workshop",
+  //         href: "/guide/workshops#ieee-x-wildhacks-command-linelinux-workshop",
+  //       },
+  //     ],
+  //     location: "Tech M128",
+  //   },
+  //   {
+  //     date: "April 10, 2026",
+  //     time: "5:00 PM - 6:30 PM",
+  //     event: [
+  //       {
+  //         content: "EMCO X WildHacks Frontend Web Dev Workshop",
+  //         href: "/guide/workshops#emco-x-wildhacks-frontend-web-dev-workshop",
+  //       },
+  //     ],
+  //     location: "Tech M177",
+  //   },
+  //   {
+  //     date: "April 11, 2026",
+  //     time: "1:30 PM - 2:15 PM",
+  //     event: [
+  //       {
+  //         content: "Finding Your Path in Tech with Women in Computing",
+  //         href: "/guide/workshops#finding-your-path-in-tech-with-women-in-computing",
+  //       },
+  //     ],
+  //     location: "Tech LR5",
+  //   },
+];
 
 export const saturdayScheduleRows: DayScheduleRow[] = [
   {

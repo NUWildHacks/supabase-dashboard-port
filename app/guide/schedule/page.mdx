@@ -2,7 +2,7 @@ import { Callout } from "@/app/guide/_components/Callout";
 import { InlineSegments } from "@/app/guide/_components/InlineSegments";
 import CalendarExport from "@/app/guide/_components/CalendarExport";
 import { scheduleEvents } from "@/app/guide/_data/schedule-data";
-import { saturdayScheduleRows } from "@/app/guide/_data/schedule-table-data";
+import { saturdayScheduleRows, workshopWeekRows } from "@/app/guide/_data/schedule-table-data";
 import { formatDateWithWeekday, getScheduleRowClass } from "@/app/guide/schedule/schedule-table-utils";
 import { EVENT_NAME_YEAR } from "@/constants";
 
@@ -10,79 +10,48 @@ import { EVENT_NAME_YEAR } from "@/constants";
 
 # {EVENT_NAME_YEAR} Schedule
 
-[//]: # (TODO: keep the below line commented out until locations are updated)
-
-[//]: # (<CalendarExport events={scheduleEvents} />)
+<CalendarExport events={scheduleEvents} />
 
 See the [event map](/guide/map) for location details. All WildHackers are provided work spaces in the [Technological Institute](https://maps.northwestern.edu/txt/facility/132). If you are an out-of-town WildHacker, we recommend you _do not_ leave these designated areas while working.
 
-[//]: # (## \(Optional\) Workshop Week, April 6-10, 2026)
+## (Optional) Workshops
 
-[//]: # (<Callout emoji="👾">)
+<Callout emoji="👾">
+  Workshops are hybrid, *optional* collaborations to introduce newer WildHackers
+  to software development topics. We are grateful to Northwestern's computing
+  student organizations for hosting these sessions!
+</Callout>
 
-[//]: # (  Workshop Week is a hybrid, *optional* collaboration to introduce newer WildHackers to software development topics. We)
+All times are in Central Time.
 
-[//]: # (  are grateful to Northwestern's computing student organizations and partners for hosting these sessions!)
-
-[//]: # (</Callout>)
-
-[//]: # (All times are in Central Time. Most sessions will offer virtual options. Please check each workshop for availability.)
-
-[//]: # (<table className="guide-schedule-table">)
-
-[//]: # (  <thead>)
-
-[//]: # (    <tr>)
-
-[//]: # (      <th className="guide-schedule-col-date">Date</th>)
-
-[//]: # (      <th className="guide-schedule-col-time">Time</th>)
-
-[//]: # (      <th className="guide-schedule-col-event">Event</th>)
-
-[//]: # (      <th className="guide-schedule-col-location">Location</th>)
-
-[//]: # (    </tr>)
-
-[//]: # (  </thead>)
-
-[//]: # (  <tbody>)
-
-[//]: # (    {workshopWeekRows.map\(\(row\) => \()
-
-[//]: # (      <tr key={`${row.date}-${row.time}`}>)
-
-[//]: # (        <td className="guide-schedule-cell-date" data-label="Date">)
-
-[//]: # (          {formatDateWithWeekday\(row.date\)})
-
-[//]: # (        </td>)
-
-[//]: # (        <td className="guide-schedule-cell-time" data-label="Time">)
-
-[//]: # (          {row.time})
-
-[//]: # (        </td>)
-
-[//]: # (        <td className="guide-schedule-cell-event" data-label="Event">)
-
-[//]: # (          <InlineSegments segments={row.event} />)
-
-[//]: # (        </td>)
-
-[//]: # (        <td className="guide-schedule-cell-location" data-label="Location">)
-
-[//]: # (          {row.location})
-
-[//]: # (        </td>)
-
-[//]: # (      </tr>)
-
-[//]: # (    \)\)})
-
-[//]: # (  </tbody>)
-
-[//]: # (</table>)
+<table className="guide-schedule-table">
+  <thead>
+    <tr>
+      <th className="guide-schedule-col-date">Date</th>
+      <th className="guide-schedule-col-time">Time</th>
+      <th className="guide-schedule-col-event">Event</th>
+      <th className="guide-schedule-col-location">Location</th>
+    </tr>
+  </thead>
+  <tbody>
+    {workshopWeekRows.map((row) => (
+      <tr key={`${row.date}-${row.time}`}>
+        <td className="guide-schedule-cell-date" data-label="Date">
+          {formatDateWithWeekday(row.date)}
+        </td>
+        <td className="guide-schedule-cell-time" data-label="Time">
+          {row.time}
+        </td>
+        <td className="guide-schedule-cell-event" data-label="Event">
+          <InlineSegments segments={row.event} />
+        </td>
+        <td className="guide-schedule-cell-location" data-label="Location">
+          {row.location}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
 
 ## Saturday, January 16, 2027
 

@@ -27,10 +27,10 @@ export const GUIDE_NAV_ITEMS: GuideNavItem[] = [
     href: "/guide/map",
   },
 
-  // {
-  //   title: "Workshops",
-  //   href: "/guide/workshops",
-  // },
+  {
+    title: "Workshops",
+    href: "/guide/workshops",
+  },
 
   {
     title: "Logistics",

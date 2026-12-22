@@ -30,9 +30,7 @@ const OnboardingDialog = ({
   ] = useState(!onboarded);
 
   const descriptionText =
-    role === JUDGE
-      ? "project assignments will appear here once judging begins!"
-      : "mentoring sign-up slots are now live, and your timeslots have been pre-assigned. Please review and update them as needed!";
+    "project assignments will appear here once judging begins!";
 
   const roleText =
     role === JUDGE ? "Judge" : "Judge and Mentor";
