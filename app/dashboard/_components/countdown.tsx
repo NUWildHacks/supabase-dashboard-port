@@ -16,26 +16,18 @@ type CountdownProps = Pick<
   "start_time" | "submission_deadline"
 >;
 
-const Countdown = ({
-  start_time,
-  submission_deadline,
-}: CountdownProps) => {
-  const {
-    days,
-    hours,
-    minutes,
-    seconds,
-    hasStarted,
-    hasEnded,
-  } = useCountdown(start_time, submission_deadline);
+const Countdown = ({ start_time, submission_deadline }: CountdownProps) => {
+  const { days, hours, minutes, seconds, hasStarted, hasEnded } = useCountdown(
+    start_time,
+    submission_deadline
+  );
 
   let descriptionText = "";
   if (hasStarted && !hasEnded) {
     descriptionText =
       "The clock is ticking! See how much time you have left to build your project.";
   } else if (hasEnded) {
-    descriptionText =
-      "The event has ended. Thank you for participating!";
+    descriptionText = "The event has ended. Thank you for participating!";
   } else {
     descriptionText =
       "Waiting for the event to start. In the meantime, get together with your team and start brainstorming!";
@@ -59,34 +51,26 @@ const Countdown = ({
               <strong className="text-3xl text-primary">
                 {String(days).padStart(2, "0")}
               </strong>
-              <p className="text-sm text-muted-foreground">
-                Days
-              </p>
+              <p className="text-sm text-muted-foreground">Days</p>
             </div>
           )}
           <div className="flex flex-col justify-center items-center bg-secondary py-2 rounded-lg">
             <strong className="text-3xl text-primary">
               {String(hours).padStart(2, "0")}
             </strong>
-            <p className="text-sm text-muted-foreground">
-              Hours
-            </p>
+            <p className="text-sm text-muted-foreground">Hours</p>
           </div>
           <div className="flex flex-col justify-center items-center bg-secondary py-2 rounded-lg">
             <strong className="text-3xl text-primary">
               {String(minutes).padStart(2, "0")}
             </strong>
-            <p className="text-sm text-muted-foreground">
-              Minutes
-            </p>
+            <p className="text-sm text-muted-foreground">Minutes</p>
           </div>
           <div className="flex flex-col justify-center items-center bg-secondary py-2 rounded-lg">
             <strong className="text-3xl text-primary">
               {String(seconds).padStart(2, "0")}
             </strong>
-            <p className="text-sm text-muted-foreground">
-              Seconds
-            </p>
+            <p className="text-sm text-muted-foreground">Seconds</p>
           </div>
         </CardContent>
       )}

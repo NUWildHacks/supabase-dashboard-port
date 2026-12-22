@@ -41,12 +41,9 @@ const CrowdFavoriteAdminProjectList = ({
     return (
       <Card>
         <CardHeader>
-          <CardTitle>
-            No crowd favorite projects yet
-          </CardTitle>
+          <CardTitle>No crowd favorite projects yet</CardTitle>
           <CardDescription>
-            Projects will appear here as teams opt in during
-            the intake window.
+            Projects will appear here as teams opt in during the intake window.
           </CardDescription>
         </CardHeader>
       </Card>
@@ -59,24 +56,16 @@ const CrowdFavoriteAdminProjectList = ({
         <Card
           key={project.id}
           className={cn(
-            highlightWinner &&
-              index === 0 &&
-              "ring-2 ring-white ring-offset-2"
+            highlightWinner && index === 0 && "ring-2 ring-white ring-offset-2"
           )}
         >
           <CardHeader>
             <CardTitle className="flex justify-between gap-2 items-start">
               <span>{project.project_name}</span>
               <div>
-                <span>
-                  {highlightWinner && index === 0
-                    ? "Winner "
-                    : null}
-                </span>
+                <span>{highlightWinner && index === 0 ? "Winner " : null}</span>
                 <span className="flex items-center gap-2 text-sm font-medium">
-                  {showVoteCount
-                    ? `Votes: ${project.vote_count}`
-                    : null}
+                  {showVoteCount ? `Votes: ${project.vote_count}` : null}
                 </span>
               </div>
             </CardTitle>

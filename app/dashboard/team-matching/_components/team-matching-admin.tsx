@@ -21,12 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type {
   MatchedTeam,
   TeamFormation,
@@ -65,35 +60,25 @@ export const TeamMatchingAdmin = ({
   resultsReleased: initialReleased,
   initialMode,
 }: TeamMatchingAdminProps) => {
-  const [currentEntries, setCurrentEntries] =
-    useState(entries);
-  const [currentRuns, setCurrentRuns] =
-    useState<TeamMatchingRun[]>(runs);
-  const [selectedRunId, setSelectedRunId] = useState<
-    string | null
-  >(null);
-  const [selectedRunTeams, setSelectedRunTeams] = useState<
-    MatchedTeam[]
+  const [currentEntries, setCurrentEntries] = useState(entries);
+  const [currentRuns, setCurrentRuns] = useState<TeamMatchingRun[]>(runs);
+  const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
+  const [selectedRunTeams, setSelectedRunTeams] = useState<MatchedTeam[]>([]);
+  const [selectedRunFormations, setSelectedRunFormations] = useState<
+    TeamFormation[]
   >([]);
-  const [selectedRunFormations, setSelectedRunFormations] =
-    useState<TeamFormation[]>([]);
   const [loadingTeams, setLoadingTeams] = useState(false);
   const [released, setReleased] = useState(initialReleased);
-  const [togglingRelease, setTogglingRelease] =
-    useState(false);
-  const [showReleaseConfirm, setShowReleaseConfirm] =
-    useState(false);
-  const [mode, setMode] =
-    useState<TeamMatchingMode>(initialMode);
+  const [togglingRelease, setTogglingRelease] = useState(false);
+  const [showReleaseConfirm, setShowReleaseConfirm] = useState(false);
+  const [mode, setMode] = useState<TeamMatchingMode>(initialMode);
   const [changingMode, setChangingMode] = useState(false);
 
   const [activeTab, setActiveTab] = useState<
     "entries" | "algorithm" | "settings"
   >("algorithm");
 
-  const topCount = currentRuns.filter(
-    (r) => r.is_top
-  ).length;
+  const topCount = currentRuns.filter((r) => r.is_top).length;
 
   const fingerprintDuplicates = new Map<string, string[]>();
   const fpToRuns = new Map<string, typeof currentRuns>();
@@ -110,19 +95,13 @@ export const TeamMatchingAdmin = ({
         run.id,
         group
           .filter((r) => r.id !== run.id)
-          .map(
-            (r) =>
-              r.name ||
-              new Date(r.run_at).toLocaleString("en-US")
-          )
+          .map((r) => r.name || new Date(r.run_at).toLocaleString("en-US"))
       );
     }
   }
 
   const handleRunDeleted = (runId: string) => {
-    setCurrentRuns((prev) =>
-      prev.filter((r) => r.id !== runId)
-    );
+    setCurrentRuns((prev) => prev.filter((r) => r.id !== runId));
     if (selectedRunId === runId) {
       setSelectedRunId(null);
       setSelectedRunTeams([]);
@@ -130,14 +109,9 @@ export const TeamMatchingAdmin = ({
     }
   };
 
-  const handleRunUpdated = (
-    runId: string,
-    patch: Partial<TeamMatchingRun>
-  ) => {
+  const handleRunUpdated = (runId: string, patch: Partial<TeamMatchingRun>) => {
     setCurrentRuns((prev) =>
-      prev.map((r) =>
-        r.id === runId ? { ...r, ...patch } : r
-      )
+      prev.map((r) => (r.id === runId ? { ...r, ...patch } : r))
     );
   };
 
@@ -159,17 +133,14 @@ export const TeamMatchingAdmin = ({
     }
   };
 
-  const handleModeChange = async (
-    next: TeamMatchingMode
-  ) => {
+  const handleModeChange = async (next: TeamMatchingMode) => {
     setChangingMode(true);
-    const [result, newRuns, newEntries, newReleased] =
-      await Promise.all([
-        setTeamMatchingMode(next),
-        getRuns(next),
-        getIntakeEntries(next),
-        getResultsReleased(next),
-      ]);
+    const [result, newRuns, newEntries, newReleased] = await Promise.all([
+      setTeamMatchingMode(next),
+      getRuns(next),
+      getIntakeEntries(next),
+      getResultsReleased(next),
+    ]);
     setChangingMode(false);
     if (result.success) {
       setMode(next);
@@ -222,20 +193,14 @@ export const TeamMatchingAdmin = ({
     <div className="flex flex-col gap-6">
       <Tabs
         value={activeTab}
-        onValueChange={(v) =>
-          setActiveTab(v as typeof activeTab)
-        }
+        onValueChange={(v) => setActiveTab(v as typeof activeTab)}
       >
         <TabsList className="mb-4">
           <TabsTrigger value="entries">
             Entries ({currentEntries.length})
           </TabsTrigger>
-          <TabsTrigger value="algorithm">
-            Algorithm
-          </TabsTrigger>
-          <TabsTrigger value="settings">
-            Settings
-          </TabsTrigger>
+          <TabsTrigger value="algorithm">Algorithm</TabsTrigger>
+          <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
 
         <TabsContent
@@ -255,14 +220,8 @@ export const TeamMatchingAdmin = ({
           <div className="flex items-center justify-between rounded-lg border p-4 gap-4 mb-6">
             <div className="flex flex-col gap-0.5">
               <div className="flex items-center gap-2">
-                <p className="text-sm font-medium">
-                  Participant results
-                </p>
-                <Badge
-                  variant={
-                    released ? "default" : "secondary"
-                  }
-                >
+                <p className="text-sm font-medium">Participant results</p>
+                <Badge variant={released ? "default" : "secondary"}>
                   {released ? "Released" : "Hidden"}
                 </Badge>
                 {topCount > 0 && (
@@ -284,9 +243,7 @@ export const TeamMatchingAdmin = ({
             <div className="flex items-center gap-2 shrink-0">
               <Select
                 value={mode}
-                onValueChange={(v) =>
-                  handleModeChange(v as TeamMatchingMode)
-                }
+                onValueChange={(v) => handleModeChange(v as TeamMatchingMode)}
                 disabled={changingMode}
               >
                 <SelectTrigger className="w-24 h-9">
@@ -310,10 +267,7 @@ export const TeamMatchingAdmin = ({
                     handleToggleRelease();
                   }
                 }}
-                disabled={
-                  togglingRelease ||
-                  (!released && topCount === 0)
-                }
+                disabled={togglingRelease || (!released && topCount === 0)}
               >
                 {togglingRelease ? (
                   <Loader2 className="size-4 animate-spin" />
@@ -329,23 +283,17 @@ export const TeamMatchingAdmin = ({
               >
                 <DialogContent showCloseButton={false}>
                   <DialogHeader>
-                    <DialogTitle>
-                      Release results to participants?
-                    </DialogTitle>
+                    <DialogTitle>Release results to participants?</DialogTitle>
                     <DialogDescription>
-                      This will make team suggestions
-                      visible to all participants using the
-                      top choice run. Make sure the top
-                      choice run is finalized before
-                      releasing.
+                      This will make team suggestions visible to all
+                      participants using the top choice run. Make sure the top
+                      choice run is finalized before releasing.
                     </DialogDescription>
                   </DialogHeader>
                   <DialogFooter>
                     <Button
                       variant="outline"
-                      onClick={() =>
-                        setShowReleaseConfirm(false)
-                      }
+                      onClick={() => setShowReleaseConfirm(false)}
                       disabled={togglingRelease}
                     >
                       Cancel
@@ -368,9 +316,7 @@ export const TeamMatchingAdmin = ({
             runs={currentRuns}
             mode={mode}
             entryCount={currentEntries.length}
-            onRunAdded={(run) =>
-              setCurrentRuns((prev) => [run, ...prev])
-            }
+            onRunAdded={(run) => setCurrentRuns((prev) => [run, ...prev])}
             onRunDeleted={handleRunDeleted}
             onRunUpdated={handleRunUpdated}
             teams={selectedRunTeams}

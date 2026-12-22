@@ -19,8 +19,7 @@ export const USERS_COLUMN_LABELS = {
   created_at: "Joined At",
 } as const;
 
-export type UsersColumnId =
-  keyof typeof USERS_COLUMN_LABELS;
+export type UsersColumnId = keyof typeof USERS_COLUMN_LABELS;
 
 /**
  * The "None" option in `data/dietary-restrictions.json`. The users table sorts users
@@ -33,8 +32,11 @@ export const NO_DIETARY_RESTRICTION = "None" as const;
  * compares them after it trims spaces and makes the text lowercase, and sorts these users
  * after all other users.
  */
-export const NO_OTHER_DIETARY_RESTRICTION_VALUES: readonly string[] =
-  ["none", "n/a", "na"];
+export const NO_OTHER_DIETARY_RESTRICTION_VALUES: readonly string[] = [
+  "none",
+  "n/a",
+  "na",
+];
 
 /** Default users table sort: newest users first. */
 export const DEFAULT_USERS_SORTING: SortingState = [

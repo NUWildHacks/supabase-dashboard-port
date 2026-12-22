@@ -10,8 +10,7 @@ import {
 import { generateProsCons, scoreTeam } from "./score";
 import { UnionFind } from "./union-find";
 
-const MAX_TEAM_SIZE =
-  DEFAULT_TEAM_MATCHING_SETTINGS.default_team_size;
+const MAX_TEAM_SIZE = DEFAULT_TEAM_MATCHING_SETTINGS.default_team_size;
 const TECH_ROLES = new Set([
   "Frontend Engineer",
   "Backend Engineer",
@@ -54,9 +53,7 @@ function splitsPair(
 ): boolean {
   const ids = new Set(team.map((m) => m.user_id));
   return team.some((m) =>
-    (requiredWith.get(m.user_id) ?? []).some(
-      (id) => !ids.has(id)
-    )
+    (requiredWith.get(m.user_id) ?? []).some((id) => !ids.has(id))
   );
 }
 
@@ -87,9 +84,7 @@ function preflight(
         });
       } else {
         const other = pool.get(reqId)!;
-        if (
-          !other.required_teammates.includes(intake.user_id)
-        ) {
+        if (!other.required_teammates.includes(intake.user_id)) {
           warnings.push({
             type: "missing_teammate",
             user_ids: [intake.user_id, reqId],
@@ -160,14 +155,11 @@ function greedyAssign(
   const teams: IntakeRecord[][] = [];
 
   const pool = seededShuffle(singletons, seed);
-  const available = () =>
-    pool.filter((r) => !assigned.has(r.user_id));
+  const available = () => pool.filter((r) => !assigned.has(r.user_id));
 
   // 1. Fill locked clusters first (hard: required teammates already together)
   for (const cluster of lockedClusters) {
-    const clusterMembers = cluster.map((id) =>
-      intakeMap.get(id)!
-    );
+    const clusterMembers = cluster.map((id) => intakeMap.get(id)!);
     cluster.forEach((id) => assigned.add(id));
 
     const spots = MAX_TEAM_SIZE - clusterMembers.length;
@@ -200,24 +192,15 @@ function greedyAssign(
 
   // 2. Form new teams from remaining singletons
   const unmatched: IntakeRecord[] = [];
-  const remainingPool = pool.filter(
-    (r) => !assigned.has(r.user_id)
-  );
+  const remainingPool = pool.filter((r) => !assigned.has(r.user_id));
 
   while (remainingPool.length >= 2) {
     const seedPerson = remainingPool.shift()!;
     assigned.add(seedPerson.user_id);
 
     // Avoid leaving exactly 1 person stranded
-    let target = Math.min(
-      MAX_TEAM_SIZE,
-      remainingPool.length + 1
-    );
-    if (
-      remainingPool.length - (target - 1) === 1 &&
-      target > 2
-    )
-      target--;
+    let target = Math.min(MAX_TEAM_SIZE, remainingPool.length + 1);
+    if (remainingPool.length - (target - 1) === 1 && target > 2) target--;
 
     const team: IntakeRecord[] = [seedPerson];
 
@@ -225,10 +208,7 @@ function greedyAssign(
     if (enforceTech && !isTech(seedPerson) && target > 1) {
       const techIdx = remainingPool.findIndex(isTech);
       if (techIdx >= 0) {
-        const techMember = remainingPool.splice(
-          techIdx,
-          1
-        )[0];
+        const techMember = remainingPool.splice(techIdx, 1)[0];
         team.push(techMember);
         assigned.add(techMember.user_id);
       }
@@ -236,25 +216,20 @@ function greedyAssign(
 
     // Fill remaining by soft score
     while (team.length < target) {
-      const avail = remainingPool.filter(
-        (r) => !assigned.has(r.user_id)
-      );
+      const avail = remainingPool.filter((r) => !assigned.has(r.user_id));
       if (avail.length === 0) break;
       const best = pickBest(team, avail, settings);
       if (!best) break;
       team.push(best);
       assigned.add(best.user_id);
-      const idx = remainingPool.findIndex(
-        (r) => r.user_id === best.user_id
-      );
+      const idx = remainingPool.findIndex((r) => r.user_id === best.user_id);
       if (idx >= 0) remainingPool.splice(idx, 1);
     }
 
     teams.push(team);
   }
 
-  if (remainingPool.length === 1)
-    unmatched.push(remainingPool[0]);
+  if (remainingPool.length === 1) unmatched.push(remainingPool[0]);
 
   return { teams, unmatched };
 }
@@ -285,9 +260,7 @@ function repairTechConstraint(
       absorbed.add(u.user_id);
     }
   }
-  const remainingUnmatched = unmatched.filter(
-    (u) => !absorbed.has(u.user_id)
-  );
+  const remainingUnmatched = unmatched.filter((u) => !absorbed.has(u.user_id));
 
   // Then: swap a non-tech member out of tech-less team with a spare tech from another team
   for (let i = 0; i < teams.length; i++) {
@@ -300,9 +273,7 @@ function repairTechConstraint(
       if (techInJ.length < 2) continue; // can't give away their only tech member
 
       for (const tech of techInJ) {
-        const jTechIdx = teams[j].findIndex(
-          (m) => m.user_id === tech.user_id
-        );
+        const jTechIdx = teams[j].findIndex((m) => m.user_id === tech.user_id);
         for (let mi = 0; mi < teams[i].length; mi++) {
           const nonTech = teams[i][mi];
           const newI = [
@@ -379,25 +350,13 @@ function swapOptimize(
             )
               continue;
             // Hard: never leave a team without a tech member (when enforced)
-            if (
-              enforceTech &&
-              isTech(m1) &&
-              !newT1.some(isTech)
-            )
-              continue;
-            if (
-              enforceTech &&
-              isTech(m2) &&
-              !newT2.some(isTech)
-            )
-              continue;
+            if (enforceTech && isTech(m1) && !newT1.some(isTech)) continue;
+            if (enforceTech && isTech(m2) && !newT2.some(isTech)) continue;
 
             // Soft: only swap if it improves total score
             if (
-              scoreTeam(newT1, settings) +
-                scoreTeam(newT2, settings) >
-              scoreTeam(teams[i], settings) +
-                scoreTeam(teams[j], settings)
+              scoreTeam(newT1, settings) + scoreTeam(newT2, settings) >
+              scoreTeam(teams[i], settings) + scoreTeam(teams[j], settings)
             ) {
               teams[i] = newT1;
               teams[j] = newT2;
@@ -450,9 +409,7 @@ function intakeToMember(intake: IntakeRecord): TeamMember {
   };
 }
 
-function candidateFingerprint(
-  teams: IntakeRecord[][]
-): string {
+function candidateFingerprint(teams: IntakeRecord[][]): string {
   return teams
     .map((t) =>
       t
@@ -475,28 +432,21 @@ function candidateToResult(
   whereToMeet: string
 ): AlgorithmResult {
   const fp = candidateFingerprint(candidate.teams);
-  const teams: Omit<MatchedTeam, "id">[] =
-    candidate.teams.map((members) => {
-      const { pros, cons } = generateProsCons(
-        members,
-        settings
-      );
-      return {
-        run_id: "",
-        members: members.map(intakeToMember),
-        score: Math.round(scoreTeam(members, settings)),
-        match_reasons: pros,
-        where_to_meet: whereToMeet,
-        notes: cons,
-      };
-    });
+  const teams: Omit<MatchedTeam, "id">[] = candidate.teams.map((members) => {
+    const { pros, cons } = generateProsCons(members, settings);
+    return {
+      run_id: "",
+      members: members.map(intakeToMember),
+      score: Math.round(scoreTeam(members, settings)),
+      match_reasons: pros,
+      where_to_meet: whereToMeet,
+      notes: cons,
+    };
+  });
   return {
     teams,
     unmatched: candidate.unmatched.map((r) => r.user_id),
-    warnings: [
-      ...preflightWarnings,
-      ...candidate.repairWarnings,
-    ],
+    warnings: [...preflightWarnings, ...candidate.repairWarnings],
     fingerprint: fp,
   };
 }
@@ -519,10 +469,7 @@ export function runMatchingAlgorithm(
     warnings: preflightWarnings,
     mutualEdges,
     blocked,
-  } = preflight(
-    intakes,
-    settings.enforce_mutual_requirement
-  );
+  } = preflight(intakes, settings.enforce_mutual_requirement);
 
   if (blocked) {
     return {
@@ -535,9 +482,7 @@ export function runMatchingAlgorithm(
     };
   }
 
-  const intakeMap = new Map(
-    intakes.map((r) => [r.user_id, r])
-  );
+  const intakeMap = new Map(intakes.map((r) => [r.user_id, r]));
 
   // Lock required-teammate clusters (hard constraint)
   const uf = new UnionFind(intakes.map((r) => r.user_id));
@@ -589,10 +534,7 @@ export function runMatchingAlgorithm(
     } = enforceTech
       ? repairTechConstraint(teams, unmatched, requiredWith)
       : { teams, unmatched, warnings: [] };
-    const {
-      teams: optimizedTeams,
-      unmatched: finalUnmatched,
-    } = swapOptimize(
+    const { teams: optimizedTeams, unmatched: finalUnmatched } = swapOptimize(
       repairedTeams,
       repairedUnmatched,
       settings,
@@ -635,12 +577,7 @@ export function runMatchingAlgorithm(
     whereToMeet
   );
   const alternatives = runnerUps.map((c) =>
-    candidateToResult(
-      c,
-      preflightWarnings,
-      settings,
-      whereToMeet
-    )
+    candidateToResult(c, preflightWarnings, settings, whereToMeet)
   );
 
   return {

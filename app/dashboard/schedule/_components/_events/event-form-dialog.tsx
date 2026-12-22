@@ -61,17 +61,12 @@ const EventFormDialog = ({
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent className="sm:max-w-[600px] md:max-w-[800px] lg:max-w-[1000px] flex flex-col">
         <DialogHeader>
-          <DialogTitle>
-            {eventId ? "Edit event" : "Create event"}
-          </DialogTitle>
+          <DialogTitle>{eventId ? "Edit event" : "Create event"}</DialogTitle>
           <DialogDescription>
             Please enter event details to continue.
           </DialogDescription>
         </DialogHeader>
-        <form
-          id="event-form"
-          onSubmit={handleSubmit(onSubmit)}
-        >
+        <form id="event-form" onSubmit={handleSubmit(onSubmit)}>
           <div className="flex gap-6">
             <div className="flex-3">
               <FieldGroup>
@@ -80,9 +75,7 @@ const EventFormDialog = ({
                     name="title"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -111,9 +104,7 @@ const EventFormDialog = ({
                     name="body"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -143,9 +134,7 @@ const EventFormDialog = ({
                     name="category"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -158,24 +147,17 @@ const EventFormDialog = ({
                         >
                           <SelectTrigger
                             id={field.name}
-                            aria-invalid={
-                              fieldState.invalid
-                            }
+                            aria-invalid={fieldState.invalid}
                             tabIndex={0}
                           >
                             <SelectValue placeholder="Select event category" />
                           </SelectTrigger>
                           <SelectContent>
-                            {EVENT_CATEGORIES.map(
-                              (category) => (
-                                <SelectItem
-                                  key={category}
-                                  value={category}
-                                >
-                                  {category}
-                                </SelectItem>
-                              )
-                            )}
+                            {EVENT_CATEGORIES.map((category) => (
+                              <SelectItem key={category} value={category}>
+                                {category}
+                              </SelectItem>
+                            ))}
                           </SelectContent>
                         </Select>
                         {fieldState.invalid && (
@@ -198,9 +180,7 @@ const EventFormDialog = ({
                     name="day"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -213,19 +193,14 @@ const EventFormDialog = ({
                         >
                           <SelectTrigger
                             id={field.name}
-                            aria-invalid={
-                              fieldState.invalid
-                            }
+                            aria-invalid={fieldState.invalid}
                             tabIndex={0}
                           >
                             <SelectValue placeholder="Select event day" />
                           </SelectTrigger>
                           <SelectContent>
                             {availableDays.map((day) => (
-                              <SelectItem
-                                key={day.label}
-                                value={day.label}
-                              >
+                              <SelectItem key={day.label} value={day.label}>
                                 {day.label}
                               </SelectItem>
                             ))}
@@ -246,9 +221,7 @@ const EventFormDialog = ({
                     name="start_time"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -277,9 +250,7 @@ const EventFormDialog = ({
                     name="end_time"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -308,9 +279,7 @@ const EventFormDialog = ({
                     name="location"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -340,19 +309,11 @@ const EventFormDialog = ({
         </form>
         <DialogFooter>
           <DialogClose asChild>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={isSubmitting}
-            >
+            <Button type="button" variant="outline" disabled={isSubmitting}>
               Go back
             </Button>
           </DialogClose>
-          <Button
-            type="submit"
-            form="event-form"
-            disabled={isSubmitting}
-          >
+          <Button type="submit" form="event-form" disabled={isSubmitting}>
             {isSubmitting ? (
               <Loader2 className="animate-spin" />
             ) : eventId ? (

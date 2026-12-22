@@ -28,16 +28,10 @@ export const registrationFormBaseSchema = z.object({
   age: z
     .string()
     .min(1, "Age is required")
-    .refine(
-      (val) => Number(val) >= 13,
-      "You must be at least 13 years old"
-    ),
+    .refine((val) => Number(val) >= 13, "You must be at least 13 years old"),
   phone: z
     .string()
-    .refine(
-      (val) => isMobilePhone(val, "en-US"),
-      "Invalid phone number"
-    ),
+    .refine((val) => isMobilePhone(val, "en-US"), "Invalid phone number"),
   country: z.enum(COUNTRIES, {
     message: "Please select a country",
   }),
@@ -89,18 +83,14 @@ export const registrationFormBaseSchema = z.object({
   // mlh_marketing: z.boolean(),
 });
 
-export const registrationFormSchema =
-  registrationFormBaseSchema.refine(
-    (data) =>
-      !data.dietary_restrictions.includes("Other") ||
-      data.other_dietary_restrictions,
-    {
-      message:
-        "Other dietary restrictions must be specified",
-      path: ["other_dietary_restrictions"],
-    }
-  );
+export const registrationFormSchema = registrationFormBaseSchema.refine(
+  (data) =>
+    !data.dietary_restrictions.includes("Other") ||
+    data.other_dietary_restrictions,
+  {
+    message: "Other dietary restrictions must be specified",
+    path: ["other_dietary_restrictions"],
+  }
+);
 
-export type RegistrationFormSchema = z.infer<
-  typeof registrationFormSchema
->;
+export type RegistrationFormSchema = z.infer<typeof registrationFormSchema>;

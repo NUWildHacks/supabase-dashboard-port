@@ -29,17 +29,11 @@ export const getJudgingAssignmentsColumns =
             <Button
               variant="ghost"
               onClick={() =>
-                column.toggleSorting(
-                  column.getIsSorted() === "asc"
-                )
+                column.toggleSorting(column.getIsSorted() === "asc")
               }
             >
               Project Name
-              {column.getIsSorted() === "asc" ? (
-                <ChevronUp />
-              ) : (
-                <ChevronDown />
-              )}
+              {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
             </Button>
           );
         },
@@ -74,17 +68,11 @@ export const getJudgingAssignmentsColumns =
             <Button
               variant="ghost"
               onClick={() =>
-                column.toggleSorting(
-                  column.getIsSorted() === "asc"
-                )
+                column.toggleSorting(column.getIsSorted() === "asc")
               }
             >
               Order
-              {column.getIsSorted() === "asc" ? (
-                <ChevronUp />
-              ) : (
-                <ChevronDown />
-              )}
+              {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
             </Button>
           );
         },

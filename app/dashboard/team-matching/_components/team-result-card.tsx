@@ -3,11 +3,7 @@
 import { TriangleAlert } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { MatchedTeam } from "@/types";
 
 const TECHNICAL_ROLES = new Set([
@@ -17,11 +13,7 @@ const TECHNICAL_ROLES = new Set([
   "Mobile Engineer",
 ]);
 
-export const TeamResultCard = ({
-  team,
-}: {
-  team: MatchedTeam;
-}) => {
+export const TeamResultCard = ({ team }: { team: MatchedTeam }) => {
   const hasTech = team.members.some((m) =>
     m.roles.some((r) => TECHNICAL_ROLES.has(r))
   );
@@ -31,9 +23,7 @@ export const TeamResultCard = ({
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold">
-              Score
-            </span>
+            <span className="text-sm font-semibold">Score</span>
             <div className="flex items-center gap-1.5">
               <div className="w-24 h-1.5 rounded-full bg-muted overflow-hidden">
                 <div
@@ -61,23 +51,14 @@ export const TeamResultCard = ({
       <CardContent className="flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">
           {team.members.map((member) => (
-            <div
-              key={member.user_id}
-              className="flex items-start gap-2"
-            >
+            <div key={member.user_id} className="flex items-start gap-2">
               <span className="text-sm font-medium min-w-0 truncate">
                 {member.name}
               </span>
               <div className="flex flex-wrap gap-1 flex-1">
                 {member.roles.map((role) => (
-                  <Badge
-                    key={role}
-                    variant="secondary"
-                    className="text-xs"
-                  >
-                    {role
-                      .replace(" Engineer", "")
-                      .replace(" Scientist", "")}
+                  <Badge key={role} variant="secondary" className="text-xs">
+                    {role.replace(" Engineer", "").replace(" Scientist", "")}
                   </Badge>
                 ))}
               </div>
@@ -85,34 +66,24 @@ export const TeamResultCard = ({
           ))}
         </div>
 
-        {(team.match_reasons.length > 0 ||
-          team.notes.length > 0) && (
+        {(team.match_reasons.length > 0 || team.notes.length > 0) && (
           <div className="grid grid-cols-2 gap-2">
             <div className="flex flex-col gap-1">
-              <p className="text-xs font-medium text-muted-foreground">
-                Pros
-              </p>
+              <p className="text-xs font-medium text-muted-foreground">Pros</p>
               {team.match_reasons.length > 0 ? (
                 <ul className="list-disc pl-3.5 space-y-0.5">
                   {team.match_reasons.map((reason, i) => (
-                    <li
-                      key={i}
-                      className="text-xs text-muted-foreground"
-                    >
+                    <li key={i} className="text-xs text-muted-foreground">
                       {reason}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-muted-foreground/50">
-                  —
-                </p>
+                <p className="text-xs text-muted-foreground/50">—</p>
               )}
             </div>
             <div className="flex flex-col gap-1">
-              <p className="text-xs font-medium text-yellow-700">
-                Cons
-              </p>
+              <p className="text-xs font-medium text-yellow-700">Cons</p>
               {team.notes.length > 0 ? (
                 <ul className="list-disc pl-3.5 space-y-0.5">
                   {team.notes.map((note, i) => (
@@ -125,9 +96,7 @@ export const TeamResultCard = ({
                   ))}
                 </ul>
               ) : (
-                <p className="text-xs text-muted-foreground/50">
-                  —
-                </p>
+                <p className="text-xs text-muted-foreground/50">—</p>
               )}
             </div>
           </div>
@@ -135,8 +104,7 @@ export const TeamResultCard = ({
 
         {team.where_to_meet && (
           <p className="text-xs text-muted-foreground">
-            <span className="font-medium">Meet at:</span>{" "}
-            {team.where_to_meet}
+            <span className="font-medium">Meet at:</span> {team.where_to_meet}
           </p>
         )}
       </CardContent>

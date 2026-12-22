@@ -25,31 +25,18 @@ const ThemeSelect = () => {
   };
 
   const currentTheme =
-    theme === "system"
-      ? "System"
-      : theme === "light"
-        ? "Light"
-        : "Dark";
+    theme === "system" ? "System" : theme === "light" ? "Light" : "Dark";
 
   return (
-    <Item
-      variant="outline"
-      className="w-full shadow-sm bg-card"
-    >
+    <Item variant="outline" className="w-full shadow-sm bg-card">
       <ItemContent>
-        <ItemHeader className="font-medium">
-          Appearance
-        </ItemHeader>
+        <ItemHeader className="font-medium">Appearance</ItemHeader>
         <ItemDescription>
-          Select the theme you want to use for the
-          dashboard.
+          Select the theme you want to use for the dashboard.
         </ItemDescription>
       </ItemContent>
       <ItemActions>
-        <Select
-          onValueChange={handleThemeChange}
-          value={theme}
-        >
+        <Select onValueChange={handleThemeChange} value={theme}>
           <SelectTrigger className="w-[150px]">
             <SelectValue placeholder={currentTheme} />
           </SelectTrigger>

@@ -11,10 +11,7 @@ import {
 } from "@/constants";
 import { fromRow } from "@/lib";
 import { isValidCheckInSignature } from "@/lib/check-in-code.lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import type {
   CheckInActionResponse,
   EventCheckIn,
@@ -41,9 +38,7 @@ export const processCheckIn = async ({
   const now = Date.now();
 
   try {
-    const adminUser = await getAuthenticatedUser(
-      getCheckInRedirectPath()
-    );
+    const adminUser = await getAuthenticatedUser(getCheckInRedirectPath());
 
     const roleError = requireRole(
       adminUser,
@@ -83,8 +78,7 @@ export const processCheckIn = async ({
         eventCategory.toLowerCase() === "food";
     }
 
-    const parsedPayloadResult =
-      parseScanPayload(scanPayload);
+    const parsedPayloadResult = parseScanPayload(scanPayload);
     if (!parsedPayloadResult.success) {
       return {
         success: false,
@@ -93,9 +87,7 @@ export const processCheckIn = async ({
     }
 
     const payload = parsedPayloadResult.payload;
-    if (
-      !isValidCheckInSignature(payload.user_id, payload.sig)
-    ) {
+    if (!isValidCheckInSignature(payload.user_id, payload.sig)) {
       return {
         success: false,
         error:
@@ -120,8 +112,7 @@ export const processCheckIn = async ({
     if (!isAllowedScannableRole(scannedUser.role)) {
       return {
         success: false,
-        error:
-          "Only participants, judges, and mentors can be checked in",
+        error: "Only participants, judges, and mentors can be checked in",
       };
     }
 
@@ -190,21 +181,15 @@ export const processCheckIn = async ({
           .single()
           .throwOnError();
 
-        const existingData =
-          fromRow<EventCheckIn>(existingRow);
+        const existingData = fromRow<EventCheckIn>(existingRow);
         const existingCheckIn: EventCheckIn = {
           ...existingData,
           scan_payload: {
             ...existingData.scan_payload,
             full_name:
-              existingData.scan_payload.full_name ??
-              (fullName || undefined),
-            email:
-              existingData.scan_payload.email ??
-              scannedUser.email,
-            role:
-              existingData.scan_payload.role ??
-              scannedUser.role,
+              existingData.scan_payload.full_name ?? (fullName || undefined),
+            email: existingData.scan_payload.email ?? scannedUser.email,
+            role: existingData.scan_payload.role ?? scannedUser.role,
           },
         };
         return {
@@ -225,13 +210,10 @@ export const processCheckIn = async ({
     };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     console.error("Process check-in error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "Unable to process check-in. Please try again."
       : detailedError;

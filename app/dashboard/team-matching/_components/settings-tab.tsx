@@ -6,11 +6,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import type { TeamMatchingSettings } from "@/types";
@@ -73,27 +69,19 @@ export const SettingsTab = ({
   settings: TeamMatchingSettings;
 }) => {
   const [hardConstraints, setHardConstraints] = useState({
-    enforce_mutual_requirement:
-      settings.enforce_mutual_requirement,
-    enforce_tech_member:
-      settings.enforce_tech_member ?? true,
+    enforce_mutual_requirement: settings.enforce_mutual_requirement,
+    enforce_tech_member: settings.enforce_tech_member ?? true,
   });
-  const [weights, setWeights] = useState<
-    Record<WeightKey, number>
-  >(
-    Object.fromEntries(
-      WEIGHT_KEYS.map((k) => [k, settings[k]])
-    ) as Record<WeightKey, number>
+  const [weights, setWeights] = useState<Record<WeightKey, number>>(
+    Object.fromEntries(WEIGHT_KEYS.map((k) => [k, settings[k]])) as Record<
+      WeightKey,
+      number
+    >
   );
-  const [whereToMeet, setWhereToMeet] = useState(
-    settings.where_to_meet
-  );
+  const [whereToMeet, setWhereToMeet] = useState(settings.where_to_meet);
   const [saving, setSaving] = useState(false);
 
-  const total = Object.values(weights).reduce(
-    (a, b) => a + b,
-    0
-  );
+  const total = Object.values(weights).reduce((a, b) => a + b, 0);
   const totalOk = Math.abs(total - 1.0) <= 0.01;
 
   const handleSave = async () => {
@@ -122,9 +110,7 @@ export const SettingsTab = ({
     <div className="flex flex-col gap-8 max-w-lg">
       <FieldGroup>
         <Field>
-          <FieldLabel htmlFor="where_to_meet">
-            Where to meet
-          </FieldLabel>
+          <FieldLabel htmlFor="where_to_meet">Where to meet</FieldLabel>
           <Input
             id="where_to_meet"
             placeholder="e.g. Ford Design Center, Room 1.330"
@@ -137,44 +123,37 @@ export const SettingsTab = ({
       {/* Hard constraints */}
       <div className="flex flex-col gap-3">
         <div>
-          <p className="text-sm font-medium">
-            Hard constraints
-          </p>
+          <p className="text-sm font-medium">Hard constraints</p>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Strictly enforced during team formation.
-            Violations are repaired or flagged as warnings.
+            Strictly enforced during team formation. Violations are repaired or
+            flagged as warnings.
           </p>
         </div>
         <div className="flex flex-col gap-3">
-          {HARD_CONSTRAINTS.map(
-            ({ key, label, description }) => (
-              <div
-                key={key}
-                className="flex items-start gap-3"
+          {HARD_CONSTRAINTS.map(({ key, label, description }) => (
+            <div key={key} className="flex items-start gap-3">
+              <Checkbox
+                id={key}
+                checked={hardConstraints[key]}
+                onCheckedChange={(checked) =>
+                  setHardConstraints((prev) => ({
+                    ...prev,
+                    [key]: !!checked,
+                  }))
+                }
+                className="mt-0.5"
+              />
+              <label
+                htmlFor={key}
+                className="flex flex-col gap-0.5 cursor-pointer"
               >
-                <Checkbox
-                  id={key}
-                  checked={hardConstraints[key]}
-                  onCheckedChange={(checked) =>
-                    setHardConstraints((prev) => ({
-                      ...prev,
-                      [key]: !!checked,
-                    }))
-                  }
-                  className="mt-0.5"
-                />
-                <label
-                  htmlFor={key}
-                  className="flex flex-col gap-0.5 cursor-pointer"
-                >
-                  <span className="text-sm">{label}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {description}
-                  </span>
-                </label>
-              </div>
-            )
-          )}
+                <span className="text-sm">{label}</span>
+                <span className="text-xs text-muted-foreground">
+                  {description}
+                </span>
+              </label>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -182,12 +161,10 @@ export const SettingsTab = ({
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium">
-              Soft constraint weights
-            </p>
+            <p className="text-sm font-medium">Soft constraint weights</p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Must sum to 1.0. Higher weight = stronger
-              influence on team scoring.
+              Must sum to 1.0. Higher weight = stronger influence on team
+              scoring.
             </p>
           </div>
           <span
@@ -229,11 +206,7 @@ export const SettingsTab = ({
         disabled={saving || !totalOk}
         className="w-fit"
       >
-        {saving ? (
-          <Loader2 className="size-4 animate-spin" />
-        ) : (
-          "Save settings"
-        )}
+        {saving ? <Loader2 className="size-4 animate-spin" /> : "Save settings"}
       </Button>
     </div>
   );

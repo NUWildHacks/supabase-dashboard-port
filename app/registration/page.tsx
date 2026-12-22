@@ -24,15 +24,11 @@ const RegistrationPage = async () => {
             Hey there, future hacker! 👋
           </h2>
           <p>
-            Fill out the registration form below and
-            you&apos;ll be all set. We just need some basic
-            info to get you started. This should only take a
-            few minutes!
+            Fill out the registration form below and you&apos;ll be all set. We
+            just need some basic info to get you started. This should only take
+            a few minutes!
           </p>
-          <RegistrationForm
-            userEmail={email}
-            {...wildhacksConfig}
-          />
+          <RegistrationForm userEmail={email} {...wildhacksConfig} />
         </div>
       </div>
     </main>

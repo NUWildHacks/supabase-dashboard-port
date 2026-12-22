@@ -6,9 +6,7 @@ type InlineSegmentsProps = {
   readonly segments: InlineSegment[];
 };
 
-export const InlineSegments = ({
-  segments,
-}: InlineSegmentsProps) => {
+export const InlineSegments = ({ segments }: InlineSegmentsProps) => {
   if (!Array.isArray(segments) || segments.length === 0) {
     return null;
   }
@@ -35,11 +33,7 @@ export const InlineSegments = ({
             : undefined;
 
           return (
-            <a
-              key={key}
-              href={segment.href}
-              {...externalProps}
-            >
+            <a key={key} href={segment.href} {...externalProps}>
               {content}
             </a>
           );

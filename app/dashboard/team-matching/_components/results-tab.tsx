@@ -36,11 +36,8 @@ export const ResultsTab = ({
           <SelectContent>
             {runs.map((run) => (
               <SelectItem key={run.id} value={run.id}>
-                {new Date(run.run_at).toLocaleString(
-                  "en-US"
-                )}{" "}
-                — {run.status} ({run.stats.total_teams}{" "}
-                teams)
+                {new Date(run.run_at).toLocaleString("en-US")} — {run.status} (
+                {run.stats.total_teams} teams)
               </SelectItem>
             ))}
           </SelectContent>
@@ -58,9 +55,7 @@ export const ResultsTab = ({
 
       {!loadingTeams && teams.length > 0 && (
         <>
-          <p className="text-sm text-muted-foreground">
-            {teams.length} teams
-          </p>
+          <p className="text-sm text-muted-foreground">{teams.length} teams</p>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {teams.map((team) => (
               <TeamResultCard key={team.id} team={team} />
@@ -69,13 +64,11 @@ export const ResultsTab = ({
         </>
       )}
 
-      {!loadingTeams &&
-        teams.length === 0 &&
-        runs.length > 0 && (
-          <p className="text-sm text-muted-foreground">
-            Select a run above to view its teams.
-          </p>
-        )}
+      {!loadingTeams && teams.length === 0 && runs.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          Select a run above to view its teams.
+        </p>
+      )}
     </div>
   );
 };

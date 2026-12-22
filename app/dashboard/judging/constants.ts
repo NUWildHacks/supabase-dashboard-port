@@ -1,10 +1,6 @@
 import rooms from "@/data/rooms.json";
 
-import {
-  JudgingAssignment,
-  JudgingForm,
-  Project,
-} from "./types";
+import { JudgingAssignment, JudgingForm, Project } from "./types";
 
 export const NO_TRACK = "None" as const;
 export const TRACKS = [NO_TRACK] as const;
@@ -14,8 +10,7 @@ export const ROOMS = rooms;
 export const ROUND_1_DEADLINE = 1800152100000; // January 16, 2027 8:15 PM CT
 
 export const SUBMITTED_STATUS = "Submitted" as const;
-export const NOT_SUBMITTED_STATUS =
-  "Not submitted" as const;
+export const NOT_SUBMITTED_STATUS = "Not submitted" as const;
 export const SUBMISSION_STATUSES = [
   SUBMITTED_STATUS,
   NOT_SUBMITTED_STATUS,
@@ -34,19 +29,13 @@ export const JUDGING_FORM_FIELDS = {
   comments: "comments",
   created_at: "created_at",
   updated_at: "updated_at",
-} as const satisfies Record<
-  keyof Omit<JudgingForm, "id">,
-  string
->;
+} as const satisfies Record<keyof Omit<JudgingForm, "id">, string>;
 
 export const PROJECT_FIELDS = {
   name: "name",
   track: "track",
   devpost_url: "devpost_url",
-} as const satisfies Record<
-  keyof Omit<Project, "id">,
-  string
->;
+} as const satisfies Record<keyof Omit<Project, "id">, string>;
 
 export const JUDGING_ASSIGNMENT_FIELDS = {
   judge_id: "judge_id",
@@ -55,7 +44,4 @@ export const JUDGING_ASSIGNMENT_FIELDS = {
   order: "order",
   judging_round: "judging_round",
   room_id: "room_id",
-} as const satisfies Record<
-  keyof Omit<JudgingAssignment, "id">,
-  string
->;
+} as const satisfies Record<keyof Omit<JudgingAssignment, "id">, string>;

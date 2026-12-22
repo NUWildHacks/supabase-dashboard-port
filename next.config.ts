@@ -14,10 +14,8 @@ import {
   VIRTUAL_ZOOM_JUDGING_PATH,
 } from "./constants/routes.constants";
 
-const discordInviteDestination = process.env
-  .DISCORD_INVITE_URL as string;
-const discordTeamDestination = process.env
-  .DISCORD_TEAM_URL as string;
+const discordInviteDestination = process.env.DISCORD_INVITE_URL as string;
+const discordTeamDestination = process.env.DISCORD_TEAM_URL as string;
 const virtualZoomJudgingDestination = process.env
   .VIRTUAL_ZOOM_JUDGING_URL as string;
 
@@ -52,8 +50,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Permissions-Policy",
-            value:
-              "camera=(self), microphone=(), geolocation=(), payment=()",
+            value: "camera=(self), microphone=(), geolocation=(), payment=()",
           },
         ],
       },

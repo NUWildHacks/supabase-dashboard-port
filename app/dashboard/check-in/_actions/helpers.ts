@@ -18,14 +18,8 @@ export const getCheckInRedirectPath = (): string => {
   return `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_CHECK_IN_PATH)}`;
 };
 
-export const isAllowedScannableRole = (
-  role: User["role"]
-): boolean => {
-  return (
-    role === PARTICIPANT ||
-    role === JUDGE ||
-    role === JUDGE_AND_MENTOR
-  );
+export const isAllowedScannableRole = (role: User["role"]): boolean => {
+  return role === PARTICIPANT || role === JUDGE || role === JUDGE_AND_MENTOR;
 };
 
 export const parseScanPayload = (

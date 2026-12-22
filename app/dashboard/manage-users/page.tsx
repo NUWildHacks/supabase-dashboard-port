@@ -8,15 +8,9 @@ import {
   JUDGE,
   JUDGE_AND_MENTOR,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  getConfig,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig } from "@/lib/server";
 
-import {
-  JudgingAssignmentsTable,
-  UsersTable,
-} from "./_components";
+import { JudgingAssignmentsTable, UsersTable } from "./_components";
 import {
   getJudgingAssignmentsMap,
   getParticipantCount,
@@ -27,8 +21,7 @@ import {
 const ManageUsersPage = async () => {
   const redirectPath = `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_MANAGE_USERS_PATH)}`;
 
-  const { role, id } =
-    await getAuthenticatedUser(redirectPath);
+  const { role, id } = await getAuthenticatedUser(redirectPath);
   if (role !== ADMIN) redirect(DASHBOARD_PATH);
 
   const [
@@ -46,8 +39,7 @@ const ManageUsersPage = async () => {
   ]);
 
   const judges = users.filter(
-    (user) =>
-      user.role === JUDGE || user.role === JUDGE_AND_MENTOR
+    (user) => user.role === JUDGE || user.role === JUDGE_AND_MENTOR
   );
 
   return (
@@ -62,9 +54,7 @@ const ManageUsersPage = async () => {
         />
       </div>
       <div className="flex flex-col gap-4">
-        <h2 className="text-md font-semibold">
-          Judging Assignments
-        </h2>
+        <h2 className="text-md font-semibold">Judging Assignments</h2>
         <JudgingAssignmentsTable
           judgingAssignmentsMap={judgingAssignmentsMap}
           projectsMap={projectsMap}

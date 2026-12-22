@@ -8,10 +8,7 @@ import {
   RESUMES_BUCKET,
   RESUMES_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import { ActionResult } from "@/types";
 
 import { ResumeMetadata } from "../types";
@@ -54,32 +51,20 @@ export const getResumeDownloadUrl =
         };
       }
 
-      const { storage_path } = resumeRow as Omit<
-        ResumeMetadata,
-        "id"
-      >;
+      const { storage_path } = resumeRow as Omit<ResumeMetadata, "id">;
 
       const { data, error } = await supabaseAdmin.storage
         .from(RESUMES_BUCKET)
-        .createSignedUrl(
-          storage_path,
-          SIGNED_URL_EXPIRES_IN_SECONDS
-        );
+        .createSignedUrl(storage_path, SIGNED_URL_EXPIRES_IN_SECONDS);
       if (error) throw error;
 
       return { success: true, url: data.signedUrl };
     } catch (error) {
       const detailedError =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
-      console.error(
-        "Get resume download URL error:",
-        detailedError
-      );
+        error instanceof Error ? error.message : "An unknown error occurred";
+      console.error("Get resume download URL error:", detailedError);
 
-      const isProduction =
-        process.env.APP_ENV === "production";
+      const isProduction = process.env.APP_ENV === "production";
       const errorMessage = isProduction
         ? "An unknown error occurred. Please try again."
         : detailedError;

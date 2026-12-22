@@ -18,12 +18,7 @@ type EventItemProps = Pick<
 > &
   Pick<
     Event,
-    | "id"
-    | "category"
-    | "title"
-    | "start_time"
-    | "end_time"
-    | "location"
+    "id" | "category" | "title" | "start_time" | "end_time" | "location"
   >;
 
 const EventItem = ({
@@ -52,17 +47,11 @@ const EventItem = ({
         <ItemDescription className="flex flex-row items-center gap-2">
           <Badge variant="secondary">{category}</Badge>
           <span className="flex items-center gap-1 text-xs font-medium text-nowrap">
-            <Clock
-              className="size-3 shrink-0"
-              aria-hidden="true"
-            />
+            <Clock className="size-3 shrink-0" aria-hidden="true" />
             {getEventTimeRange(start_time, end_time)}
           </span>
           <span className="flex items-center gap-1 text-xs font-medium text-nowrap">
-            <MapPin
-              className="size-3 shrink-0"
-              aria-hidden="true"
-            />
+            <MapPin className="size-3 shrink-0" aria-hidden="true" />
             {location}
           </span>
         </ItemDescription>

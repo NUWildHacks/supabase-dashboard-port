@@ -15,8 +15,7 @@ const CrowdFavoriteAdminLink = () => {
         <CardHeader>
           <CardTitle>Crowd Favorite Projects</CardTitle>
           <CardDescription>
-            View all opted-in projects, and vote counts once
-            voting has started.
+            View all opted-in projects, and vote counts once voting has started.
           </CardDescription>
         </CardHeader>
       </Card>

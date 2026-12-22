@@ -19,17 +19,10 @@ export const signInWithProvider = async (
 ) => {
   const supabase = createSupabaseBrowserClient();
 
-  const searchParams = new URLSearchParams(
-    window.location.search
-  );
-  const redirectTo = validateRedirectPath(
-    searchParams.get("redirect")
-  );
+  const searchParams = new URLSearchParams(window.location.search);
+  const redirectTo = validateRedirectPath(searchParams.get("redirect"));
 
-  const callbackUrl = new URL(
-    AUTH_CALLBACK_PATH,
-    window.location.origin
-  );
+  const callbackUrl = new URL(AUTH_CALLBACK_PATH, window.location.origin);
   callbackUrl.searchParams.set("redirect", redirectTo);
 
   const { error } = await supabase.auth.signInWithOAuth({

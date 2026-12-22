@@ -27,8 +27,7 @@ export const getParticipantSuggestions = async (): Promise<
 > => {
   try {
     const redirectPath = `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_PATH)}`;
-    const { id: userId, role } =
-      await getAuthenticatedUser(redirectPath);
+    const { id: userId, role } = await getAuthenticatedUser(redirectPath);
 
     const { data: config } = await supabaseAdmin
       .from(WILDHACKS_CONFIG_TABLE)
@@ -37,8 +36,7 @@ export const getParticipantSuggestions = async (): Promise<
       .maybeSingle()
       .throwOnError();
     // Participants see suggestions only after admins release the results.
-    if (role !== ADMIN && config?.results_released !== true)
-      return [];
+    if (role !== ADMIN && config?.results_released !== true) return [];
 
     const mode = config?.team_matching_mode ?? "dev";
     const effectiveMode = role === ADMIN ? mode : "prod";
@@ -79,18 +77,16 @@ export const getParticipantSuggestions = async (): Promise<
         rank: (results.length + 1) as 1 | 2 | 3,
         team_id: team.id,
         // The card shows only names and roles, so do not send other members' survey answers.
-        members: team.members.map(
-          ({ user_id, name, roles }) => ({
-            user_id,
-            name,
-            roles,
-            skills: {},
-            experience_level: "",
-            work_style: "",
-            gender_preference: "",
-            where_staying: "",
-          })
-        ),
+        members: team.members.map(({ user_id, name, roles }) => ({
+          user_id,
+          name,
+          roles,
+          skills: {},
+          experience_level: "",
+          work_style: "",
+          gender_preference: "",
+          where_staying: "",
+        })),
         score: team.score,
         match_reasons: team.match_reasons,
         where_to_meet: team.where_to_meet,
@@ -110,8 +106,8 @@ export const getParticipantSuggestions = async (): Promise<
           .range(from, to)
           .throwOnError()
       );
-      const primary = fromRows<MatchedTeam>(teamRows).find(
-        (t) => t.members.some((m) => m.user_id === userId)
+      const primary = fromRows<MatchedTeam>(teamRows).find((t) =>
+        t.members.some((m) => m.user_id === userId)
       );
       if (primary) tryAdd(primary);
 
@@ -120,17 +116,13 @@ export const getParticipantSuggestions = async (): Promise<
       // Alternative formations (alt1, alt2)
       const { data: formationRows } = await supabaseAdmin
         .from(formationsTable)
-        .select(
-          "run_id, formation_index, teams, fingerprint"
-        )
+        .select("run_id, formation_index, teams, fingerprint")
         .in(
           "id",
           [1, 2].map((i) => `${run.id}_alt${i}`)
         )
         .throwOnError();
-      const formations = fromRows<TeamFormation>(
-        formationRows
-      ).sort(
+      const formations = fromRows<TeamFormation>(formationRows).sort(
         (a, b) => a.formation_index - b.formation_index
       );
       for (const formation of formations) {

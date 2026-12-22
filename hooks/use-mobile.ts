@@ -9,16 +9,11 @@ const subscribe = (onChange: () => void) => {
   return () => mql.removeEventListener("change", onChange);
 };
 
-const getSnapshot = () =>
-  window.innerWidth < MOBILE_BREAKPOINT;
+const getSnapshot = () => window.innerWidth < MOBILE_BREAKPOINT;
 
 // The server has no window, so it renders the desktop layout first.
 const getServerSnapshot = () => false;
 
 export function useIsMobile() {
-  return React.useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

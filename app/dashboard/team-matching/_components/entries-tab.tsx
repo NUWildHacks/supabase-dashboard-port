@@ -13,13 +13,8 @@ import {
 import { useEntriesTable } from "../_hooks/use-entries-table";
 import type { IntakeEntry } from "../_lib/lib";
 
-export function EntriesTab({
-  entries,
-}: {
-  entries: IntakeEntry[];
-}) {
-  const { search, setSearch, table, columns } =
-    useEntriesTable(entries);
+export function EntriesTab({ entries }: { entries: IntakeEntry[] }) {
+  const { search, setSearch, table, columns } = useEntriesTable(entries);
 
   return (
     <div className="flex flex-col gap-4">

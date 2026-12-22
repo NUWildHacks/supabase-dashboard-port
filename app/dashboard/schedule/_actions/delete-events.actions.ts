@@ -8,10 +8,7 @@ import {
   LOGIN_PATH,
 } from "@/constants";
 import { chunkList } from "@/lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import type { ActionResult } from "@/types";
 
 import type { Event } from "../types";
@@ -43,13 +40,10 @@ export const deleteEvents = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     console.error("Delete event error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

@@ -9,10 +9,7 @@ import {
   ADMIN,
   WAITLISTED,
 } from "@/constants";
-import {
-  PROJECTS_TABLE,
-  USERS_TABLE,
-} from "@/constants/db.constants";
+import { PROJECTS_TABLE, USERS_TABLE } from "@/constants/db.constants";
 import type { WildHacksStatistics } from "@/types";
 
 import { ROUND_1 } from "../app/dashboard/judging/constants";
@@ -48,21 +45,15 @@ export const calculateStatistics = cache(
       return count ?? 0;
     };
 
-    const [
-      participants,
-      waitlisted,
-      judges,
-      mentors,
-      admins,
-      projects,
-    ] = await Promise.all([
-      countUsers(PARTICIPANT),
-      countUsers(WAITLISTED),
-      countUsers(JUDGE),
-      countUsers(JUDGE_AND_MENTOR),
-      countUsers(ADMIN),
-      countProjects(),
-    ]);
+    const [participants, waitlisted, judges, mentors, admins, projects] =
+      await Promise.all([
+        countUsers(PARTICIPANT),
+        countUsers(WAITLISTED),
+        countUsers(JUDGE),
+        countUsers(JUDGE_AND_MENTOR),
+        countUsers(ADMIN),
+        countProjects(),
+      ]);
 
     // Projects do not record a submission time yet, so submissions stays 0 (same as before the migration).
     const submissions = 0;

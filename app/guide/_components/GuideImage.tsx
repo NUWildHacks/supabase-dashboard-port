@@ -18,12 +18,7 @@ const GuideImage = ({ src, alt }: GuideImageProps) => {
   return (
     <span className="guide-content-img">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={resolvedSrc}
-        alt={alt}
-        className="guide-img"
-        loading="lazy"
-      />
+      <img src={resolvedSrc} alt={alt} className="guide-img" loading="lazy" />
     </span>
   );
 };

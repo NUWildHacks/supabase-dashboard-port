@@ -53,19 +53,16 @@ const useCrowdFavoriteOptInForm = ({
     name: "team_members",
   });
 
-  const [validatedTeamMembers, setValidatedTeamMembers] =
-    useState<ValidatedTeamMember[]>([]);
-  const [isConfirmDialogOpen, setIsConfirmDialogOpen] =
-    useState(false);
+  const [validatedTeamMembers, setValidatedTeamMembers] = useState<
+    ValidatedTeamMember[]
+  >([]);
+  const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
   const [pendingSubmission, setPendingSubmission] =
     useState<CrowdFavoriteOptInFormSchema | null>(null);
-  const [isValidatingMembers, setIsValidatingMembers] =
-    useState(false);
+  const [isValidatingMembers, setIsValidatingMembers] = useState(false);
 
   const handleAddTeamMember = () => {
-    if (
-      fields.length >= CROWD_FAVORITE_MAX_ADDITIONAL_MEMBERS
-    ) {
+    if (fields.length >= CROWD_FAVORITE_MAX_ADDITIONAL_MEMBERS) {
       return;
     }
 
@@ -89,8 +86,8 @@ const useCrowdFavoriteOptInForm = ({
     setIsValidatingMembers(true);
 
     try {
-      const normalizedMembers = data.team_members.map(
-        (member) => member.email.trim().toLowerCase()
+      const normalizedMembers = data.team_members.map((member) =>
+        member.email.trim().toLowerCase()
       );
 
       if (normalizedMembers.length === 0) {
@@ -99,9 +96,7 @@ const useCrowdFavoriteOptInForm = ({
       }
 
       const verificationResults = await Promise.all(
-        normalizedMembers.map((email) =>
-          verifyTeamMemberEmail(email)
-        )
+        normalizedMembers.map((email) => verifyTeamMemberEmail(email))
       );
 
       let hasError = false;
@@ -135,11 +130,8 @@ const useCrowdFavoriteOptInForm = ({
     }
   };
 
-  const onPrepareSubmit = async (
-    data: CrowdFavoriteOptInFormSchema
-  ) => {
-    const verificationResults =
-      await validateTeamMembers(data);
+  const onPrepareSubmit = async (data: CrowdFavoriteOptInFormSchema) => {
+    const verificationResults = await validateTeamMembers(data);
     if (verificationResults === null) return;
 
     setPendingSubmission(data);
@@ -149,9 +141,7 @@ const useCrowdFavoriteOptInForm = ({
   const onConfirmSubmit = async () => {
     if (!pendingSubmission) return;
 
-    const result = await optInToCrowdFavorite(
-      pendingSubmission
-    );
+    const result = await optInToCrowdFavorite(pendingSubmission);
 
     if (!result.success) {
       if (result.field) {
@@ -161,16 +151,14 @@ const useCrowdFavoriteOptInForm = ({
         });
       }
 
-      toast.error(
-        "Could not submit crowd favorite opt-in",
-        { description: result.error }
-      );
+      toast.error("Could not submit crowd favorite opt-in", {
+        description: result.error,
+      });
       return;
     }
 
     toast.success("Crowd favorite opt-in submitted", {
-      description:
-        "Your team has been opted in successfully.",
+      description: "Your team has been opted in successfully.",
     });
 
     setIsConfirmDialogOpen(false);

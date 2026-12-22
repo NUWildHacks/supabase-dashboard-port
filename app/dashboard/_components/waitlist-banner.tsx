@@ -16,16 +16,10 @@ const WaitlistBanner = () => {
       className="w-full border-b-2 border-yellow-600 bg-yellow-400 px-4 py-3 text-yellow-950 dark:border-yellow-700 dark:bg-yellow-500"
     >
       <div className="mx-auto flex max-w-5xl items-center justify-center gap-3">
-        <Hourglass
-          aria-hidden="true"
-          className="size-5 shrink-0"
-        />
+        <Hourglass aria-hidden="true" className="size-5 shrink-0" />
         <p className="text-sm">
-          <span className="font-bold">
-            You are on the waitlist.
-          </span>{" "}
-          The event is full right now, but please stay tuned
-          for updates!
+          <span className="font-bold">You are on the waitlist.</span> The event
+          is full right now, but please stay tuned for updates!
         </p>
       </div>
     </div>

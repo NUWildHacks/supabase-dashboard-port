@@ -22,24 +22,16 @@ const judgingAssignmentsCsvSchema = z.object({
     .max(100, "Project ID must be 100 characters or less"),
   project_name: plainTextSingleLineSchema
     .min(1, "Project name is required")
-    .max(
-      100,
-      "Project name must be 100 characters or less"
-    ),
+    .max(100, "Project name must be 100 characters or less"),
   devpost_url: secureUrlSchema,
   order: z.preprocess(
     (val) => (typeof val === "string" ? val.trim() : val),
-    z.coerce
-      .number()
-      .pipe(z.number().int("Order must be a whole number"))
+    z.coerce.number().pipe(z.number().int("Order must be a whole number"))
   ),
   judging_round: z.enum(ROUNDS, {
     message: "Invalid judging round",
   }),
-  room_id: z.union([
-    z.literal(""),
-    z.enum(ROOMS, { message: "Invalid room" }),
-  ]),
+  room_id: z.union([z.literal(""), z.enum(ROOMS, { message: "Invalid room" })]),
 });
 
 export const judgingAssignmentsCsvArraySchema = z.array(

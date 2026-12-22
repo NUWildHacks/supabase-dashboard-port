@@ -15,15 +15,8 @@ import {
   isWithinRateLimit,
   RATE_LIMIT_TOO_MANY_ATTEMPTS,
 } from "@/lib/rate-limit.lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-  getConfig,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  CrowdFavoriteProject,
-} from "@/types";
+import { getAuthenticatedUser, requireRole, getConfig } from "@/lib/server";
+import type { ActionResult, CrowdFavoriteProject } from "@/types";
 
 import { getCrowdFavoriteProjectForUser } from "../_lib";
 import {
@@ -35,8 +28,7 @@ import { isCrowdFavoriteOptInOpen } from "../constants";
 // Same limit as verifyTeamMemberEmail, on the same rate-limit key (one call per email checked).
 const EMAIL_LOOKUP_LIMIT = 30;
 
-type CrowdFavoriteOptInResult =
-  ActionResult<CrowdFavoriteOptInFormSchema>;
+type CrowdFavoriteOptInResult = ActionResult<CrowdFavoriteOptInFormSchema>;
 
 type CandidateMember = {
   id: string;
@@ -64,8 +56,7 @@ const optInToCrowdFavorite = async (
       };
     }
 
-    const parsed =
-      crowdFavoriteOptInFormSchema.safeParse(rawData);
+    const parsed = crowdFavoriteOptInFormSchema.safeParse(rawData);
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0];
       const firstField = firstIssue.path[0];
@@ -83,17 +74,14 @@ const optInToCrowdFavorite = async (
     const data = parsed.data;
     const now = Date.now();
 
-    const normalizedEmails = data.team_members.map(
-      (member) => member.email.trim().toLowerCase()
+    const normalizedEmails = data.team_members.map((member) =>
+      member.email.trim().toLowerCase()
     );
 
-    if (
-      normalizedEmails.includes(caller.email.toLowerCase())
-    ) {
+    if (normalizedEmails.includes(caller.email.toLowerCase())) {
       return {
         success: false,
-        error:
-          "Do not include your own email in team members",
+        error: "Do not include your own email in team members",
         field: "team_members",
       };
     }
@@ -131,11 +119,7 @@ const optInToCrowdFavorite = async (
     );
 
     const candidateMembers: CandidateMember[] = [];
-    for (
-      let index = 0;
-      index < candidateResults.length;
-      index += 1
-    ) {
+    for (let index = 0; index < candidateResults.length; index += 1) {
       const { data: user } = candidateResults[index];
       const email = normalizedEmails[index];
 
@@ -165,8 +149,7 @@ const optInToCrowdFavorite = async (
     if (await getCrowdFavoriteProjectForUser(caller.id)) {
       return {
         success: false,
-        error:
-          "You are already assigned to a crowd favorite project",
+        error: "You are already assigned to a crowd favorite project",
       };
     }
 
@@ -178,15 +161,11 @@ const optInToCrowdFavorite = async (
       .maybeSingle()
       .throwOnError();
     if (!callerRow) {
-      throw new Error(
-        "Authenticated user no longer exists"
-      );
+      throw new Error("Authenticated user no longer exists");
     }
 
     if (callerRow.role !== PARTICIPANT) {
-      throw new Error(
-        "Only participants can opt in to crowd favorite"
-      );
+      throw new Error("Only participants can opt in to crowd favorite");
     }
 
     const { data: teammateRows } = await supabaseAdmin
@@ -199,36 +178,29 @@ const optInToCrowdFavorite = async (
       .throwOnError();
 
     candidateMembers.forEach((member) => {
-      const teammate = teammateRows.find(
-        (row) => row.id === member.id
-      );
+      const teammate = teammateRows.find((row) => row.id === member.id);
 
       if (!teammate) {
-        throw new Error(
-          `Participant ${member.email} no longer exists`
-        );
+        throw new Error(`Participant ${member.email} no longer exists`);
       }
 
       if (teammate.role !== PARTICIPANT) {
-        throw new Error(
-          `${member.email} is not a participant`
-        );
+        throw new Error(`${member.email} is not a participant`);
       }
     });
 
-    const teamMembers: CrowdFavoriteProject["team_members"] =
-      [
-        {
-          id: caller.id,
-          first_name: caller.first_name,
-          email: caller.email.toLowerCase(),
-        },
-        ...candidateMembers.map((member) => ({
-          id: member.id,
-          first_name: member.first_name,
-          email: member.email,
-        })),
-      ];
+    const teamMembers: CrowdFavoriteProject["team_members"] = [
+      {
+        id: caller.id,
+        first_name: caller.first_name,
+        email: caller.email.toLowerCase(),
+      },
+      ...candidateMembers.map((member) => ({
+        id: member.id,
+        first_name: member.first_name,
+        email: member.email,
+      })),
+    ];
 
     // The database function checks again, under a lock, that no member is on another project,
     // so two opt-ins at the same time cannot place one person on two projects.
@@ -255,16 +227,10 @@ const optInToCrowdFavorite = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Crowd favorite opt-in error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Crowd favorite opt-in error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

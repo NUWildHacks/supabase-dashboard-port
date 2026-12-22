@@ -1,18 +1,12 @@
 "use client";
 
-import {
-  PropsWithChildren,
-  ReactNode,
-  useEffect,
-  useRef,
-} from "react";
+import { PropsWithChildren, ReactNode, useEffect, useRef } from "react";
 
 /**
  * Height of the banner. The fixed desktop sidebar moves down by this value. The Tailwind classes
  * in dashboard-sidebar.tsx spell out the same name, so change both together.
  */
-const DASHBOARD_BANNER_HEIGHT_VAR =
-  "--dashboard-banner-height";
+const DASHBOARD_BANNER_HEIGHT_VAR = "--dashboard-banner-height";
 
 type DashboardBannerSlotProps = PropsWithChildren<{
   banner?: ReactNode;
@@ -49,19 +43,14 @@ const DashboardBannerSlot = ({
 
     return () => {
       observer.disconnect();
-      root.style.removeProperty(
-        DASHBOARD_BANNER_HEIGHT_VAR
-      );
+      root.style.removeProperty(DASHBOARD_BANNER_HEIGHT_VAR);
     };
   }, [hasBanner]);
 
   return (
     <div ref={rootRef}>
       {hasBanner && (
-        <div
-          ref={bannerRef}
-          className="sticky top-0 z-20 w-full"
-        >
+        <div ref={bannerRef} className="sticky top-0 z-20 w-full">
           {banner}
         </div>
       )}

@@ -78,10 +78,7 @@ const getTimeFromMilliseconds = (milliseconds: number) => {
  * // Returns: "April 11, 8:00 AM - 5:00 PM"
  * ```
  */
-const getEventTimeRange = (
-  start_time: number,
-  end_time: number
-) => {
+const getEventTimeRange = (start_time: number, end_time: number) => {
   const startDate = new Date(start_time);
   const month = MONTH_ABBREVIATIONS[startDate.getMonth()];
   const day = startDate.getDate();
@@ -117,17 +114,11 @@ const getSendTime = (sendMilliseconds: number) => {
   if (diffMilliseconds < ONE_MINUTE) {
     return "Less than a minute ago";
   } else if (diffMilliseconds < ONE_HOUR) {
-    const minutes = Math.floor(
-      diffMilliseconds / ONE_MINUTE
-    );
-    return minutes === 1
-      ? `${minutes} minute ago`
-      : `${minutes} minutes ago`;
+    const minutes = Math.floor(diffMilliseconds / ONE_MINUTE);
+    return minutes === 1 ? `${minutes} minute ago` : `${minutes} minutes ago`;
   } else if (diffMilliseconds < ONE_DAY) {
     const hours = Math.floor(diffMilliseconds / ONE_HOUR);
-    return hours === 1
-      ? `${hours} hour ago`
-      : `${hours} hours ago`;
+    return hours === 1 ? `${hours} hour ago` : `${hours} hours ago`;
   } else {
     return getDateFromMilliseconds(sendMilliseconds);
   }
@@ -145,9 +136,7 @@ const getSendTime = (sendMilliseconds: number) => {
  * // Returns: Date object for April 11, 2026 at 8:00 AM
  * ```
  */
-const millisecondsToDate = (
-  milliseconds: number
-): Date | undefined => {
+const millisecondsToDate = (milliseconds: number): Date | undefined => {
   if (!milliseconds || milliseconds <= 0) return undefined;
   return new Date(milliseconds);
 };
@@ -166,10 +155,7 @@ const millisecondsToDate = (
  * // Returns: milliseconds for April 11, 2026 at 2:30 PM
  * ```
  */
-const combineDateAndTime = (
-  date: Date | undefined,
-  time: string
-): number => {
+const combineDateAndTime = (date: Date | undefined, time: string): number => {
   if (!date || !time) return 0;
   const [hours, minutes] = time.split(":").map(Number);
   const combined = new Date(date);
@@ -189,16 +175,11 @@ const combineDateAndTime = (
  * // Returns: "14:30"
  * ```
  */
-const millisecondsToTime = (
-  milliseconds: number
-): string => {
+const millisecondsToTime = (milliseconds: number): string => {
   if (!milliseconds || milliseconds <= 0) return "";
   const date = new Date(milliseconds);
   const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(
-    2,
-    "0"
-  );
+  const minutes = String(date.getMinutes()).padStart(2, "0");
   return `${hours}:${minutes}`;
 };
 
@@ -214,9 +195,7 @@ const millisecondsToTime = (
  * // Returns: Date object for March 10, 2026
  * ```
  */
-const parseDateLabel = (
-  dateLabel: string
-): Date | undefined => {
+const parseDateLabel = (dateLabel: string): Date | undefined => {
   if (!dateLabel) return undefined;
 
   // Format: "Mar 10, 2026"
@@ -274,8 +253,7 @@ const findDayLabel = (
 ): string | undefined => {
   if (timestamp === undefined) return undefined;
   const matchingDay = availableDays.find(
-    (day) =>
-      timestamp >= day.startMs && timestamp < day.endMs
+    (day) => timestamp >= day.startMs && timestamp < day.endMs
   );
   return matchingDay?.label;
 };

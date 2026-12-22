@@ -2,11 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import {
-  SubmitHandler,
-  useForm,
-  UseFormReturn,
-} from "react-hook-form";
+import { SubmitHandler, useForm, UseFormReturn } from "react-hook-form";
 import { toast } from "sonner";
 
 import {
@@ -18,10 +14,7 @@ import {
 import { WildHacksConfig } from "@/types";
 
 import { saveEvent, SaveEventData } from "../_actions";
-import {
-  eventFormDialogSchema,
-  EventFormDialogSchema,
-} from "../_schemas";
+import { eventFormDialogSchema, EventFormDialogSchema } from "../_schemas";
 import { CalendarDay, Event } from "../types";
 
 export type UseEventFormDialogReturn = {
@@ -31,19 +24,14 @@ export type UseEventFormDialogReturn = {
   handleOpenEventFormDialog: (event?: Event) => void;
   onSubmit: SubmitHandler<EventFormDialogSchema>;
   isSubmitting: boolean;
-} & Pick<
-  UseFormReturn<EventFormDialogSchema>,
-  "control" | "handleSubmit"
->;
+} & Pick<UseFormReturn<EventFormDialogSchema>, "control" | "handleSubmit">;
 
 export const useEventFormDialog = (
   start_time: WildHacksConfig["start_time"],
   end_time: WildHacksConfig["end_time"],
   availableDays: CalendarDay[]
 ): UseEventFormDialogReturn => {
-  const [eventId, setEventId] = useState<
-    Event["id"] | undefined
-  >(undefined);
+  const [eventId, setEventId] = useState<Event["id"] | undefined>(undefined);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const {
@@ -76,23 +64,14 @@ export const useEventFormDialog = (
         return;
       }
 
-      const startTimeMs = combineDateAndTime(
-        dayDate,
-        data.start_time
-      );
-      const endTimeMs = combineDateAndTime(
-        dayDate,
-        data.end_time
-      );
+      const startTimeMs = combineDateAndTime(dayDate, data.start_time);
+      const endTimeMs = combineDateAndTime(dayDate, data.end_time);
 
       if (startTimeMs === 0 || endTimeMs === 0) {
-        setError(
-          startTimeMs === 0 ? "start_time" : "end_time",
-          {
-            type: "manual",
-            message: "Invalid time format",
-          }
-        );
+        setError(startTimeMs === 0 ? "start_time" : "end_time", {
+          type: "manual",
+          message: "Invalid time format",
+        });
         return;
       }
 
@@ -128,9 +107,7 @@ export const useEventFormDialog = (
       setIsOpen(false);
     } catch (error) {
       const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
+        error instanceof Error ? error.message : "An unknown error occurred";
       console.error("Save event error:", errorMessage);
 
       toast.error("Failed to save event", {
@@ -145,18 +122,12 @@ export const useEventFormDialog = (
 
     reset({
       category: event?.category,
-      day:
-        findDayLabel(event?.start_time, availableDays) ??
-        "",
+      day: findDayLabel(event?.start_time, availableDays) ?? "",
       title: event?.title ?? "",
       body: event?.body ?? "",
       location: event?.location ?? "",
-      start_time: event?.start_time
-        ? millisecondsToTime(event.start_time)
-        : "",
-      end_time: event?.end_time
-        ? millisecondsToTime(event.end_time)
-        : "",
+      start_time: event?.start_time ? millisecondsToTime(event.start_time) : "",
+      end_time: event?.end_time ? millisecondsToTime(event.end_time) : "",
     });
   };
 

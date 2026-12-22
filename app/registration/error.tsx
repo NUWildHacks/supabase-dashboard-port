@@ -14,10 +14,7 @@ import {
 import { ROOT_PATH } from "@/constants";
 import type { ErrorPageProps } from "@/types";
 
-const RegistrationError = ({
-  error,
-  reset,
-}: ErrorPageProps) => {
+const RegistrationError = ({ error, reset }: ErrorPageProps) => {
   useEffect(() => {
     console.log(error);
   }, [error]);
@@ -28,8 +25,8 @@ const RegistrationError = ({
         <CardHeader>
           <CardTitle>Oops! 🫣</CardTitle>
           <CardDescription>
-            Something went wrong while processing your
-            request. We&apos;re sorry about that!
+            Something went wrong while processing your request. We&apos;re sorry
+            about that!
           </CardDescription>
         </CardHeader>
         <CardFooter className="flex-row-reverse">

@@ -1,12 +1,7 @@
 "use client";
 
 import type { Column } from "@tanstack/react-table";
-import {
-  ArrowDown,
-  ArrowUp,
-  ChevronsUpDown,
-  CircleIcon,
-} from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronsUpDown, CircleIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -86,10 +81,7 @@ const DataTableColumnHeader = <TData, TValue>({
         </Button>
       </DropdownMenuTrigger>
       {/* min-w-0: fit the menu to the short sort options, not the 8rem default. */}
-      <DropdownMenuContent
-        align="start"
-        className="min-w-0"
-      >
+      <DropdownMenuContent align="start" className="min-w-0">
         {/* Plain items with the dot on the right. The ShadCN radio item puts its dot on the
             left. role and aria-checked keep the radio meaning for screen readers. */}
         {SORT_OPTIONS.map(({ direction, label }) => {

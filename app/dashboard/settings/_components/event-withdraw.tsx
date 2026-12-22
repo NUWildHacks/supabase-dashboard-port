@@ -26,17 +26,11 @@ const EventWithdraw = () => {
   const { isWithdrawing, withdraw } = useEventWithdraw();
 
   return (
-    <Item
-      variant="outline"
-      className="w-full shadow-sm bg-card"
-    >
+    <Item variant="outline" className="w-full shadow-sm bg-card">
       <ItemContent>
-        <ItemHeader className="font-medium">
-          Withdraw
-        </ItemHeader>
+        <ItemHeader className="font-medium">Withdraw</ItemHeader>
         <ItemDescription>
-          If you can no longer participate, you can withdraw
-          from the event.
+          If you can no longer participate, you can withdraw from the event.
         </ItemDescription>
       </ItemContent>
       <ItemActions>
@@ -46,20 +40,14 @@ const EventWithdraw = () => {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>
-                Are you absolutely sure?
-              </DialogTitle>
+              <DialogTitle>Are you absolutely sure?</DialogTitle>
               <DialogDescription>
-                You must re-register to the event if you
-                want to participate.
+                You must re-register to the event if you want to participate.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
               <DialogClose asChild>
-                <Button
-                  variant="outline"
-                  disabled={isWithdrawing}
-                >
+                <Button variant="outline" disabled={isWithdrawing}>
                   Go Back
                 </Button>
               </DialogClose>

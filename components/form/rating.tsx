@@ -2,10 +2,7 @@
 
 import { Star } from "lucide-react";
 import { useState } from "react";
-import {
-  FieldValues,
-  UseControllerReturn,
-} from "react-hook-form";
+import { FieldValues, UseControllerReturn } from "react-hook-form";
 
 import { cn } from "@/lib";
 

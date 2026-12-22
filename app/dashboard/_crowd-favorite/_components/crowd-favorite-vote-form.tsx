@@ -71,26 +71,19 @@ const CrowdFavoriteVoteForm = ({
     return (
       <Card>
         <CardHeader>
-          <CardTitle>
-            Your current crowd favorite vote
-          </CardTitle>
+          <CardTitle>Your current crowd favorite vote</CardTitle>
           <CardDescription>
-            You can update your vote while the voting window
-            remains open.
+            You can update your vote while the voting window remains open.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-sm">
-            <span className="font-medium">
-              Selected project:
-            </span>{" "}
+            <span className="font-medium">Selected project:</span>{" "}
             {currentVotedProjectName}
           </p>
         </CardContent>
         <CardFooter>
-          <Button onClick={handleEditVote}>
-            Edit choice
-          </Button>
+          <Button onClick={handleEditVote}>Edit choice</Button>
         </CardFooter>
       </Card>
     );
@@ -102,8 +95,8 @@ const CrowdFavoriteVoteForm = ({
         <CardHeader>
           <CardTitle>Vote for Crowd Favorite</CardTitle>
           <CardDescription>
-            Enter the room password and submit your vote.
-            Project names are the only visible options.
+            Enter the room password and submit your vote. Project names are the
+            only visible options.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -117,9 +110,7 @@ const CrowdFavoriteVoteForm = ({
                   name="crowd_favorite_password"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor={field.name}>
                         Crowd Favorite Password
                       </FieldLabel>
@@ -144,9 +135,7 @@ const CrowdFavoriteVoteForm = ({
                   name="selected_project_id"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor={field.name}>
                         Selected Team or Project
                       </FieldLabel>
@@ -163,10 +152,7 @@ const CrowdFavoriteVoteForm = ({
                         </SelectTrigger>
                         <SelectContent>
                           {projects.map((project) => (
-                            <SelectItem
-                              key={project.id}
-                              value={project.id}
-                            >
+                            <SelectItem key={project.id} value={project.id}>
                               {project.project_name}
                             </SelectItem>
                           ))}
@@ -187,9 +173,8 @@ const CrowdFavoriteVoteForm = ({
         </CardContent>
         <CardFooter className="flex flex-col items-start gap-2">
           <p className="text-xs text-muted-foreground">
-            While edits are allowed during the voting
-            window, your final selection at close is the
-            recorded result.
+            While edits are allowed during the voting window, your final
+            selection at close is the recorded result.
           </p>
           <Button
             type="submit"
@@ -205,16 +190,12 @@ const CrowdFavoriteVoteForm = ({
         </CardFooter>
       </Card>
 
-      <Dialog
-        open={isConfirmDialogOpen}
-        onOpenChange={setIsConfirmDialogOpen}
-      >
+      <Dialog open={isConfirmDialogOpen} onOpenChange={setIsConfirmDialogOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Confirm your vote</DialogTitle>
             <DialogDescription>
-              You can still edit your vote while the voting
-              window is open.
+              You can still edit your vote while the voting window is open.
             </DialogDescription>
           </DialogHeader>
 
@@ -226,10 +207,7 @@ const CrowdFavoriteVoteForm = ({
             >
               Cancel
             </Button>
-            <Button
-              onClick={onConfirmSubmit}
-              disabled={isSubmitting}
-            >
+            <Button onClick={onConfirmSubmit} disabled={isSubmitting}>
               {isSubmitting ? (
                 <Loader2 className="size-4 animate-spin" />
               ) : (

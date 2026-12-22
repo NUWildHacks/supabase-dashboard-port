@@ -16,12 +16,8 @@ type GuideShellProps = {
   readonly entries: GuideSearchEntry[];
 };
 
-const GuideShell = ({
-  children,
-  entries,
-}: GuideShellProps) => {
-  const [isNavigationOpen, setIsNavigationOpen] =
-    useState(false);
+const GuideShell = ({ children, entries }: GuideShellProps) => {
+  const [isNavigationOpen, setIsNavigationOpen] = useState(false);
 
   useEffect(() => {
     if (!isNavigationOpen) {
@@ -47,9 +43,7 @@ const GuideShell = ({
       <GuideTopbar
         entries={entries}
         isNavigationOpen={isNavigationOpen}
-        onToggleNavigation={() =>
-          setIsNavigationOpen((open) => !open)
-        }
+        onToggleNavigation={() => setIsNavigationOpen((open) => !open)}
       />
       <div className="guide-body">
         <aside
@@ -57,9 +51,7 @@ const GuideShell = ({
           className="guide-sidebar"
           aria-label="Guide navigation"
         >
-          <GuideNavigation
-            onNavigate={() => setIsNavigationOpen(false)}
-          />
+          <GuideNavigation onNavigate={() => setIsNavigationOpen(false)} />
         </aside>
         <main className="guide-main" role="main">
           <div className="guide-content">

@@ -32,14 +32,8 @@ const COLUMNS: ColumnDef<IntakeEntry>[] = [
     cell: ({ row }) => (
       <div className="flex flex-wrap gap-1">
         {row.original.preferred_roles.map((r) => (
-          <Badge
-            key={r}
-            variant="secondary"
-            className="text-xs"
-          >
-            {r
-              .replace(" Engineer", "")
-              .replace(" Scientist", "")}
+          <Badge key={r} variant="secondary" className="text-xs">
+            {r.replace(" Engineer", "").replace(" Scientist", "")}
           </Badge>
         ))}
       </div>
@@ -58,9 +52,7 @@ const COLUMNS: ColumnDef<IntakeEntry>[] = [
     accessorKey: "preferred_team_size",
     header: "Size",
     cell: ({ row }) => (
-      <span className="text-sm">
-        {row.original.preferred_team_size}
-      </span>
+      <span className="text-sm">{row.original.preferred_team_size}</span>
     ),
   },
   {
@@ -69,19 +61,11 @@ const COLUMNS: ColumnDef<IntakeEntry>[] = [
     cell: ({ row }) => {
       const names = row.original.required_teammate_names;
       if (!names || names.length === 0)
-        return (
-          <span className="text-sm text-muted-foreground">
-            —
-          </span>
-        );
+        return <span className="text-sm text-muted-foreground">—</span>;
       return (
         <div className="flex flex-wrap gap-1">
           {names.map((name) => (
-            <Badge
-              key={name}
-              variant="outline"
-              className="text-xs"
-            >
+            <Badge key={name} variant="outline" className="text-xs">
               {name}
             </Badge>
           ))}
@@ -139,9 +123,7 @@ export const useEntriesTable = (
     () =>
       entries.filter(
         (e) =>
-          e.name
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
+          e.name.toLowerCase().includes(search.toLowerCase()) ||
           e.preferred_roles.some((r) =>
             r.toLowerCase().includes(search.toLowerCase())
           )

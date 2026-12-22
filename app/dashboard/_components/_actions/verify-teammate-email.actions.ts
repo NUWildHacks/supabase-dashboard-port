@@ -12,17 +12,13 @@ import {
   isWithinRateLimit,
   RATE_LIMIT_TOO_MANY_ATTEMPTS,
 } from "@/lib/rate-limit.lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 
 // Each lookup is one call, so a participant can check about 30 emails every 10 minutes.
 const LOOKUP_LIMIT = 30;
 
 export type VerifyTeammateEmailResult =
-  | { success: true; name: string }
-  | { success: false; error: string };
+  { success: true; name: string } | { success: false; error: string };
 
 /**
  * Check that an email belongs to a registered participant and return their first name.
@@ -36,8 +32,7 @@ export const verifyTeammateEmail = async (
     const caller = await getAuthenticatedUser(redirectPath);
 
     const roleCheck = requireRole(caller, PARTICIPANT);
-    if (roleCheck)
-      return roleCheck as { success: false; error: string };
+    if (roleCheck) return roleCheck as { success: false; error: string };
 
     if (
       !(await isWithinRateLimit(
@@ -65,8 +60,7 @@ export const verifyTeammateEmail = async (
     if (!user) {
       return {
         success: false,
-        error:
-          "No registered participant found with this email.",
+        error: "No registered participant found with this email.",
       };
     }
 
@@ -76,13 +70,8 @@ export const verifyTeammateEmail = async (
     };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Teammate email verification error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Teammate email verification error:", detailedError);
     return {
       success: false,
       error: "Could not verify email. Please try again.",

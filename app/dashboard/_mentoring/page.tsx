@@ -14,8 +14,7 @@ const MentoringPage = async () => {
   const redirectPath = `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_MENTORING_PATH)}`;
 
   const user = await getAuthenticatedUser(redirectPath);
-  if (user.role !== JUDGE_AND_MENTOR)
-    redirect(DASHBOARD_PATH);
+  if (user.role !== JUDGE_AND_MENTOR) redirect(DASHBOARD_PATH);
 
   return <MentoringDisplay {...user} />;
 };

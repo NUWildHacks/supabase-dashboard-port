@@ -1,11 +1,7 @@
 "use client";
 
 import { Loader2, OctagonAlert, X } from "lucide-react";
-import {
-  type FormEvent,
-  type KeyboardEvent,
-  useState,
-} from "react";
+import { type FormEvent, type KeyboardEvent, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -91,8 +87,7 @@ const WORK_STYLE_OPTIONS = [
   },
   {
     value: "in_between",
-    label:
-      "In between: I try my best, without the pressure to win",
+    label: "In between: I try my best, without the pressure to win",
   },
 ] as const;
 
@@ -147,9 +142,7 @@ type FormState = {
 const INITIAL_FORM_STATE: FormState = {
   experience_level: "",
   preferred_roles: [],
-  skills: Object.fromEntries(
-    SKILL_OPTIONS.map((skill) => [skill, 0])
-  ),
+  skills: Object.fromEntries(SKILL_OPTIONS.map((skill) => [skill, 0])),
   additional_notes: "",
   preferred_team_size: 4,
   work_style: "",
@@ -178,67 +171,42 @@ const TeamMatchingIntake = ({
   eventStartTime,
 }: TeamMatchingIntakeProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [form, setForm] = useState<FormState>(
-    INITIAL_FORM_STATE
-  );
+  const [form, setForm] = useState<FormState>(INITIAL_FORM_STATE);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(hasSubmitted);
 
-  const [consentChecked, setConsentChecked] =
-    useState(false);
+  const [consentChecked, setConsentChecked] = useState(false);
 
   const [teammateInput, setTeammateInput] = useState("");
-  const [teammateVerifying, setTeammateVerifying] =
-    useState(false);
-  const [teammateError, setTeammateError] = useState<
-    string | null
-  >(null);
+  const [teammateVerifying, setTeammateVerifying] = useState(false);
+  const [teammateError, setTeammateError] = useState<string | null>(null);
 
-  const handleChange = (
-    field: keyof FormState,
-    value: string
-  ) => {
+  const handleChange = (field: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleAddTeammate = async () => {
-    const teammateEmail = teammateInput
-      .trim()
-      .toLowerCase();
+    const teammateEmail = teammateInput.trim().toLowerCase();
     setTeammateError(null);
 
     if (!teammateEmail) return;
 
     if (teammateEmail === email.toLowerCase()) {
-      setTeammateError(
-        "You can't add yourself as a teammate."
-      );
+      setTeammateError("You can't add yourself as a teammate.");
       return;
     }
 
-    if (
-      form.required_teammates.some(
-        (t) => t.email === teammateEmail
-      )
-    ) {
+    if (form.required_teammates.some((t) => t.email === teammateEmail)) {
       setTeammateError("This email is already added.");
       return;
     }
 
-    if (
-      form.required_teammates.length >=
-      MAX_REQUIRED_TEAMMATES
-    ) {
-      setTeammateError(
-        "You can add at most 3 required teammates."
-      );
+    if (form.required_teammates.length >= MAX_REQUIRED_TEAMMATES) {
+      setTeammateError("You can add at most 3 required teammates.");
       return;
     }
 
-    if (
-      form.required_teammates.length + 2 >=
-      form.preferred_team_size
-    ) {
+    if (form.required_teammates.length + 2 >= form.preferred_team_size) {
       setTeammateError(
         `Adding this teammate would fill your preferred team of ${form.preferred_team_size}. You don't need matching — connect with them directly.`
       );
@@ -250,9 +218,7 @@ const TeamMatchingIntake = ({
     setTeammateVerifying(false);
 
     if (!result.success) {
-      setTeammateError(
-        result.error ?? "Could not verify email."
-      );
+      setTeammateError(result.error ?? "Could not verify email.");
       return;
     }
 
@@ -266,9 +232,7 @@ const TeamMatchingIntake = ({
     setTeammateInput("");
   };
 
-  const handleTeammateKeyDown = (
-    e: KeyboardEvent<HTMLInputElement>
-  ) => {
+  const handleTeammateKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();
       handleAddTeammate();
@@ -289,17 +253,13 @@ const TeamMatchingIntake = ({
     e.preventDefault();
 
     const missing: string[] = [];
-    if (!form.experience_level)
-      missing.push("Experience level");
-    if (form.preferred_team_size < 2)
-      missing.push("Preferred team size");
-    if (form.preferred_roles.length === 0)
-      missing.push("Preferred roles");
+    if (!form.experience_level) missing.push("Experience level");
+    if (form.preferred_team_size < 2) missing.push("Preferred team size");
+    if (form.preferred_roles.length === 0) missing.push("Preferred roles");
     if (Object.values(form.skills).every((v) => v === 0))
       missing.push("Skills");
     if (!form.work_style) missing.push("Work style");
-    if (!form.gender_preference)
-      missing.push("Team gender preference");
+    if (!form.gender_preference) missing.push("Team gender preference");
     // if (!form.where_staying) missing.push("Overnight stay");
     if (!consentChecked) missing.push("Consent");
 
@@ -310,10 +270,7 @@ const TeamMatchingIntake = ({
       return;
     }
 
-    if (
-      form.required_teammates.length + 1 >=
-      form.preferred_team_size
-    ) {
+    if (form.required_teammates.length + 1 >= form.preferred_team_size) {
       toast.error(
         "Your required teammates already fill your preferred team size",
         {
@@ -328,13 +285,9 @@ const TeamMatchingIntake = ({
 
     const result = await submitTeamMatchingIntake({
       ...form,
-      gender_preference:
-        form.gender_preference || "no_preference",
-      where_staying:
-        form.where_staying || "prefer_not_to_say",
-      required_teammates: form.required_teammates.map(
-        (t) => t.email
-      ),
+      gender_preference: form.gender_preference || "no_preference",
+      where_staying: form.where_staying || "prefer_not_to_say",
+      required_teammates: form.required_teammates.map((t) => t.email),
       consent: consentChecked,
     });
 
@@ -361,21 +314,17 @@ const TeamMatchingIntake = ({
   };
 
   const hasFullTeam =
-    form.required_teammates.length + 1 >=
-    form.preferred_team_size;
+    form.required_teammates.length + 1 >= form.preferred_team_size;
 
   return (
     <>
       <Card className="shadow-xs h-full flex flex-col">
         <CardHeader>
-          <CardTitle>
-            No team yet? We&lsquo;ll help you find one.
-          </CardTitle>
+          <CardTitle>No team yet? We&lsquo;ll help you find one.</CardTitle>
           <CardDescription>
-            Answer a few questions and we&lsquo;ll suggest
-            teams based on skills, interests, and vibe.
-            Totally optional &mdash; you&lsquo;re always
-            free to form your own team.
+            Answer a few questions and we&lsquo;ll suggest teams based on
+            skills, interests, and vibe. Totally optional &mdash; you&lsquo;re
+            always free to form your own team.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-1 flex items-center justify-center">
@@ -408,26 +357,21 @@ const TeamMatchingIntake = ({
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-hidden flex flex-col">
           <DialogHeader className="shrink-0">
-            <DialogTitle>
-              Team Matching Interest Form
-            </DialogTitle>
+            <DialogTitle>Team Matching Interest Form</DialogTitle>
             <DialogDescription>
-              Help us match you with a compatible team. Some
-              key details are required so we can suggest
-              good matches, while the rest is optional but
-              helps us fine-tune your match.
+              Help us match you with a compatible team. Some key details are
+              required so we can suggest good matches, while the rest is
+              optional but helps us fine-tune your match.
             </DialogDescription>
           </DialogHeader>
 
           <div className="overflow-y-auto overscroll-contain -mx-6 px-6 flex-1">
             {submitted ? (
               <div className="flex flex-col items-center gap-3 py-8 text-center">
-                <p className="text-lg font-semibold">
-                  You&apos;re all set!
-                </p>
+                <p className="text-lg font-semibold">You&apos;re all set!</p>
                 <p className="text-muted-foreground text-sm">
-                  Team suggestions will go live right after
-                  the opening ceremony! Check back then.
+                  Team suggestions will go live right after the opening
+                  ceremony! Check back then.
                 </p>
                 <DialogClose asChild>
                   <Button className="mt-2">Close</Button>
@@ -443,19 +387,14 @@ const TeamMatchingIntake = ({
                     Looks like you already have a full team!
                   </EmptyTitle>
                   <EmptyDescription>
-                    You&apos;ve specified 3 required
-                    teammates — that&apos;s a full team of 4
-                    including yourself. Team matching
-                    isn&apos;t needed, close this and
-                    connect with your teammates directly!
+                    You&apos;ve specified 3 required teammates — that&apos;s a
+                    full team of 4 including yourself. Team matching isn&apos;t
+                    needed, close this and connect with your teammates directly!
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
             ) : (
-              <form
-                id="team-matching-form"
-                onSubmit={handleSubmit}
-              >
+              <form id="team-matching-form" onSubmit={handleSubmit}>
                 <FieldGroup>
                   <FieldSet disabled={isSubmitting}>
                     <FieldGroup>
@@ -464,39 +403,21 @@ const TeamMatchingIntake = ({
                           <FieldLabel htmlFor="first_name">
                             First name
                           </FieldLabel>
-                          <Input
-                            id="first_name"
-                            value={firstName}
-                            disabled
-                          />
+                          <Input id="first_name" value={firstName} disabled />
                         </Field>
                         <Field>
-                          <FieldLabel htmlFor="last_name">
-                            Last name
-                          </FieldLabel>
-                          <Input
-                            id="last_name"
-                            value={lastName}
-                            disabled
-                          />
+                          <FieldLabel htmlFor="last_name">Last name</FieldLabel>
+                          <Input id="last_name" value={lastName} disabled />
                         </Field>
                       </div>
 
                       <Field>
-                        <FieldLabel htmlFor="school">
-                          School
-                        </FieldLabel>
-                        <Input
-                          id="school"
-                          value={school}
-                          disabled
-                        />
+                        <FieldLabel htmlFor="school">School</FieldLabel>
+                        <Input id="school" value={school} disabled />
                       </Field>
 
                       <Field>
-                        <FieldLabel htmlFor="field_of_study">
-                          Major
-                        </FieldLabel>
+                        <FieldLabel htmlFor="field_of_study">Major</FieldLabel>
                         <Input
                           id="field_of_study"
                           value={fieldOfStudy}
@@ -509,17 +430,12 @@ const TeamMatchingIntake = ({
                       <Field>
                         <FieldLabel htmlFor="experience_level">
                           Experience level{" "}
-                          <span className="text-destructive">
-                            *
-                          </span>
+                          <span className="text-destructive">*</span>
                         </FieldLabel>
                         <Select
                           value={form.experience_level}
                           onValueChange={(v) =>
-                            handleChange(
-                              "experience_level",
-                              v
-                            )
+                            handleChange("experience_level", v)
                           }
                         >
                           <SelectTrigger
@@ -545,9 +461,7 @@ const TeamMatchingIntake = ({
                       <Field>
                         <FieldLabel htmlFor="preferred_team_size">
                           Preferred team size{" "}
-                          <span className="text-destructive">
-                            *
-                          </span>
+                          <span className="text-destructive">*</span>
                         </FieldLabel>
                         <div className="flex gap-2 mt-1">
                           {[2, 3, 4].map((size) => (
@@ -562,8 +476,7 @@ const TeamMatchingIntake = ({
                                 }))
                               }
                               className={`rounded-full border px-4 py-1 text-sm transition-colors ${
-                                form.preferred_team_size ===
-                                size
+                                form.preferred_team_size === size
                                   ? "bg-primary text-primary-foreground border-primary"
                                   : "bg-background text-foreground border-border hover:bg-muted"
                               } disabled:opacity-50 disabled:cursor-not-allowed`}
@@ -577,9 +490,7 @@ const TeamMatchingIntake = ({
                       <Field>
                         <FieldLabel>
                           What roles are you interested in?{" "}
-                          <span className="text-destructive">
-                            *
-                          </span>
+                          <span className="text-destructive">*</span>
                         </FieldLabel>
                         <div
                           role="group"
@@ -588,9 +499,7 @@ const TeamMatchingIntake = ({
                         >
                           {ROLE_OPTIONS.map((role) => {
                             const selected =
-                              form.preferred_roles.includes(
-                                role
-                              );
+                              form.preferred_roles.includes(role);
                             return (
                               <button
                                 key={role}
@@ -600,16 +509,11 @@ const TeamMatchingIntake = ({
                                 onClick={() =>
                                   setForm((prev) => ({
                                     ...prev,
-                                    preferred_roles:
-                                      selected
-                                        ? prev.preferred_roles.filter(
-                                            (r) =>
-                                              r !== role
-                                          )
-                                        : [
-                                            ...prev.preferred_roles,
-                                            role,
-                                          ],
+                                    preferred_roles: selected
+                                      ? prev.preferred_roles.filter(
+                                          (r) => r !== role
+                                        )
+                                      : [...prev.preferred_roles, role],
                                   }))
                                 }
                                 className={`rounded-full border px-3 py-1 text-sm transition-colors ${
@@ -627,20 +531,15 @@ const TeamMatchingIntake = ({
 
                       <Field>
                         <FieldLabel>
-                          Skills{" "}
-                          <span className="text-destructive">
-                            *
-                          </span>
+                          Skills <span className="text-destructive">*</span>
                         </FieldLabel>
                         <p className="text-muted-foreground text-xs mb-3">
-                          Rate your proficiency from 0
-                          (none) to 5 (expert). Rate at
-                          least one.
+                          Rate your proficiency from 0 (none) to 5 (expert).
+                          Rate at least one.
                         </p>
                         <div className="flex flex-col gap-3">
                           {SKILL_OPTIONS.map((skill) => {
-                            const value =
-                              form.skills[skill] ?? 0;
+                            const value = form.skills[skill] ?? 0;
                             return (
                               <div
                                 key={skill}
@@ -676,34 +575,21 @@ const TeamMatchingIntake = ({
 
                       <Field>
                         <FieldLabel htmlFor="work_style">
-                          Work style{" "}
-                          <span className="text-destructive">
-                            *
-                          </span>
+                          Work style <span className="text-destructive">*</span>
                         </FieldLabel>
                         <Select
                           value={form.work_style}
-                          onValueChange={(v) =>
-                            handleChange("work_style", v)
-                          }
+                          onValueChange={(v) => handleChange("work_style", v)}
                         >
-                          <SelectTrigger
-                            id="work_style"
-                            className="w-full"
-                          >
+                          <SelectTrigger id="work_style" className="w-full">
                             <SelectValue placeholder="Select your work style" />
                           </SelectTrigger>
                           <SelectContent>
-                            {WORK_STYLE_OPTIONS.map(
-                              ({ value, label }) => (
-                                <SelectItem
-                                  key={value}
-                                  value={value}
-                                >
-                                  {label}
-                                </SelectItem>
-                              )
-                            )}
+                            {WORK_STYLE_OPTIONS.map(({ value, label }) => (
+                              <SelectItem key={value} value={value}>
+                                {label}
+                              </SelectItem>
+                            ))}
                           </SelectContent>
                         </Select>
                       </Field>
@@ -720,10 +606,7 @@ const TeamMatchingIntake = ({
                         <Select
                           value={form.gender_preference}
                           onValueChange={(v) =>
-                            handleChange(
-                              "gender_preference",
-                              v
-                            )
+                            handleChange("gender_preference", v)
                           }
                         >
                           <SelectTrigger
@@ -735,10 +618,7 @@ const TeamMatchingIntake = ({
                           <SelectContent>
                             {GENDER_PREFERENCE_OPTIONS.map(
                               ({ value, label }) => (
-                                <SelectItem
-                                  key={value}
-                                  value={value}
-                                >
+                                <SelectItem key={value} value={value}>
                                   {label}
                                 </SelectItem>
                               )
@@ -791,16 +671,13 @@ const TeamMatchingIntake = ({
                           </span>
                         </FieldLabel>
                         <p className="text-muted-foreground text-xs mb-2">
-                          Enter the emails of people you
-                          want to be matched with. You can
-                          add up to 3.
+                          Enter the emails of people you want to be matched
+                          with. You can add up to 3.
                         </p>
                         <div className="rounded-md border border-yellow-400/60 bg-yellow-50 dark:bg-yellow-950/30 p-3 text-xs text-yellow-800 dark:text-yellow-300 mb-3">
-                          <strong>Heads up:</strong> This
-                          only works if both of you add each
-                          other{"'"}s email. If one person{" "}
-                          {"doesn't"}, this preference will
-                          be ignored.
+                          <strong>Heads up:</strong> This only works if both of
+                          you add each other{"'"}s email. If one person{" "}
+                          {"doesn't"}, this preference will be ignored.
                         </div>
 
                         {form.required_teammates.length <
@@ -812,18 +689,11 @@ const TeamMatchingIntake = ({
                               placeholder="teammate@example.com"
                               value={teammateInput}
                               onChange={(e) => {
-                                setTeammateInput(
-                                  e.target.value
-                                );
+                                setTeammateInput(e.target.value);
                                 setTeammateError(null);
                               }}
-                              onKeyDown={
-                                handleTeammateKeyDown
-                              }
-                              disabled={
-                                isSubmitting ||
-                                teammateVerifying
-                              }
+                              onKeyDown={handleTeammateKeyDown}
+                              disabled={isSubmitting || teammateVerifying}
                             />
                             <Button
                               type="button"
@@ -850,37 +720,30 @@ const TeamMatchingIntake = ({
                           </p>
                         )}
 
-                        {form.required_teammates.length >
-                          0 && (
+                        {form.required_teammates.length > 0 && (
                           <div className="flex flex-wrap gap-2 mt-3">
-                            {form.required_teammates.map(
-                              ({ email, name }) => (
-                                <div
-                                  key={email}
-                                  className="flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-sm"
-                                >
-                                  <span>
-                                    {name}{" "}
-                                    <span className="text-muted-foreground text-xs">
-                                      ({email})
-                                    </span>
+                            {form.required_teammates.map(({ email, name }) => (
+                              <div
+                                key={email}
+                                className="flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-sm"
+                              >
+                                <span>
+                                  {name}{" "}
+                                  <span className="text-muted-foreground text-xs">
+                                    ({email})
                                   </span>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleRemoveTeammate(
-                                        email
-                                      )
-                                    }
-                                    disabled={isSubmitting}
-                                    className="text-muted-foreground hover:text-foreground transition-colors disabled:cursor-not-allowed"
-                                    aria-label={`Remove ${name}`}
-                                  >
-                                    <X className="h-3 w-3" />
-                                  </button>
-                                </div>
-                              )
-                            )}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveTeammate(email)}
+                                  disabled={isSubmitting}
+                                  className="text-muted-foreground hover:text-foreground transition-colors disabled:cursor-not-allowed"
+                                  aria-label={`Remove ${name}`}
+                                >
+                                  <X className="h-3 w-3" />
+                                </button>
+                              </div>
+                            ))}
                           </div>
                         )}
                       </Field>
@@ -893,16 +756,11 @@ const TeamMatchingIntake = ({
                         </FieldLabel>
                         <Textarea
                           id="additional_notes"
-                          maxLength={
-                            MAX_ADDITIONAL_NOTES_LENGTH
-                          }
+                          maxLength={MAX_ADDITIONAL_NOTES_LENGTH}
                           placeholder="Any project ideas, constraints, or other notes…"
                           value={form.additional_notes}
                           onChange={(e) =>
-                            handleChange(
-                              "additional_notes",
-                              e.target.value
-                            )
+                            handleChange("additional_notes", e.target.value)
                           }
                           disabled={isSubmitting}
                           className="text-sm"
@@ -915,29 +773,24 @@ const TeamMatchingIntake = ({
 
                 <div className="flex flex-col items-start gap-3 mt-6 mb-6">
                   <p className="text-sm leading-snug">
-                    We’ll use your responses to suggest
-                    potential teammates based on your
-                    skills, interests, and work style. Your
-                    name, role, and profile may be shared
-                    with your suggested matches. This is
-                    totally optional—you’re always free to
-                    form your own team.
+                    We’ll use your responses to suggest potential teammates
+                    based on your skills, interests, and work style. Your name,
+                    role, and profile may be shared with your suggested matches.
+                    This is totally optional—you’re always free to form your own
+                    team.
                   </p>
                   <div className="flex w-full items-start gap-3 rounded-md border p-4">
                     <Checkbox
                       id="consent"
                       checked={consentChecked}
-                      onCheckedChange={(v) =>
-                        setConsentChecked(v === true)
-                      }
+                      onCheckedChange={(v) => setConsentChecked(v === true)}
                       disabled={isSubmitting}
                     />
                     <label
                       htmlFor="consent"
                       className="text-sm leading-snug cursor-pointer select-none"
                     >
-                      I agree to participate in team
-                      matching
+                      I agree to participate in team matching
                     </label>
                   </div>
                 </div>
@@ -948,11 +801,7 @@ const TeamMatchingIntake = ({
           {!submitted && !hasFullTeam && (
             <DialogFooter className="shrink-0 mt-4">
               <DialogClose asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={isSubmitting}
-                >
+                <Button type="button" variant="outline" disabled={isSubmitting}>
                   Cancel
                 </Button>
               </DialogClose>
@@ -961,11 +810,7 @@ const TeamMatchingIntake = ({
                 type="submit"
                 disabled={isSubmitting || !consentChecked}
               >
-                {isSubmitting ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  "Submit"
-                )}
+                {isSubmitting ? <Loader2 className="animate-spin" /> : "Submit"}
               </Button>
             </DialogFooter>
           )}

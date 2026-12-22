@@ -7,10 +7,7 @@ import {
   LOGIN_PATH,
   PARTICIPANT,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  getConfig,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig } from "@/lib/server";
 
 import {
   CrowdFavoriteAdminProjectList,
@@ -43,21 +40,14 @@ const CrowdFavoritePage = async () => {
   const config = await getConfig();
 
   if (user.role === ADMIN) {
-    const showVoteCount =
-      await hasCrowdFavoriteVotingStarted(config);
-    const votingClosed =
-      await isCrowdFavoriteVotingClosed(config);
-    const projects =
-      await getCrowdFavoriteProjectsWithVoteCount(
-        showVoteCount
-      );
+    const showVoteCount = await hasCrowdFavoriteVotingStarted(config);
+    const votingClosed = await isCrowdFavoriteVotingClosed(config);
+    const projects = await getCrowdFavoriteProjectsWithVoteCount(showVoteCount);
 
     return (
       <div className="flex flex-1 flex-col gap-6">
         <section className="flex flex-col gap-2">
-          <h1 className="text-2xl font-semibold">
-            Crowd favorite projects
-          </h1>
+          <h1 className="text-2xl font-semibold">Crowd favorite projects</h1>
           <p className="max-w-3xl text-sm text-muted-foreground">
             {votingClosed
               ? "Voting is closed. The top-ranked project is highlighted below."
@@ -77,24 +67,15 @@ const CrowdFavoritePage = async () => {
   }
 
   const optInOpen = await isCrowdFavoriteOptInOpen(config);
-  const inPresentationPhase =
-    await isCrowdFavoritePresentationPhase(config);
-  const votingOpen =
-    await isCrowdFavoriteVotingOpen(config);
-  const votingClosed =
-    await isCrowdFavoriteVotingClosed(config);
+  const inPresentationPhase = await isCrowdFavoritePresentationPhase(config);
+  const votingOpen = await isCrowdFavoriteVotingOpen(config);
+  const votingClosed = await isCrowdFavoriteVotingClosed(config);
 
-  const crowdFavoriteProject =
-    await getCrowdFavoriteProjectForUser(user.id);
-  const [crowdFavoriteProjects, votedProjectId] =
-    await Promise.all([
-      votingOpen
-        ? getAllCrowdFavoriteProjects()
-        : Promise.resolve([]),
-      votingOpen
-        ? getUserVotedProjectId(user.id)
-        : Promise.resolve(null),
-    ]);
+  const crowdFavoriteProject = await getCrowdFavoriteProjectForUser(user.id);
+  const [crowdFavoriteProjects, votedProjectId] = await Promise.all([
+    votingOpen ? getAllCrowdFavoriteProjects() : Promise.resolve([]),
+    votingOpen ? getUserVotedProjectId(user.id) : Promise.resolve(null),
+  ]);
 
   const participantTitle = votingOpen
     ? "Voting is open"
@@ -124,9 +105,7 @@ const CrowdFavoritePage = async () => {
         <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
           Crowd Favorite
         </p>
-        <h1 className="text-2xl font-semibold">
-          {participantTitle}
-        </h1>
+        <h1 className="text-2xl font-semibold">{participantTitle}</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">
           {participantDescription}
         </p>
@@ -134,15 +113,11 @@ const CrowdFavoritePage = async () => {
 
       {votingOpen ? (
         <CrowdFavoriteVoteForm
-          projects={crowdFavoriteProjects.map(
-            (project) => ({
-              id: project.id,
-              project_name: project.project_name,
-            })
-          )}
-          initialVotedProjectId={
-            votedProjectId ?? undefined
-          }
+          projects={crowdFavoriteProjects.map((project) => ({
+            id: project.id,
+            project_name: project.project_name,
+          }))}
+          initialVotedProjectId={votedProjectId ?? undefined}
         />
       ) : crowdFavoriteProject ? (
         <CrowdFavoriteOptedInView
@@ -162,20 +137,17 @@ const CrowdFavoritePage = async () => {
                 Presentation phase instructions
               </p>
               <p className="text-sm text-muted-foreground">
-                Your team is not opted in. If you want to
-                vote for crowd favorite, be in LR2 by 2:00
-                PM and follow the live in-room announcement
-                for voting.
+                Your team is not opted in. If you want to vote for crowd
+                favorite, be in LR2 by 2:00 PM and follow the live in-room
+                announcement for voting.
               </p>
             </section>
           ) : votingClosed ? (
             <section className="flex flex-col gap-3 rounded-lg border bg-card p-6 shadow-sm">
-              <p className="text-sm font-semibold">
-                Voting is closed
-              </p>
+              <p className="text-sm font-semibold">Voting is closed</p>
               <p className="text-sm text-muted-foreground">
-                The crowd favorite voting window has ended.
-                Final tally is now locked.
+                The crowd favorite voting window has ended. Final tally is now
+                locked.
               </p>
             </section>
           ) : (
@@ -185,8 +157,8 @@ const CrowdFavoritePage = async () => {
                   Crowd favorite opt-in is closed
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  The opt-in form is only available during
-                  the configured phase window.
+                  The opt-in form is only available during the configured phase
+                  window.
                 </p>
               </div>
             </section>

@@ -20,21 +20,16 @@ const isActiveHref = (pathname: string, href: string) => {
   return pathname.startsWith(`${href}/`);
 };
 
-const getSectionContainingPath = (
-  pathname: string
-): string | null => {
+const getSectionContainingPath = (pathname: string): string | null => {
   const item = GUIDE_NAV_ITEMS.find(
     (i) =>
       i.children?.length &&
-      i.children.some(
-        (c) => c.href && isActiveHref(pathname, c.href)
-      )
+      i.children.some((c) => c.href && isActiveHref(pathname, c.href))
   );
   return item?.title ?? null;
 };
 
-const getLevel = (depth: number) =>
-  Math.min(Math.max(depth, 1), 3);
+const getLevel = (depth: number) => Math.min(Math.max(depth, 1), 3);
 
 const renderLeaf = (
   item: GuideNavItem,
@@ -104,8 +99,7 @@ const NavItem = ({
 
   if (item.children && item.children.length > 0) {
     const childActive = item.children.some(
-      (child) =>
-        child.href && isActiveHref(pathname, child.href)
+      (child) => child.href && isActiveHref(pathname, child.href)
     );
     const isOpen = openSections.has(item.title);
 
@@ -119,9 +113,7 @@ const NavItem = ({
           aria-controls={`guide-nav-section-${item.title.replace(/\s+/g, "-").toLowerCase()}`}
           id={`guide-nav-heading-${item.title.replace(/\s+/g, "-").toLowerCase()}`}
         >
-          <span className="guide-nav-heading-text">
-            {item.title}
-          </span>
+          <span className="guide-nav-heading-text">{item.title}</span>
           <ChevronDown
             className={`guide-nav-chevron${isOpen ? " guide-nav-chevron-open" : ""}`}
             aria-hidden
@@ -135,12 +127,7 @@ const NavItem = ({
         >
           {item.children.map((child) => (
             <li key={child.title}>
-              {renderLeaf(
-                child,
-                pathname,
-                depth + 1,
-                onNavigate
-              )}
+              {renderLeaf(child, pathname, depth + 1, onNavigate)}
             </li>
           ))}
         </ul>
@@ -159,13 +146,11 @@ type GuideNavigationProps = {
   onNavigate?: () => void;
 };
 
-const GuideNavigation = ({
-  onNavigate,
-}: GuideNavigationProps) => {
+const GuideNavigation = ({ onNavigate }: GuideNavigationProps) => {
   const pathname = usePathname() ?? "/guide";
-  const [openSections, setOpenSections] = useState<
-    Set<string>
-  >(() => new Set());
+  const [openSections, setOpenSections] = useState<Set<string>>(
+    () => new Set()
+  );
 
   const openSectionForPath = useCallback(() => {
     const section = getSectionContainingPath(pathname);

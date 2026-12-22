@@ -21,17 +21,12 @@ const JudgingRound2Page = async () => {
     redirect(DASHBOARD_PATH);
 
   const judgingAssignmentsWithProject =
-    await getJudgingAssignmentsWithProjectForRound(
-      user.id,
-      ROUND_2
-    );
+    await getJudgingAssignmentsWithProjectForRound(user.id, ROUND_2);
 
   return (
     <JudgingDisplay
       {...user}
-      judgingAssignmentsWithProject={
-        judgingAssignmentsWithProject
-      }
+      judgingAssignmentsWithProject={judgingAssignmentsWithProject}
       currentPath={DASHBOARD_JUDGING_ROUND_2_PATH}
       judgingRound={ROUND_2}
     />

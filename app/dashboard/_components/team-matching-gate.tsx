@@ -12,10 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { createSupabaseBrowserClient } from "@/config/supabase-browser";
-import {
-  DISCORD_TEAM_PATH,
-  WILDHACKS_CONFIG_TABLE,
-} from "@/constants";
+import { DISCORD_TEAM_PATH, WILDHACKS_CONFIG_TABLE } from "@/constants";
 import type { TeamSuggestion } from "@/types";
 
 import { getParticipantSuggestions } from "../_actions/get-participant-suggestions.actions";
@@ -26,8 +23,7 @@ import TeamMatchingResults from "./team-matching-results";
 type Props = {
   hasSubmitted: boolean;
   initialSuggestions: TeamSuggestion[];
-  releasedField?:
-    "results_released" | "results_released_dev";
+  releasedField?: "results_released" | "results_released_dev";
   firstName: string;
   lastName: string;
   email: string;
@@ -43,9 +39,8 @@ export const TeamMatchingGate = ({
   ...intakeProps
 }: Props) => {
   const [released, setReleased] = useState(false);
-  const [suggestions, setSuggestions] = useState<
-    TeamSuggestion[]
-  >(initialSuggestions);
+  const [suggestions, setSuggestions] =
+    useState<TeamSuggestion[]>(initialSuggestions);
   const fetchedRef = useRef(initialSuggestions.length > 0);
 
   useEffect(() => {
@@ -56,11 +51,7 @@ export const TeamMatchingGate = ({
       if (!active) return;
       setReleased(newReleased);
 
-      if (
-        newReleased &&
-        hasSubmitted &&
-        !fetchedRef.current
-      ) {
+      if (newReleased && hasSubmitted && !fetchedRef.current) {
         fetchedRef.current = true;
         const result = await getParticipantSuggestions();
         if (active) setSuggestions(result);
@@ -73,9 +64,7 @@ export const TeamMatchingGate = ({
     };
 
     const channel = supabase
-      .channel(
-        `team-matching-gate-${releasedField}-${crypto.randomUUID()}`
-      )
+      .channel(`team-matching-gate-${releasedField}-${crypto.randomUUID()}`)
       .on(
         "postgres_changes",
         {
@@ -86,9 +75,7 @@ export const TeamMatchingGate = ({
         },
         (payload) => {
           void handleReleased(
-            (payload.new as Record<string, unknown>)[
-              releasedField
-            ] === true
+            (payload.new as Record<string, unknown>)[releasedField] === true
           );
         }
       )
@@ -101,9 +88,7 @@ export const TeamMatchingGate = ({
         .eq("id", "config")
         .maybeSingle();
       await handleReleased(
-        (data as Record<string, unknown> | null)?.[
-          releasedField
-        ] === true
+        (data as Record<string, unknown> | null)?.[releasedField] === true
       );
     })();
 
@@ -114,9 +99,7 @@ export const TeamMatchingGate = ({
   }, [hasSubmitted, releasedField]);
 
   if (hasSubmitted && released && suggestions.length > 0) {
-    return (
-      <TeamMatchingResults suggestions={suggestions} />
-    );
+    return <TeamMatchingResults suggestions={suggestions} />;
   }
 
   if (!hasSubmitted && released) {
@@ -125,17 +108,12 @@ export const TeamMatchingGate = ({
         <CardHeader>
           <CardTitle>Team matching has closed</CardTitle>
           <CardDescription>
-            If you&apos;re still looking for a team, head to
-            Discord — that&apos;s where teams are forming
-            now.
+            If you&apos;re still looking for a team, head to Discord —
+            that&apos;s where teams are forming now.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-1 flex items-center justify-center">
-          <Button
-            variant="outline"
-            className="w-fit gap-2"
-            asChild
-          >
+          <Button variant="outline" className="w-fit gap-2" asChild>
             <a
               href={DISCORD_TEAM_PATH}
               target="_blank"
@@ -150,10 +128,5 @@ export const TeamMatchingGate = ({
     );
   }
 
-  return (
-    <TeamMatchingIntake
-      hasSubmitted={hasSubmitted}
-      {...intakeProps}
-    />
-  );
+  return <TeamMatchingIntake hasSubmitted={hasSubmitted} {...intakeProps} />;
 };

@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  ChangeEvent,
-  RefObject,
-  useRef,
-  useState,
-} from "react";
+import { ChangeEvent, RefObject, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { deleteResume } from "../_actions/delete-resume";
@@ -17,16 +12,12 @@ export type UseResumeUploadReturn = {
   isUploading: boolean;
   isDeleting: boolean;
   handleOpenFileInput: () => void;
-  handleUploadResume: (
-    event: ChangeEvent<HTMLInputElement>
-  ) => Promise<void>;
+  handleUploadResume: (event: ChangeEvent<HTMLInputElement>) => Promise<void>;
   handleDeleteResume: () => Promise<void>;
   handleDownloadResume: () => Promise<void>;
 };
 
-export const useResumeUpload = (
-  fileName?: string
-): UseResumeUploadReturn => {
+export const useResumeUpload = (fileName?: string): UseResumeUploadReturn => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [isUploading, setIsUploading] = useState(false);
@@ -36,9 +27,7 @@ export const useResumeUpload = (
     fileInputRef.current?.click();
   };
 
-  const handleUploadResume = async (
-    event: ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleUploadResume = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
@@ -56,9 +45,7 @@ export const useResumeUpload = (
       toast.success("Resume uploaded successfully");
     } catch (error) {
       const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
+        error instanceof Error ? error.message : "An unknown error occurred";
       toast.error("Failed to upload resume", {
         description: errorMessage,
       });
@@ -84,9 +71,7 @@ export const useResumeUpload = (
       toast.success("Resume deleted successfully");
     } catch (error) {
       const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
+        error instanceof Error ? error.message : "An unknown error occurred";
       toast.error("Failed to delete resume", {
         description: errorMessage,
       });
@@ -110,9 +95,7 @@ export const useResumeUpload = (
       window.open(result.url, "_blank");
     } catch (error) {
       const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
+        error instanceof Error ? error.message : "An unknown error occurred";
       toast.error("Failed to download resume", {
         description: errorMessage,
       });

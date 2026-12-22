@@ -6,9 +6,7 @@ type SelectedUsersListProps = {
 };
 
 /** A scrollable list of the users that a confirm dialog will change (name, email, role). */
-const SelectedUsersList = ({
-  users,
-}: SelectedUsersListProps) => {
+const SelectedUsersList = ({ users }: SelectedUsersListProps) => {
   return (
     <ul className="max-h-60 divide-y overflow-y-auto rounded-md border text-sm">
       {users.map((user) => (
@@ -20,9 +18,7 @@ const SelectedUsersList = ({
             <p className="truncate font-medium">
               {user.first_name} {user.last_name}
             </p>
-            <p className="truncate text-muted-foreground">
-              {user.email}
-            </p>
+            <p className="truncate text-muted-foreground">{user.email}</p>
           </div>
           <Badge variant="secondary" className="shrink-0">
             {user.role}

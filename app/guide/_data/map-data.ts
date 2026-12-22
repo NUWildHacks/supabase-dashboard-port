@@ -9,9 +9,7 @@ type MapRow = {
   readonly notes?: string;
 };
 
-const text = (content: string): InlineSegment[] => [
-  { content },
-];
+const text = (content: string): InlineSegment[] => [{ content }];
 
 export const saturdaySpaces: MapRow[] = [
   {
@@ -86,8 +84,7 @@ export const saturdaySpaces: MapRow[] = [
       },
     ],
     description: "Help Desk and Snacks",
-    notes:
-      "Organizer staffed area with snacks and supplies.",
+    notes: "Organizer staffed area with snacks and supplies.",
   },
 
   {

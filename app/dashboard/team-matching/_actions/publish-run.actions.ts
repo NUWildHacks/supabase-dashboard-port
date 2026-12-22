@@ -3,19 +3,9 @@
 import { revalidatePath } from "next/cache";
 
 import supabaseAdmin from "@/config/supabase-admin";
-import {
-  ADMIN,
-  DASHBOARD_PATH,
-  LOGIN_PATH,
-} from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  TeamMatchingMode,
-} from "@/types";
+import { ADMIN, DASHBOARD_PATH, LOGIN_PATH } from "@/constants";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
+import type { ActionResult, TeamMatchingMode } from "@/types";
 
 export const publishRun = async (
   runId: string,
@@ -47,9 +37,7 @@ export const publishRun = async (
     return { success: true };
   } catch (error) {
     const msg =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     return { success: false, error: msg };
   }
 };

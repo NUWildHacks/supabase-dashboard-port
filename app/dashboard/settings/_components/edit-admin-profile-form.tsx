@@ -5,11 +5,7 @@ import { Controller } from "react-hook-form";
 
 import { useEditAdminProfileForm } from "@/app/dashboard/settings/_hooks";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   FieldGroup,
   FieldSet,
@@ -35,9 +31,7 @@ type EditAdminProfileFormProps = {
   adminUser: AdminUser;
 };
 
-const EditAdminProfileForm = ({
-  adminUser,
-}: EditAdminProfileFormProps) => {
+const EditAdminProfileForm = ({ adminUser }: EditAdminProfileFormProps) => {
   const {
     control,
     handleSubmit,
@@ -50,10 +44,7 @@ const EditAdminProfileForm = ({
   return (
     <Card className="shadow-sm">
       <CardContent>
-        <form
-          id="edit-profile-form"
-          onSubmit={handleSubmit(onSubmit)}
-        >
+        <form id="edit-profile-form" onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup>
             <FieldSet disabled={isSubmitting}>
               <FieldGroup>
@@ -62,9 +53,7 @@ const EditAdminProfileForm = ({
                     name="first_name"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -92,9 +81,7 @@ const EditAdminProfileForm = ({
                     name="last_name"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -126,11 +113,7 @@ const EditAdminProfileForm = ({
                   >
                     Email
                   </FieldLabel>
-                  <Input
-                    id="email"
-                    value={adminUser.email}
-                    disabled
-                  />
+                  <Input id="email" value={adminUser.email} disabled />
                 </Field>
 
                 <Field>
@@ -140,11 +123,7 @@ const EditAdminProfileForm = ({
                   >
                     Role
                   </FieldLabel>
-                  <Input
-                    id="role"
-                    value={adminUser.role}
-                    disabled
-                  />
+                  <Input id="role" value={adminUser.role} disabled />
                 </Field>
               </FieldGroup>
             </FieldSet>
@@ -157,9 +136,7 @@ const EditAdminProfileForm = ({
                   name="dietary_restrictions"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -179,18 +156,14 @@ const EditAdminProfileForm = ({
                         </MultiSelectTrigger>
                         <MultiSelectContent>
                           <MultiSelectGroup>
-                            {DIETARY_RESTRICTIONS.map(
-                              (dietary_restriction) => (
-                                <MultiSelectItem
-                                  key={dietary_restriction}
-                                  value={
-                                    dietary_restriction
-                                  }
-                                >
-                                  {dietary_restriction}
-                                </MultiSelectItem>
-                              )
-                            )}
+                            {DIETARY_RESTRICTIONS.map((dietary_restriction) => (
+                              <MultiSelectItem
+                                key={dietary_restriction}
+                                value={dietary_restriction}
+                              >
+                                {dietary_restriction}
+                              </MultiSelectItem>
+                            ))}
                           </MultiSelectGroup>
                         </MultiSelectContent>
                       </MultiSelect>
@@ -208,15 +181,12 @@ const EditAdminProfileForm = ({
                   name="other_dietary_restrictions"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor={field.name}>
                         Other Dietary Restrictions
                       </FieldLabel>
                       <FieldDescription className="w-full text-start">
-                        If you selected &quot;Other&quot;,
-                        please specify below
+                        If you selected &quot;Other&quot;, please specify below
                       </FieldDescription>
                       <Input
                         {...field}
@@ -240,10 +210,7 @@ const EditAdminProfileForm = ({
         </form>
       </CardContent>
       <CardFooter>
-        <Field
-          orientation="horizontal"
-          className="flex-row-reverse"
-        >
+        <Field orientation="horizontal" className="flex-row-reverse">
           <Button
             type="submit"
             form="edit-profile-form"

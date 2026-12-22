@@ -17,10 +17,7 @@ import Papa from "papaparse";
 import { useMemo, useState } from "react";
 
 import { PARTICIPANT } from "@/constants";
-import {
-  UseConfirmDeleteDialogReturn,
-  useFilters,
-} from "@/hooks";
+import { UseConfirmDeleteDialogReturn, useFilters } from "@/hooks";
 import { User } from "@/types";
 
 import { getUsersColumns } from "../_lib/client";
@@ -48,15 +45,10 @@ export const useUsersTable = (
   data: User[],
   handleOpenConfirmDeleteDialog: UseConfirmDeleteDialogReturn<User>["handleOpenConfirmDeleteDialog"]
 ): UseUsersTableReturn => {
-  const [sorting, setSorting] = useState<SortingState>(
-    DEFAULT_USERS_SORTING
-  );
-  const [columnFilters, setColumnFilters] =
-    useState<ColumnFiltersState>([]);
-  const [rowSelection, setRowSelection] =
-    useState<RowSelectionState>({});
-  const [columnVisibility, setColumnVisibility] =
-    useState<VisibilityState>({});
+  const [sorting, setSorting] = useState<SortingState>(DEFAULT_USERS_SORTING);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
 
   const {
     category: role,
@@ -89,12 +81,8 @@ export const useUsersTable = (
       const searchLower = search.toLowerCase();
       result = result.filter((user) => {
         return (
-          user.first_name
-            .toLowerCase()
-            .includes(searchLower) ||
-          user.last_name
-            .toLowerCase()
-            .includes(searchLower) ||
+          user.first_name.toLowerCase().includes(searchLower) ||
+          user.last_name.toLowerCase().includes(searchLower) ||
           user.email.toLowerCase().includes(searchLower)
         );
       });
@@ -114,10 +102,7 @@ export const useUsersTable = (
     URL.revokeObjectURL(url);
   };
 
-  const usersColumns = getUsersColumns(
-    role,
-    handleOpenConfirmDeleteDialog
-  );
+  const usersColumns = getUsersColumns(role, handleOpenConfirmDeleteDialog);
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
@@ -154,9 +139,7 @@ export const useUsersTable = (
     () => data.filter((user) => rowSelection[user.id]),
     [data, rowSelection]
   );
-  const selectedUserIds = selectedUsers.map(
-    (user) => user.id
-  );
+  const selectedUserIds = selectedUsers.map((user) => user.id);
 
   const isDefaultSorting =
     sorting.length === DEFAULT_USERS_SORTING.length &&
@@ -166,8 +149,7 @@ export const useUsersTable = (
         sort.desc === DEFAULT_USERS_SORTING[index].desc
     );
   // Only the columns of the selected role count: a hidden column of another role does not show.
-  const canClearFilters =
-    !isDefaultSorting || !table.getIsAllColumnsVisible();
+  const canClearFilters = !isDefaultSorting || !table.getIsAllColumnsVisible();
 
   return {
     role,

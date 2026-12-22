@@ -25,8 +25,8 @@ const CheckInError = ({ error, reset }: ErrorPageProps) => {
         <CardHeader>
           <CardTitle>Check-in unavailable</CardTitle>
           <CardDescription>
-            Something went wrong while loading the admin
-            check-in console. Please try again.
+            Something went wrong while loading the admin check-in console.
+            Please try again.
           </CardDescription>
         </CardHeader>
         <CardFooter className="flex-row-reverse">

@@ -25,9 +25,7 @@ const figtree = Figtree({
 const GuideLayout = ({ children }: GuideLayoutProps) => {
   return (
     <div className={`guide-theme ${figtree.className}`}>
-      <GuideShell entries={GUIDE_SEARCH_ENTRIES}>
-        {children}
-      </GuideShell>
+      <GuideShell entries={GUIDE_SEARCH_ENTRIES}>{children}</GuideShell>
     </div>
   );
 };

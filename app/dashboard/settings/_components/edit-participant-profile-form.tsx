@@ -5,11 +5,7 @@ import { Controller } from "react-hook-form";
 
 import { useEditParticipantProfileForm } from "@/app/dashboard/settings/_hooks";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   FieldGroup,
   FieldSet,
@@ -29,10 +25,7 @@ import {
   MultiSelectItem,
 } from "@/components/ui/multi-select";
 import { DIETARY_RESTRICTIONS } from "@/constants";
-import type {
-  ParticipantUser,
-  WaitlistedUser,
-} from "@/types";
+import type { ParticipantUser, WaitlistedUser } from "@/types";
 
 type EditParticipantProfileFormProps = {
   participantUser: ParticipantUser | WaitlistedUser;
@@ -53,10 +46,7 @@ const EditParticipantProfileForm = ({
   return (
     <Card className="shadow-sm">
       <CardContent>
-        <form
-          id="edit-profile-form"
-          onSubmit={handleSubmit(onSubmit)}
-        >
+        <form id="edit-profile-form" onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup>
             <FieldSet disabled={isSubmitting}>
               <FieldGroup>
@@ -65,9 +55,7 @@ const EditParticipantProfileForm = ({
                     name="first_name"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -95,9 +83,7 @@ const EditParticipantProfileForm = ({
                     name="last_name"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -129,11 +115,7 @@ const EditParticipantProfileForm = ({
                   >
                     Email
                   </FieldLabel>
-                  <Input
-                    id="email"
-                    value={participantUser.email}
-                    disabled
-                  />
+                  <Input id="email" value={participantUser.email} disabled />
                 </Field>
 
                 <Field>
@@ -143,20 +125,14 @@ const EditParticipantProfileForm = ({
                   >
                     Role
                   </FieldLabel>
-                  <Input
-                    id="role"
-                    value={participantUser.role}
-                    disabled
-                  />
+                  <Input id="role" value={participantUser.role} disabled />
                 </Field>
 
                 <Controller
                   name="phone"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -190,9 +166,7 @@ const EditParticipantProfileForm = ({
                   name="github_username"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -200,8 +174,8 @@ const EditParticipantProfileForm = ({
                         Github Username
                       </FieldLabel>
                       <FieldDescription className="w-full text-start">
-                        Please enter what you use to login
-                        to your Github account
+                        Please enter what you use to login to your Github
+                        account
                       </FieldDescription>
                       <Input
                         {...field}
@@ -230,9 +204,7 @@ const EditParticipantProfileForm = ({
                   name="dietary_restrictions"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -252,18 +224,14 @@ const EditParticipantProfileForm = ({
                         </MultiSelectTrigger>
                         <MultiSelectContent>
                           <MultiSelectGroup>
-                            {DIETARY_RESTRICTIONS.map(
-                              (dietary_restriction) => (
-                                <MultiSelectItem
-                                  key={dietary_restriction}
-                                  value={
-                                    dietary_restriction
-                                  }
-                                >
-                                  {dietary_restriction}
-                                </MultiSelectItem>
-                              )
-                            )}
+                            {DIETARY_RESTRICTIONS.map((dietary_restriction) => (
+                              <MultiSelectItem
+                                key={dietary_restriction}
+                                value={dietary_restriction}
+                              >
+                                {dietary_restriction}
+                              </MultiSelectItem>
+                            ))}
                           </MultiSelectGroup>
                         </MultiSelectContent>
                       </MultiSelect>
@@ -281,15 +249,12 @@ const EditParticipantProfileForm = ({
                   name="other_dietary_restrictions"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor={field.name}>
                         Other Dietary Restrictions
                       </FieldLabel>
                       <FieldDescription className="w-full text-start">
-                        If you selected &quot;Other&quot;,
-                        please specify below
+                        If you selected &quot;Other&quot;, please specify below
                       </FieldDescription>
                       <Input
                         {...field}
@@ -313,10 +278,7 @@ const EditParticipantProfileForm = ({
         </form>
       </CardContent>
       <CardFooter>
-        <Field
-          orientation="horizontal"
-          className="flex-row-reverse"
-        >
+        <Field orientation="horizontal" className="flex-row-reverse">
           <Button
             type="submit"
             form="edit-profile-form"

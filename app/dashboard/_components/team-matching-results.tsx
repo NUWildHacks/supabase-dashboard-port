@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  Avatar,
-  AvatarFallback,
-} from "@radix-ui/react-avatar";
+import { Avatar, AvatarFallback } from "@radix-ui/react-avatar";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
@@ -47,22 +44,17 @@ const TeamMatchingResults = ({
     return (
       <Card className="shadow-xs h-full flex flex-col">
         <CardHeader>
-          <CardTitle className="text-base">
-            Team Matching Results
-          </CardTitle>
+          <CardTitle className="text-base">Team Matching Results</CardTitle>
           <CardDescription className="text-sm text-muted-foreground">
             Open to find your top 3 groups!
           </CardDescription>
         </CardHeader>
         <CardContent className="flex-1 flex items-center justify-center">
-          <Button onClick={() => setRevealed(true)}>
-            See your results
-          </Button>
+          <Button onClick={() => setRevealed(true)}>See your results</Button>
         </CardContent>
         <CardFooter className="flex items-center justify-between">
           <p className="text-xs text-muted-foreground">
-            Results available until Saturday 7PM (submission
-            deadline)
+            Results available until Saturday 7PM (submission deadline)
           </p>
         </CardFooter>
       </Card>
@@ -73,9 +65,7 @@ const TeamMatchingResults = ({
     <Card className="shadow-xs h-full flex flex-col">
       <CardHeader className="flex items-center justify-between">
         <div className="flex flex-col gap-2">
-          <CardTitle className="text-base">
-            Team Matching Results
-          </CardTitle>
+          <CardTitle className="text-base">Team Matching Results</CardTitle>
           <CardDescription className="text-sm text-muted-foreground">
             Open to find your top 3 groups!
           </CardDescription>
@@ -90,17 +80,12 @@ const TeamMatchingResults = ({
           <Card className="shadow-md flex flex-col gap-4 justify-center align-middle py-12">
             <CardHeader className="text-center">
               <CardTitle className="font-normal text-md">
-                If none of your matches worked out, feel
-                free to check the team formation channel on
-                the Discord!
+                If none of your matches worked out, feel free to check the team
+                formation channel on the Discord!
               </CardTitle>
             </CardHeader>
             <CardContent className="flex-1 flex items-center justify-center">
-              <Button
-                variant="outline"
-                className="w-fit gap-2"
-                asChild
-              >
+              <Button variant="outline" className="w-fit gap-2" asChild>
                 <a
                   href={DISCORD_TEAM_PATH}
                   target="_blank"
@@ -123,9 +108,7 @@ const TeamMatchingResults = ({
                 className="inline-flex items-baseline gap-0.5 bg-green-50 text-green-800 text-xs font-medium px-2.5 py-1 rounded-full"
               >
                 {current.score}
-                <span className="text-green-600 font-normal">
-                  / 100
-                </span>
+                <span className="text-green-600 font-normal">/ 100</span>
               </Badge>
             </CardHeader>
 
@@ -140,9 +123,7 @@ const TeamMatchingResults = ({
                       <AvatarFallback
                         className={`text-sm font-medium w-10 h-10 rounded-full flex items-center justify-center ${AVATAR_COLORS[i % AVATAR_COLORS.length].bg} ${AVATAR_COLORS[i % AVATAR_COLORS.length].text}`}
                       >
-                        {member.name
-                          .slice(0, 2)
-                          .toUpperCase()}
+                        {member.name.slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col gap-1 min-w-0">
@@ -176,19 +157,15 @@ const TeamMatchingResults = ({
                     Why we matched you
                   </p>
                   <div className="flex flex-wrap gap-1.5">
-                    {current.match_reasons.map(
-                      (reason, i) => (
-                        <span
-                          key={i}
-                          className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium bg-muted text-muted-foreground"
-                        >
-                          <span className="text-[10px]">
-                            ✓
-                          </span>
-                          {reason}
-                        </span>
-                      )
-                    )}
+                    {current.match_reasons.map((reason, i) => (
+                      <span
+                        key={i}
+                        className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full font-medium bg-muted text-muted-foreground"
+                      >
+                        <span className="text-[10px]">✓</span>
+                        {reason}
+                      </span>
+                    ))}
                   </div>
                 </div>
               )}
@@ -216,9 +193,7 @@ const TeamMatchingResults = ({
         <Button
           variant="outline"
           size="sm"
-          onClick={() =>
-            setIndex((i) => Math.max(0, i - 1))
-          }
+          onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={index === 0}
         >
           <ChevronLeft className="size-4" />
@@ -245,9 +220,7 @@ const TeamMatchingResults = ({
         <Button
           variant="outline"
           size="sm"
-          onClick={() =>
-            setIndex((i) => Math.min(total - 1, i + 1))
-          }
+          onClick={() => setIndex((i) => Math.min(total - 1, i + 1))}
           disabled={index === total - 1}
         >
           Next

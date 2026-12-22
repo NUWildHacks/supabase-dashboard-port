@@ -4,11 +4,7 @@ import { Info, SearchIcon } from "lucide-react";
 // TODO: uncomment this import once the TODO below is complete
 // import Link from "next/link";
 
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import {
   InputGroup,
@@ -26,15 +22,8 @@ import { OTHER_MODALITY } from "@/constants";
 import { CategoryWithAll, useFilters } from "@/hooks";
 import type { JudgeUser } from "@/types";
 
-import {
-  useAssignedProjects,
-  useJudgingFormSheet,
-} from "../_hooks";
-import {
-  ROUND_1,
-  ROUND_1_DEADLINE,
-  SUBMISSION_STATUSES,
-} from "../constants";
+import { useAssignedProjects, useJudgingFormSheet } from "../_hooks";
+import { ROUND_1, ROUND_1_DEADLINE, SUBMISSION_STATUSES } from "../constants";
 import type {
   JudgingAssignmentWithProject,
   JudgingRound,
@@ -60,11 +49,13 @@ const JudgingDisplay = ({
   const { category, setCategory, search, setSearch } =
     useFilters<CategoryWithAll<SubmissionStatus>>();
 
-  const { filteredJudgingAssignmentsWithProject } =
-    useAssignedProjects(judgingAssignmentsWithProject, {
+  const { filteredJudgingAssignmentsWithProject } = useAssignedProjects(
+    judgingAssignmentsWithProject,
+    {
       category,
       search,
-    });
+    }
+  );
 
   const useJudgingFormSheetReturn = useJudgingFormSheet(
     judgeId,
@@ -73,8 +64,7 @@ const JudgingDisplay = ({
   );
 
   const isPastRound1Deadline =
-    judgingRound === ROUND_1 &&
-    new Date().getTime() > ROUND_1_DEADLINE;
+    judgingRound === ROUND_1 && new Date().getTime() > ROUND_1_DEADLINE;
 
   return (
     <>
@@ -87,8 +77,8 @@ const JudgingDisplay = ({
             <Info />
             <AlertTitle className="flex items-center gap-2">
               <p className="text-sm">
-                The round 1 deadline has passed. You can no
-                longer submit or edit your judging forms.
+                The round 1 deadline has passed. You can no longer submit or
+                edit your judging forms.
               </p>
             </AlertTitle>
           </Alert>
@@ -98,9 +88,7 @@ const JudgingDisplay = ({
           <AlertTitle className="flex items-center gap-2">
             <p className="text-sm">Your modality: </p>
             <Badge>
-              {modality === OTHER_MODALITY
-                ? other_modality
-                : modality}
+              {modality === OTHER_MODALITY ? other_modality : modality}
             </Badge>
           </AlertTitle>
           <AlertDescription>
@@ -115,8 +103,7 @@ const JudgingDisplay = ({
                 judging guide
               </Link>{" "}
               */}
-              judging guide before you begin looking at
-              projects.
+              judging guide before you begin looking at projects.
             </span>
           </AlertDescription>
         </Alert>
@@ -124,18 +111,14 @@ const JudgingDisplay = ({
           <Select
             value={category}
             onValueChange={(value) =>
-              setCategory(
-                value as CategoryWithAll<SubmissionStatus>
-              )
+              setCategory(value as CategoryWithAll<SubmissionStatus>)
             }
           >
             <SelectTrigger className="min-w-[150px] lg:w-[150px] w-full">
               <SelectValue placeholder="Select submission status" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">
-                All projects
-              </SelectItem>
+              <SelectItem value="all">All projects</SelectItem>
               {SUBMISSION_STATUSES.map((status) => (
                 <SelectItem key={status} value={status}>
                   {status}
@@ -159,9 +142,7 @@ const JudgingDisplay = ({
         </div>
         <AssignedProjectList
           {...useJudgingFormSheetReturn}
-          judgingAssignmentsWithProjects={
-            filteredJudgingAssignmentsWithProject
-          }
+          judgingAssignmentsWithProjects={filteredJudgingAssignmentsWithProject}
         />
       </div>
       <JudgingFormSheet {...useJudgingFormSheetReturn} />

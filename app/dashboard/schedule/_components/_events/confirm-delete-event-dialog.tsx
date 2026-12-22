@@ -38,18 +38,14 @@ const ConfirmDeleteEventsDialog = ({
   const descriptionText = hasMultipleItems
     ? "Are you sure you want to delete these events? This action cannot be undone."
     : "Are you sure you want to delete this event? This action cannot be undone.";
-  const buttonText = hasMultipleItems
-    ? "Delete events"
-    : "Delete event";
+  const buttonText = hasMultipleItems ? "Delete events" : "Delete event";
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{titleText}</DialogTitle>
-          <DialogDescription>
-            {descriptionText}
-          </DialogDescription>
+          <DialogDescription>{descriptionText}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>

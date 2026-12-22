@@ -15,18 +15,12 @@ type CrowdFavoriteState = Pick<
 function normalizeCrowdFavoriteState(
   config: Partial<WildHacksConfig>
 ): CrowdFavoriteState {
-  const optInStarted = Boolean(
-    config.crowd_favorite_opt_in_started
-  );
-  const optInOpen =
-    optInStarted &&
-    Boolean(config.crowd_favorite_opt_in_open);
+  const optInStarted = Boolean(config.crowd_favorite_opt_in_started);
+  const optInOpen = optInStarted && Boolean(config.crowd_favorite_opt_in_open);
   const votingStarted =
-    optInStarted &&
-    Boolean(config.crowd_favorite_voting_started);
+    optInStarted && Boolean(config.crowd_favorite_voting_started);
   const votingOpen =
-    votingStarted &&
-    Boolean(config.crowd_favorite_voting_open);
+    votingStarted && Boolean(config.crowd_favorite_voting_open);
 
   return {
     crowd_favorite_opt_in_started: optInStarted,

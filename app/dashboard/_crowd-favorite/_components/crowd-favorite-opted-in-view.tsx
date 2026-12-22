@@ -35,8 +35,7 @@ const CrowdFavoriteOptedInView = ({
   canOptOut,
 }: CrowdFavoriteOptedInViewProps) => {
   const router = useRouter();
-  const [isConfirmDialogOpen, setIsConfirmDialogOpen] =
-    useState(false);
+  const [isConfirmDialogOpen, setIsConfirmDialogOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleConfirmOptOut = async () => {
@@ -66,8 +65,8 @@ const CrowdFavoriteOptedInView = ({
         <CardHeader>
           <CardTitle>Your team is opted in</CardTitle>
           <CardDescription>
-            Your project is currently eligible for crowd
-            favorite. Team details are read-only below.
+            Your project is currently eligible for crowd favorite. Team details
+            are read-only below.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-2 text-sm">
@@ -82,14 +81,12 @@ const CrowdFavoriteOptedInView = ({
           <div>
             <p className="font-medium">Team members</p>
             <ul className="mt-2 space-y-1 text-muted-foreground">
-              {crowdFavoriteProject.team_members.map(
-                (member) => (
-                  <li key={member.id}>
-                    {member.first_name} &lt;{member.email}
-                    &gt;
-                  </li>
-                )
-              )}
+              {crowdFavoriteProject.team_members.map((member) => (
+                <li key={member.id}>
+                  {member.first_name} &lt;{member.email}
+                  &gt;
+                </li>
+              ))}
             </ul>
           </div>
         </CardContent>
@@ -103,9 +100,8 @@ const CrowdFavoriteOptedInView = ({
                 Opt out entire team
               </Button>
               <p className="text-xs text-muted-foreground">
-                Your team will be removed as a whole from
-                crowd favorite voting. Team members can opt
-                back in before the form closes.
+                Your team will be removed as a whole from crowd favorite voting.
+                Team members can opt back in before the form closes.
               </p>
             </>
           ) : (
@@ -116,30 +112,25 @@ const CrowdFavoriteOptedInView = ({
         </CardFooter>
       </Card>
 
-      <Dialog
-        open={isConfirmDialogOpen}
-        onOpenChange={setIsConfirmDialogOpen}
-      >
+      <Dialog open={isConfirmDialogOpen} onOpenChange={setIsConfirmDialogOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Confirm team opt-out</DialogTitle>
             <DialogDescription>
-              This will opt out all listed teammates and
-              remove this project from crowd favorite.
+              This will opt out all listed teammates and remove this project
+              from crowd favorite.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-2 text-sm">
             <p className="font-medium">Affected members</p>
             <ul className="space-y-1 text-muted-foreground">
-              {crowdFavoriteProject.team_members.map(
-                (member) => (
-                  <li key={member.id}>
-                    {member.first_name} &lt;{member.email}
-                    &gt;
-                  </li>
-                )
-              )}
+              {crowdFavoriteProject.team_members.map((member) => (
+                <li key={member.id}>
+                  {member.first_name} &lt;{member.email}
+                  &gt;
+                </li>
+              ))}
             </ul>
           </div>
 

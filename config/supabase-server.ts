@@ -27,9 +27,8 @@ export const createSupabaseServerClient = async () => {
         },
         setAll(cookiesToSet) {
           try {
-            cookiesToSet.forEach(
-              ({ name, value, options }) =>
-                cookieStore.set(name, value, options)
+            cookiesToSet.forEach(({ name, value, options }) =>
+              cookieStore.set(name, value, options)
             );
           } catch {
             // Called from a server component, where cookies are read-only.

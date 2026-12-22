@@ -8,10 +8,7 @@ import {
   JUDGE_AND_MENTOR,
   WAITLISTED,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  onboardUser,
-} from "@/lib/server";
+import { getAuthenticatedUser, onboardUser } from "@/lib/server";
 
 import {
   DashboardSidebar,
@@ -21,13 +18,10 @@ import {
 
 type DashboardLayoutProps = PropsWithChildren;
 
-const DashboardLayout = async ({
-  children,
-}: DashboardLayoutProps) => {
+const DashboardLayout = async ({ children }: DashboardLayoutProps) => {
   const redirectPath = `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_PATH)}`;
 
-  const { id: userId, role } =
-    await getAuthenticatedUser(redirectPath);
+  const { id: userId, role } = await getAuthenticatedUser(redirectPath);
   if (!userId) redirect(redirectPath);
 
   const onboarded =
@@ -39,19 +33,12 @@ const DashboardLayout = async ({
     <>
       <DashboardSidebar
         role={role}
-        banner={
-          role === WAITLISTED ? (
-            <WaitlistBanner />
-          ) : undefined
-        }
+        banner={role === WAITLISTED ? <WaitlistBanner /> : undefined}
       >
         {children}
       </DashboardSidebar>
       {(role === JUDGE || role === JUDGE_AND_MENTOR) && (
-        <OnboardingDialog
-          role={role}
-          onboarded={onboarded}
-        />
+        <OnboardingDialog role={role} onboarded={onboarded} />
       )}
     </>
   );

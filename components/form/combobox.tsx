@@ -2,10 +2,7 @@
 
 import { ChevronsUpDown } from "lucide-react";
 import { useMemo, useState } from "react";
-import {
-  FieldValues,
-  UseControllerReturn,
-} from "react-hook-form";
+import { FieldValues, UseControllerReturn } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -53,19 +50,13 @@ const Combobox = <T extends FieldValues>({
     }
 
     return options
-      .filter((option) =>
-        option.toLowerCase().includes(searchLower)
-      )
+      .filter((option) => option.toLowerCase().includes(searchLower))
       .slice(0, maxResults);
   }, [options, search, minSearchLength, maxResults]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        id={field.name}
-        aria-invalid={fieldState.invalid}
-        asChild
-      >
+      <PopoverTrigger id={field.name} aria-invalid={fieldState.invalid} asChild>
         <Button
           variant="outline"
           role="combobox"
@@ -93,11 +84,9 @@ const Combobox = <T extends FieldValues>({
             className="h-9"
           />
           <CommandList>
-            {minSearchLength > 0 &&
-            search.length < minSearchLength ? (
+            {minSearchLength > 0 && search.length < minSearchLength ? (
               <CommandEmpty>
-                Type {minSearchLength} or more characters to
-                search
+                Type {minSearchLength} or more characters to search
               </CommandEmpty>
             ) : filteredOptions.length === 0 ? (
               <CommandEmpty>{emptyText}</CommandEmpty>

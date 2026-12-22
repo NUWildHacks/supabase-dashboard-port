@@ -19,9 +19,7 @@ import { checkUserCanLogin } from "../../login/_lib/check-user-can-login";
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");
-  const redirectTo = validateRedirectPath(
-    searchParams.get("redirect")
-  );
+  const redirectTo = validateRedirectPath(searchParams.get("redirect"));
 
   const loginUrl = (error: string) => {
     const url = new URL(LOGIN_PATH, origin);
@@ -30,39 +28,27 @@ export async function GET(request: NextRequest) {
   };
 
   if (!code) {
-    return NextResponse.redirect(
-      loginUrl(LOGIN_FAILED_ERROR)
-    );
+    return NextResponse.redirect(loginUrl(LOGIN_FAILED_ERROR));
   }
 
   const supabase = await createSupabaseServerClient();
 
-  const { error } =
-    await supabase.auth.exchangeCodeForSession(code);
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
   if (error) {
-    console.error(
-      "OAuth code exchange error:",
-      error.message
-    );
-    return NextResponse.redirect(
-      loginUrl(LOGIN_FAILED_ERROR)
-    );
+    console.error("OAuth code exchange error:", error.message);
+    return NextResponse.redirect(loginUrl(LOGIN_FAILED_ERROR));
   }
 
   // verifySession rejects accounts whose email is not confirmed.
   if (!(await verifySession())) {
     await supabase.auth.signOut();
-    return NextResponse.redirect(
-      loginUrl(LOGIN_FAILED_ERROR)
-    );
+    return NextResponse.redirect(loginUrl(LOGIN_FAILED_ERROR));
   }
 
   const result = await checkUserCanLogin();
   if (!result.success) {
     await supabase.auth.signOut();
-    return NextResponse.redirect(
-      loginUrl(LOGIN_CLOSED_ERROR)
-    );
+    return NextResponse.redirect(loginUrl(LOGIN_CLOSED_ERROR));
   }
 
   return NextResponse.redirect(new URL(redirectTo, origin));

@@ -9,14 +9,8 @@ import {
   TEAM_MATCHING_RUNS_TABLE_PROD,
   WILDHACKS_CONFIG_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  TeamMatchingMode,
-} from "@/types";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
+import type { ActionResult, TeamMatchingMode } from "@/types";
 
 export const deleteRun = async (
   runId: string,
@@ -40,28 +34,20 @@ export const deleteRun = async (
       .maybeSingle()
       .throwOnError();
 
-    if (!run)
-      return { success: false, error: "Run not found." };
+    if (!run) return { success: false, error: "Run not found." };
     if (run.is_top === true) {
       return {
         success: false,
-        error:
-          "Cannot delete a run marked as top choice. Unmark it first.",
+        error: "Cannot delete a run marked as top choice. Unmark it first.",
       };
     }
 
     // Deleting the run row cascades to its teams and formations
-    await supabaseAdmin
-      .from(runsTable)
-      .delete()
-      .eq("id", runId)
-      .throwOnError();
+    await supabaseAdmin.from(runsTable).delete().eq("id", runId).throwOnError();
 
     // Clear the active run for this mode if it pointed at the deleted run.
     const activeRunColumn =
-      mode === "prod"
-        ? "active_matching_run_id"
-        : "active_matching_run_id_dev";
+      mode === "prod" ? "active_matching_run_id" : "active_matching_run_id_dev";
     await supabaseAdmin
       .from(WILDHACKS_CONFIG_TABLE)
       .update({ [activeRunColumn]: null })
@@ -72,9 +58,7 @@ export const deleteRun = async (
     return { success: true };
   } catch (error) {
     const msg =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     return { success: false, error: msg };
   }
 };

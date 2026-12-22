@@ -102,8 +102,7 @@ export const scheduleEvents: CalendarEvent[] = [
 
   {
     title: "Breakfast Bagels from Einstein Bros",
-    description:
-      "Saturday breakfast provided by Einstein Bros",
+    description: "Saturday breakfast provided by Einstein Bros",
     start: new Date("2027-01-16T09:00:00-06:00"),
     end: new Date("2027-01-16T10:00:00-06:00"),
     location: "Tech L211",
@@ -127,8 +126,7 @@ export const scheduleEvents: CalendarEvent[] = [
 
   {
     title: "Team Formation Event",
-    description:
-      "Find teammates for your hackathon project",
+    description: "Find teammates for your hackathon project",
     start: new Date("2027-01-16T10:30:00-06:00"),
     end: new Date("2027-01-16T11:00:00-06:00"),
     location: "Tech L211",
@@ -136,8 +134,7 @@ export const scheduleEvents: CalendarEvent[] = [
 
   {
     title: "Lunch from Tomate Fresh Kitchen",
-    description:
-      "Saturday lunch provided by Tomate Fresh Kitchen",
+    description: "Saturday lunch provided by Tomate Fresh Kitchen",
     start: new Date("2027-01-16T12:30:00-06:00"),
     end: new Date("2027-01-16T13:00:00-06:00"),
     location: "Tech L211",
@@ -175,8 +172,7 @@ export const scheduleEvents: CalendarEvent[] = [
 
   {
     title: "Closing Ceremony",
-    description:
-      "WildHacks 2027 Closing Ceremony and Awards",
+    description: "WildHacks 2027 Closing Ceremony and Awards",
     start: new Date("2027-01-16T21:30:00-06:00"),
     end: new Date("2027-01-16T22:00:00-06:00"),
     location: "Tech L211",

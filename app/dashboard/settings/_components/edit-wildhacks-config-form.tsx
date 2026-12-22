@@ -5,11 +5,7 @@ import { Controller } from "react-hook-form";
 
 import DateTimePickerField from "@/components/form/datetime-picker";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   Field,
   FieldError,
@@ -41,13 +37,9 @@ const EditWildhacksConfigForm = ({
     getValues,
   } = useEditWildhacksConfigForm(wildhacksConfig);
 
-  const hasOptInStarted = watch(
-    "crowd_favorite_opt_in_started"
-  );
+  const hasOptInStarted = watch("crowd_favorite_opt_in_started");
   const isOptInOpen = watch("crowd_favorite_opt_in_open");
-  const hasVotingStarted = watch(
-    "crowd_favorite_voting_started"
-  );
+  const hasVotingStarted = watch("crowd_favorite_voting_started");
   const isVotingOpen = watch("crowd_favorite_voting_open");
 
   const isOptInClosed = hasOptInStarted && !isOptInOpen;
@@ -108,10 +100,7 @@ const EditWildhacksConfigForm = ({
   return (
     <Card>
       <CardContent>
-        <form
-          id="edit-wildhacks-config-form"
-          onSubmit={handleSubmit(onSubmit)}
-        >
+        <form id="edit-wildhacks-config-form" onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup>
             <FieldSet disabled={isSubmitting}>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -173,26 +162,19 @@ const EditWildhacksConfigForm = ({
                 <div className="mb-4 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-700 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-400">
                   <AlertCircle className="mt-0.5 size-4 shrink-0" />
                   <span>
-                    These buttons stage changes locally. You
-                    must click <strong>Save changes</strong>{" "}
-                    at the bottom to persist them.
+                    These buttons stage changes locally. You must click{" "}
+                    <strong>Save changes</strong> at the bottom to persist them.
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="rounded-md border p-4">
-                    <p className="text-sm font-medium">
-                      Crowd Favorite Opt-in
-                    </p>
+                    <p className="text-sm font-medium">Crowd Favorite Opt-in</p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {optInStatusText}
                     </p>
                     <Button
                       type="button"
-                      variant={
-                        isOptInOpen
-                          ? "destructive"
-                          : "default"
-                      }
+                      variant={isOptInOpen ? "destructive" : "default"}
                       className="mt-3"
                       onClick={handleToggleOptIn}
                     >
@@ -203,19 +185,13 @@ const EditWildhacksConfigForm = ({
                   </div>
 
                   <div className="rounded-md border p-4">
-                    <p className="text-sm font-medium">
-                      Crowd Favorite Voting
-                    </p>
+                    <p className="text-sm font-medium">Crowd Favorite Voting</p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {votingStatusText}
                     </p>
                     <Button
                       type="button"
-                      variant={
-                        isVotingOpen
-                          ? "destructive"
-                          : "default"
-                      }
+                      variant={isVotingOpen ? "destructive" : "default"}
                       className="mt-3"
                       onClick={handleToggleVoting}
                       disabled={!hasOptInStarted}
@@ -226,8 +202,7 @@ const EditWildhacksConfigForm = ({
                     </Button>
                     {!hasOptInStarted && (
                       <p className="mt-2 text-xs text-muted-foreground">
-                        Start crowd favorite opt-in before
-                        enabling voting.
+                        Start crowd favorite opt-in before enabling voting.
                       </p>
                     )}
                   </div>
@@ -238,9 +213,7 @@ const EditWildhacksConfigForm = ({
                     name="crowd_favorite_password"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel htmlFor={field.name}>
                           Crowd Favorite Voting Password
                         </FieldLabel>
@@ -269,9 +242,7 @@ const EditWildhacksConfigForm = ({
                     name="max_team_size"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel htmlFor={field.name}>
                           Max Team Size
                         </FieldLabel>
@@ -299,9 +270,7 @@ const EditWildhacksConfigForm = ({
                     name="max_participants"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel htmlFor={field.name}>
                           Max Participants
                         </FieldLabel>
@@ -335,15 +304,12 @@ const EditWildhacksConfigForm = ({
           <div className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-700 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-400">
             <AlertCircle className="size-4 shrink-0" />
             <span>
-              You have unsaved changes — click{" "}
-              <strong>Save changes</strong> to apply them.
+              You have unsaved changes — click <strong>Save changes</strong> to
+              apply them.
             </span>
           </div>
         )}
-        <Field
-          orientation="horizontal"
-          className="flex-row-reverse"
-        >
+        <Field orientation="horizontal" className="flex-row-reverse">
           <Button
             type="submit"
             form="edit-wildhacks-config-form"

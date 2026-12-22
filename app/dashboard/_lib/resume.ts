@@ -23,9 +23,7 @@ const getResumeMetadata = async (
 ): Promise<Omit<ResumeMetadata, "id"> | null> => {
   const { data } = await supabaseAdmin
     .from(RESUMES_TABLE)
-    .select(
-      "file_name, storage_path, created_at, updated_at"
-    )
+    .select("file_name, storage_path, created_at, updated_at")
     .eq("id", userId)
     .maybeSingle()
     .throwOnError();
@@ -43,9 +41,7 @@ const getResumeMetadata = async (
  * Get the storage paths of the given users' resumes.
  * Read them before deleting the users, because the resume rows are deleted with the user rows.
  */
-const getResumeStoragePaths = async (
-  userIds: string[]
-): Promise<string[]> => {
+const getResumeStoragePaths = async (userIds: string[]): Promise<string[]> => {
   const paths: string[] = [];
   for (const ids of chunkList(userIds)) {
     const { data } = await supabaseAdmin
@@ -53,11 +49,7 @@ const getResumeStoragePaths = async (
       .select("storage_path")
       .in("id", ids)
       .throwOnError();
-    paths.push(
-      ...data.map(
-        ({ storage_path }) => storage_path as string
-      )
-    );
+    paths.push(...data.map(({ storage_path }) => storage_path as string));
   }
   return paths;
 };
@@ -66,9 +58,7 @@ const getResumeStoragePaths = async (
  * Remove resume files from storage. Failures are logged, not thrown: callers run this after the
  * user rows are deleted, and stopping there would leave the auth accounts behind.
  */
-const removeResumeFiles = async (
-  storagePaths: string[]
-) => {
+const removeResumeFiles = async (storagePaths: string[]) => {
   for (const paths of chunkList(storagePaths)) {
     const { error } = await supabaseAdmin.storage
       .from(RESUMES_BUCKET)
@@ -81,8 +71,4 @@ const removeResumeFiles = async (
   }
 };
 
-export {
-  getResumeMetadata,
-  getResumeStoragePaths,
-  removeResumeFiles,
-};
+export { getResumeMetadata, getResumeStoragePaths, removeResumeFiles };

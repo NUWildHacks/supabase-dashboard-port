@@ -11,10 +11,7 @@ import {
   LOGIN_PATH,
   USERS_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  getConfig,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig } from "@/lib/server";
 import type { ActionResult, User } from "@/types";
 
 import {
@@ -65,16 +62,13 @@ export const editProfile = async <
     }
 
     const redirectPath = `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_SETTINGS_PATH)}`;
-    const { id: userId, role } =
-      await getAuthenticatedUser(redirectPath);
+    const { id: userId, role } = await getAuthenticatedUser(redirectPath);
 
     const parsed = getProfileSchema(role).safeParse(data);
     if (!parsed.success) {
       return {
         success: false,
-        error:
-          parsed.error.issues[0]?.message ??
-          "Invalid profile data",
+        error: parsed.error.issues[0]?.message ?? "Invalid profile data",
       };
     }
 
@@ -92,13 +86,10 @@ export const editProfile = async <
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     console.error("Edit profile error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

@@ -3,10 +3,7 @@
 import { format } from "date-fns";
 import { ChevronDownIcon } from "lucide-react";
 import { useState } from "react";
-import {
-  FieldValues,
-  UseControllerReturn,
-} from "react-hook-form";
+import { FieldValues, UseControllerReturn } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -30,11 +27,7 @@ const DatePicker = <T extends FieldValues>({
 
   return (
     <Popover {...field} open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        id={field.name}
-        aria-invalid={fieldState.invalid}
-        asChild
-      >
+      <PopoverTrigger id={field.name} aria-invalid={fieldState.invalid} asChild>
         <Button
           variant="outline"
           id="date"
@@ -49,10 +42,7 @@ const DatePicker = <T extends FieldValues>({
           <ChevronDownIcon />
         </Button>
       </PopoverTrigger>
-      <PopoverContent
-        className="w-auto overflow-hidden p-0"
-        align="center"
-      >
+      <PopoverContent className="w-auto overflow-hidden p-0" align="center">
         <Calendar
           mode="single"
           selected={new Date(field.value as string)}

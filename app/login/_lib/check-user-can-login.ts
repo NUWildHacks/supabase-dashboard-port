@@ -1,12 +1,7 @@
 import "server-only";
 
 import supabaseAdmin from "@/config/supabase-admin";
-import {
-  USERS_TABLE,
-  JUDGE,
-  JUDGE_AND_MENTOR,
-  PARTICIPANT,
-} from "@/constants";
+import { USERS_TABLE, JUDGE, JUDGE_AND_MENTOR, PARTICIPANT } from "@/constants";
 import { getConfig, verifySession } from "@/lib/server";
 import type { ActionResult } from "@/types";
 
@@ -22,58 +17,53 @@ export const REGISTRATION_CLOSED_MESSAGE =
  *
  * @returns ActionResult with success: false if registration is closed for this user
  */
-export const checkUserCanLogin =
-  async (): Promise<ActionResult> => {
-    try {
-      const userInfo = await verifySession();
-      if (!userInfo) {
-        return {
-          success: false,
-          error: "Failed to verify session.",
-        };
-      }
+export const checkUserCanLogin = async (): Promise<ActionResult> => {
+  try {
+    const userInfo = await verifySession();
+    if (!userInfo) {
+      return {
+        success: false,
+        error: "Failed to verify session.",
+      };
+    }
 
-      const { data: userRow } = await supabaseAdmin
+    const { data: userRow } = await supabaseAdmin
+      .from(USERS_TABLE)
+      .select("id")
+      .eq("id", userInfo.id)
+      .maybeSingle()
+      .throwOnError();
+
+    if (!userRow) {
+      const { data: emailRow } = await supabaseAdmin
         .from(USERS_TABLE)
-        .select("id")
-        .eq("id", userInfo.id)
+        .select("role")
+        .eq("email", userInfo.email)
+        .limit(1)
         .maybeSingle()
         .throwOnError();
 
-      if (!userRow) {
-        const { data: emailRow } = await supabaseAdmin
-          .from(USERS_TABLE)
-          .select("role")
-          .eq("email", userInfo.email)
-          .limit(1)
-          .maybeSingle()
-          .throwOnError();
+      const role = emailRow?.role;
 
-        const role = emailRow?.role;
-
-        if (
-          !emailRow ||
-          (role !== JUDGE &&
-            role !== JUDGE_AND_MENTOR &&
-            role !== PARTICIPANT)
-        ) {
-          const config = await getConfig();
-          if (Date.now() >= config.registration_deadline) {
-            return {
-              success: false,
-              error: REGISTRATION_CLOSED_MESSAGE,
-            };
-          }
+      if (
+        !emailRow ||
+        (role !== JUDGE && role !== JUDGE_AND_MENTOR && role !== PARTICIPANT)
+      ) {
+        const config = await getConfig();
+        if (Date.now() >= config.registration_deadline) {
+          return {
+            success: false,
+            error: REGISTRATION_CLOSED_MESSAGE,
+          };
         }
       }
-
-      return { success: true };
-    } catch (e) {
-      const errorMessage =
-        e instanceof Error
-          ? e.message
-          : "An unknown error occurred";
-      console.error(errorMessage);
-      return { success: false, error: errorMessage };
     }
-  };
+
+    return { success: true };
+  } catch (e) {
+    const errorMessage =
+      e instanceof Error ? e.message : "An unknown error occurred";
+    console.error(errorMessage);
+    return { success: false, error: errorMessage };
+  }
+};

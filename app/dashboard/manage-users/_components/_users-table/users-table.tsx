@@ -32,19 +32,10 @@ import {
 import { useConfirmDeleteDialog } from "@/hooks";
 import { User } from "@/types";
 
-import {
-  ConfirmDeleteUsersDialog,
-  ConfirmPromoteUsersDialog,
-} from "..";
+import { ConfirmDeleteUsersDialog, ConfirmPromoteUsersDialog } from "..";
 import { deleteUsers } from "../../_actions";
-import {
-  usePromoteUsersDialog,
-  useUsersTable,
-} from "../../_hooks";
-import {
-  USERS_COLUMN_LABELS,
-  type UsersColumnId,
-} from "../../constants";
+import { usePromoteUsersDialog, useUsersTable } from "../../_hooks";
+import { USERS_COLUMN_LABELS, type UsersColumnId } from "../../constants";
 
 type UsersTableProps = {
   userId: User["id"];
@@ -60,10 +51,11 @@ const UsersTable = ({
   participantCount,
   maxParticipants,
 }: UsersTableProps) => {
-  const useConfirmDeleteDialogReturn =
-    useConfirmDeleteDialog<User>(deleteUsers, "users");
-  const { handleOpenConfirmDeleteDialog } =
-    useConfirmDeleteDialogReturn;
+  const useConfirmDeleteDialogReturn = useConfirmDeleteDialog<User>(
+    deleteUsers,
+    "users"
+  );
+  const { handleOpenConfirmDeleteDialog } = useConfirmDeleteDialogReturn;
 
   const {
     role,
@@ -80,16 +72,14 @@ const UsersTable = ({
   } = useUsersTable(users, handleOpenConfirmDeleteDialog);
 
   // Unselect only the promoted users, so other selected users stay selected.
-  const usePromoteUsersDialogReturn = usePromoteUsersDialog(
-    (promotedIds) =>
-      table.setRowSelection((selection) => {
-        const next = { ...selection };
-        promotedIds.forEach((id) => delete next[id]);
-        return next;
-      })
+  const usePromoteUsersDialogReturn = usePromoteUsersDialog((promotedIds) =>
+    table.setRowSelection((selection) => {
+      const next = { ...selection };
+      promotedIds.forEach((id) => delete next[id]);
+      return next;
+    })
   );
-  const { handleOpenPromoteDialog } =
-    usePromoteUsersDialogReturn;
+  const { handleOpenPromoteDialog } = usePromoteUsersDialogReturn;
 
   // Promote uses every selected waitlisted user, including users that the search hides.
   const selectedWaitlistedIds = selectedUsers
@@ -135,28 +125,18 @@ const UsersTable = ({
                 </Button>
               )}
             </div>
-            {role === WAITLISTED &&
-              selectedWaitlistedIds.length > 0 && (
-                <Button
-                  onClick={() =>
-                    handleOpenPromoteDialog(
-                      selectedWaitlistedIds
-                    )
-                  }
-                  className="w-full md:w-auto"
-                >
-                  Promote {selectedWaitlistedIds.length}{" "}
-                  user(s)
-                </Button>
-              )}
+            {role === WAITLISTED && selectedWaitlistedIds.length > 0 && (
+              <Button
+                onClick={() => handleOpenPromoteDialog(selectedWaitlistedIds)}
+                className="w-full md:w-auto"
+              >
+                Promote {selectedWaitlistedIds.length} user(s)
+              </Button>
+            )}
             {selectedUserIds.length > 0 && (
               <Button
                 variant="destructive"
-                onClick={() =>
-                  handleOpenConfirmDeleteDialog(
-                    selectedUserIds
-                  )
-                }
+                onClick={() => handleOpenConfirmDeleteDialog(selectedUserIds)}
                 className="w-full md:w-auto"
               >
                 Delete {selectedUserIds.length} user(s)
@@ -183,9 +163,8 @@ const UsersTable = ({
                           column.toggleVisibility(!!value)
                         }
                       >
-                        {USERS_COLUMN_LABELS[
-                          column.id as UsersColumnId
-                        ] ?? column.id}
+                        {USERS_COLUMN_LABELS[column.id as UsersColumnId] ??
+                          column.id}
                       </DropdownMenuCheckboxItem>
                     );
                   })}
@@ -218,14 +197,9 @@ const UsersTable = ({
         <DataTable columns={usersColumns} table={table} />
         <div className="flex justify-between items-center">
           <div className="text-muted-foreground text-sm">
-            {selectedUserIds.length} user(s) selected in
-            total (
-            {
-              table.getFilteredSelectedRowModel().rows
-                .length
-            }{" "}
-            of {table.getFilteredRowModel().rows.length} in
-            this list).
+            {selectedUserIds.length} user(s) selected in total (
+            {table.getFilteredSelectedRowModel().rows.length} of{" "}
+            {table.getFilteredRowModel().rows.length} in this list).
           </div>
           <div className="flex items-center justify-end space-x-2">
             <Button

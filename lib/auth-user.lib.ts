@@ -9,8 +9,7 @@ const UUID_REGEX =
  * Whether an id can belong to a Supabase Auth user. Rows that admins pre-create before the
  * person's first login use other ids.
  */
-export const isAuthUserIdFormat = (id: string) =>
-  UUID_REGEX.test(id);
+export const isAuthUserIdFormat = (id: string) => UUID_REGEX.test(id);
 
 /**
  * Whether a users row belongs to a real sign-in account. Rows that admins pre-create before the
@@ -19,14 +18,9 @@ export const isAuthUserIdFormat = (id: string) =>
 export const isAuthUserId = async (id: string) => {
   if (!isAuthUserIdFormat(id)) return false;
 
-  const { data, error } =
-    await supabaseAdmin.auth.admin.getUserById(id);
+  const { data, error } = await supabaseAdmin.auth.admin.getUserById(id);
   if (error) {
-    if (
-      error.status === 404 ||
-      error.code === "user_not_found"
-    )
-      return false;
+    if (error.status === 404 || error.code === "user_not_found") return false;
     throw error;
   }
   return !!data.user;

@@ -3,15 +3,8 @@
 import { revalidatePath } from "next/cache";
 
 import supabaseAdmin from "@/config/supabase-admin";
-import {
-  ADMIN,
-  DASHBOARD_MANAGE_USERS_PATH,
-  LOGIN_PATH,
-} from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { ADMIN, DASHBOARD_MANAGE_USERS_PATH, LOGIN_PATH } from "@/constants";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import { ActionResult } from "@/types";
 
 import {
@@ -19,11 +12,7 @@ import {
   type JudgingAssignmentsCsvArraySchema,
 } from "../_schemas";
 import { ROUNDS, NO_TRACK } from "../../judging/constants";
-import {
-  JudgingAssignment,
-  JudgingRound,
-  Project,
-} from "../../judging/types";
+import { JudgingAssignment, JudgingRound, Project } from "../../judging/types";
 
 export type UploadAssignmentsResult =
   ActionResult<JudgingAssignmentsCsvArraySchema>;
@@ -43,9 +32,7 @@ export const uploadAssignments = async (
     );
     if (roleError) return roleError;
 
-    if (
-      !(ROUNDS as readonly string[]).includes(uploadRound)
-    ) {
+    if (!(ROUNDS as readonly string[]).includes(uploadRound)) {
       return {
         success: false,
         error: "Invalid judging round",
@@ -53,8 +40,7 @@ export const uploadAssignments = async (
     }
 
     // The browser parses the CSV, so parse it again here before writing.
-    const parsed =
-      judgingAssignmentsCsvArraySchema.safeParse(data);
+    const parsed = judgingAssignmentsCsvArraySchema.safeParse(data);
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0];
       const [row, column] = firstIssue?.path ?? [];
@@ -132,16 +118,10 @@ export const uploadAssignments = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Upload assignments error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Upload assignments error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

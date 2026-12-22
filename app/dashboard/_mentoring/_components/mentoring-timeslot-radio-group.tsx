@@ -2,11 +2,7 @@
 
 import { Info, Loader2 } from "lucide-react";
 
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,20 +19,14 @@ import {
   FieldLabel,
   FieldTitle,
 } from "@/components/ui/field";
-import {
-  RadioGroup,
-  RadioGroupItem,
-} from "@/components/ui/radio-group";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   IN_PERSON_MODALITY,
   MENTORING_TIMESLOTS,
   OTHER_MODALITY,
   REMOTE_MODALITY,
 } from "@/constants";
-import type {
-  JudgeAndMentorUser,
-  MentoringTimeslot,
-} from "@/types";
+import type { JudgeAndMentorUser, MentoringTimeslot } from "@/types";
 
 import { useMentoringTimeslotRadioGroup } from "../_hooks";
 import { TIMESLOT_CONFIRMATION_DEADLINE } from "../constants";
@@ -80,9 +70,8 @@ const MentoringTimeslotRadioGroup = ({
         <CardDescription>
           <div className="space-y-1">
             <p>
-              You have been assigned to a mentoring
-              timeslot. If you wish to change it, you can do
-              so by selecting a different timeslot below.
+              You have been assigned to a mentoring timeslot. If you wish to
+              change it, you can do so by selecting a different timeslot below.
             </p>
             <p>
               Keep in mind that mentoring will happen on{" "}
@@ -103,17 +92,14 @@ const MentoringTimeslotRadioGroup = ({
           <AlertTitle className="flex items-center gap-2">
             <p className="text-sm">Your modality: </p>
             <Badge>
-              {modality === OTHER_MODALITY
-                ? other_modality
-                : modality}
+              {modality === OTHER_MODALITY ? other_modality : modality}
             </Badge>
           </AlertTitle>
           <AlertDescription>
             {modality === IN_PERSON_MODALITY && (
               <p>
-                Because you have selected to be in-person,
-                we expect you to be present at the venue
-                from{" "}
+                Because you have selected to be in-person, we expect you to be
+                present at the venue from{" "}
                 <span className="font-bold underline underline-offset-4">
                   {mentoring_timeslot}
                 </span>
@@ -122,9 +108,8 @@ const MentoringTimeslotRadioGroup = ({
             )}
             {modality === REMOTE_MODALITY && (
               <p>
-                Because you have selected to be remote, we
-                expect you to be available via our Discord
-                server from{" "}
+                Because you have selected to be remote, we expect you to be
+                available via our Discord server from{" "}
                 <span className="font-bold underline underline-offset-4">
                   {mentoring_timeslot}
                 </span>
@@ -136,44 +121,34 @@ const MentoringTimeslotRadioGroup = ({
         <RadioGroup
           value={selectedMentoringTimeslot}
           disabled={
-            isTimeslotConfirmationDeadlinePassed ||
-            isSubmitting ||
-            !isEditing
+            isTimeslotConfirmationDeadlinePassed || isSubmitting || !isEditing
           }
           onValueChange={(value: string) =>
-            setSelectedMentoringTimeslot(
-              value as MentoringTimeslot
-            )
+            setSelectedMentoringTimeslot(value as MentoringTimeslot)
           }
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
-          {MENTORING_TIMESLOTS.map(
-            (timeslot: MentoringTimeslot) => (
-              <FieldLabel
-                htmlFor={timeslot}
-                key={timeslot}
-                className="col-span-1"
-              >
-                <Field orientation="horizontal">
-                  <FieldContent>
-                    <FieldTitle>{timeslot}</FieldTitle>
-                  </FieldContent>
-                  <RadioGroupItem
-                    value={timeslot}
-                    id={timeslot}
-                  />
-                </Field>
-              </FieldLabel>
-            )
-          )}
+          {MENTORING_TIMESLOTS.map((timeslot: MentoringTimeslot) => (
+            <FieldLabel
+              htmlFor={timeslot}
+              key={timeslot}
+              className="col-span-1"
+            >
+              <Field orientation="horizontal">
+                <FieldContent>
+                  <FieldTitle>{timeslot}</FieldTitle>
+                </FieldContent>
+                <RadioGroupItem value={timeslot} id={timeslot} />
+              </Field>
+            </FieldLabel>
+          ))}
         </RadioGroup>
       </CardContent>
       <CardFooter className="flex justify-end items-center gap-4">
         {isTimeslotConfirmationDeadlinePassed && (
           <p className="text-sm text-muted-foreground">
-            The timeslot confirmation deadline has passed.
-            Please contact the organizers if you need to
-            update your timeslot.
+            The timeslot confirmation deadline has passed. Please contact the
+            organizers if you need to update your timeslot.
           </p>
         )}
         {isEditing ? (
@@ -185,11 +160,7 @@ const MentoringTimeslotRadioGroup = ({
             >
               Cancel
             </Button>
-            <Button
-              type="submit"
-              onClick={onSubmit}
-              disabled={isSubmitting}
-            >
+            <Button type="submit" onClick={onSubmit} disabled={isSubmitting}>
               {isSubmitting ? (
                 <Loader2 className="animate-spin" />
               ) : (

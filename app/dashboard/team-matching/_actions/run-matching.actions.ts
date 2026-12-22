@@ -12,10 +12,7 @@ import {
   WILDHACKS_CONFIG_TABLE,
 } from "@/constants";
 import { fromRow, selectAllRows } from "@/lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import type {
   ActionResult,
   IntakeRecord,
@@ -48,32 +45,30 @@ export const runMatching = async (
     if (roleCheck) return roleCheck;
 
     // Fetch config and settings in parallel
-    const [configResult, settingsResult] =
-      await Promise.all([
-        supabaseAdmin
-          .from(WILDHACKS_CONFIG_TABLE)
-          .select("team_matching_mode")
-          .eq("id", "config")
-          .maybeSingle()
-          .throwOnError(),
-        supabaseAdmin
-          .from(TEAM_MATCHING_SETTINGS_TABLE)
-          .select()
-          .eq("id", "team_matching_settings")
-          .maybeSingle()
-          .throwOnError(),
-      ]);
+    const [configResult, settingsResult] = await Promise.all([
+      supabaseAdmin
+        .from(WILDHACKS_CONFIG_TABLE)
+        .select("team_matching_mode")
+        .eq("id", "config")
+        .maybeSingle()
+        .throwOnError(),
+      supabaseAdmin
+        .from(TEAM_MATCHING_SETTINGS_TABLE)
+        .select()
+        .eq("id", "team_matching_settings")
+        .maybeSingle()
+        .throwOnError(),
+    ]);
 
     const mode: TeamMatchingMode =
-      (configResult.data?.team_matching_mode as
-        TeamMatchingMode | undefined) ?? "dev";
+      (configResult.data?.team_matching_mode as TeamMatchingMode | undefined) ??
+      "dev";
     const intakeTable =
       mode === "prod"
         ? TEAM_MATCHING_INTAKE_TABLE
         : TEAM_MATCHING_INTAKE_TABLE_DEV;
 
-    let settings: TeamMatchingSettings =
-      DEFAULT_TEAM_MATCHING_SETTINGS;
+    let settings: TeamMatchingSettings = DEFAULT_TEAM_MATCHING_SETTINGS;
     if (settingsResult.data) {
       const settingsRow: Record<string, unknown> = {
         ...settingsResult.data,
@@ -81,9 +76,7 @@ export const runMatching = async (
       delete settingsRow.id;
       settings = {
         ...DEFAULT_TEAM_MATCHING_SETTINGS,
-        ...fromRow<Partial<TeamMatchingSettings>>(
-          settingsRow
-        ),
+        ...fromRow<Partial<TeamMatchingSettings>>(settingsRow),
       };
     }
 
@@ -98,33 +91,22 @@ export const runMatching = async (
     );
 
     // Fetch user display names
-    const userIds = (intakeRows ?? []).map(
-      (row) => row.user_id as string
-    );
+    const userIds = (intakeRows ?? []).map((row) => row.user_id as string);
     const userRows: {
       id: string;
       first_name: string | null;
       last_name: string | null;
       gender: string | null;
     }[] = [];
-    for (
-      let i = 0;
-      i < userIds.length;
-      i += USER_LOOKUP_CHUNK_SIZE
-    ) {
+    for (let i = 0; i < userIds.length; i += USER_LOOKUP_CHUNK_SIZE) {
       const { data } = await supabaseAdmin
         .from(USERS_TABLE)
         .select("id, first_name, last_name, gender")
-        .in(
-          "id",
-          userIds.slice(i, i + USER_LOOKUP_CHUNK_SIZE)
-        )
+        .in("id", userIds.slice(i, i + USER_LOOKUP_CHUNK_SIZE))
         .throwOnError();
       userRows.push(...(data ?? []));
     }
-    const userMap = new Map(
-      userRows.map((row) => [row.id, row])
-    );
+    const userMap = new Map(userRows.map((row) => [row.id, row]));
     const nameMap = new Map(
       userIds.map((id) => {
         const row = userMap.get(id);
@@ -137,10 +119,7 @@ export const runMatching = async (
       })
     );
     const genderMap = new Map(
-      userIds.map((id) => [
-        id,
-        userMap.get(id)?.gender ?? undefined,
-      ])
+      userIds.map((id) => [id, userMap.get(id)?.gender ?? undefined])
     );
 
     // Build IntakeRecord array. Intake rows are kept when a user is deleted, so skip rows whose
@@ -152,8 +131,7 @@ export const runMatching = async (
         return {
           user_id: userId,
           name: nameMap.get(userId) ?? "Unknown",
-          experience_level:
-            d.experience_level ?? "beginner",
+          experience_level: d.experience_level ?? "beginner",
           preferred_roles: d.preferred_roles ?? [],
           skills: d.skills ?? {},
           work_style: d.work_style ?? "in_between",
@@ -161,8 +139,7 @@ export const runMatching = async (
           required_teammates: d.required_teammates ?? [],
           additional_notes: d.additional_notes ?? "",
           gender: genderMap.get(userId),
-          gender_preference:
-            d.gender_preference ?? "no_preference",
+          gender_preference: d.gender_preference ?? "no_preference",
           where_staying: d.where_staying ?? "unsure",
         };
       });
@@ -195,8 +172,8 @@ export const runMatching = async (
       required_cluster_count: result.teams.filter((t) =>
         t.members.some(
           (m) =>
-            (intakes.find((i) => i.user_id === m.user_id)
-              ?.required_teammates.length ?? 0) > 0
+            (intakes.find((i) => i.user_id === m.user_id)?.required_teammates
+              .length ?? 0) > 0
         )
       ).length,
       invalid_cluster_count: result.warnings.filter(
@@ -216,23 +193,21 @@ export const runMatching = async (
     }));
 
     // Build alternative formation rows (up to 2 runner-up results)
-    const formationRows = result.alternatives
-      .slice(0, 2)
-      .map((alt, i) => {
-        const formationIndex = (i + 1) as 1 | 2;
-        const teams = alt.teams.map((team, j) => ({
-          ...team,
-          id: `${runId}_alt${formationIndex}_${j}`,
-          run_id: runId,
-        }));
-        return {
-          id: `${runId}_alt${formationIndex}`,
-          run_id: runId,
-          formation_index: formationIndex,
-          teams,
-          fingerprint: alt.fingerprint,
-        };
-      });
+    const formationRows = result.alternatives.slice(0, 2).map((alt, i) => {
+      const formationIndex = (i + 1) as 1 | 2;
+      const teams = alt.teams.map((team, j) => ({
+        ...team,
+        id: `${runId}_alt${formationIndex}_${j}`,
+        run_id: runId,
+      }));
+      return {
+        id: `${runId}_alt${formationIndex}`,
+        run_id: runId,
+        formation_index: formationIndex,
+        teams,
+        fingerprint: alt.fingerprint,
+      };
+    });
 
     // Save the run, its teams, and its alternative formations in one transaction.
     await supabaseAdmin
@@ -276,9 +251,7 @@ export const runMatching = async (
     };
   } catch (error) {
     const msg =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     return { success: false, error: msg };
   }
 };

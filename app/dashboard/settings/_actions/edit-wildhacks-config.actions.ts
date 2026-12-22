@@ -11,10 +11,7 @@ import {
   WILDHACKS_CONFIG_TABLE,
   WILDHACKS_SECRETS_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import type { ActionResult } from "@/types";
 
 import {
@@ -42,15 +39,13 @@ export const editWildhacksConfig = async (
     if (roleError) return roleError;
 
     // Parse on the server too: the schema drops unknown keys, so only these settings can change.
-    const parsed =
-      editWildhacksConfigFormSchema.safeParse(data);
+    const parsed = editWildhacksConfigFormSchema.safeParse(data);
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0];
       const firstField = firstIssue?.path[0];
       return {
         success: false,
-        error:
-          firstIssue?.message ?? "Invalid configuration",
+        error: firstIssue?.message ?? "Invalid configuration",
         field:
           typeof firstField === "string"
             ? (firstField as keyof EditWildhacksConfigFormSchema)
@@ -93,16 +88,10 @@ export const editWildhacksConfig = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Edit wildhacks config error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Edit wildhacks config error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

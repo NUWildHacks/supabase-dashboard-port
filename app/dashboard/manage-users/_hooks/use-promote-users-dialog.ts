@@ -27,13 +27,9 @@ export const usePromoteUsersDialog = (
 ): UsePromoteUsersDialogReturn => {
   const [isOpen, setIsOpen] = useState(false);
   const [isPromoting, setIsPromoting] = useState(false);
-  const [selectedUserIds, setSelectedUserIds] = useState<
-    User["id"][]
-  >([]);
+  const [selectedUserIds, setSelectedUserIds] = useState<User["id"][]>([]);
 
-  const handleOpenPromoteDialog = (
-    userIds: User["id"][]
-  ) => {
+  const handleOpenPromoteDialog = (userIds: User["id"][]) => {
     setSelectedUserIds(userIds);
     setIsOpen(true);
   };
@@ -45,8 +41,7 @@ export const usePromoteUsersDialog = (
       const result = await promoteUsers(selectedUserIds);
       if (!result.success) throw new Error(result.error);
 
-      const skipped =
-        selectedUserIds.length - result.promoted;
+      const skipped = selectedUserIds.length - result.promoted;
       toast.success(
         `Promoted ${result.promoted} user(s) to participant`,
         skipped > 0
@@ -61,9 +56,7 @@ export const usePromoteUsersDialog = (
       onPromoted?.(selectedUserIds);
     } catch (error) {
       const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
+        error instanceof Error ? error.message : "An unknown error occurred";
       console.error("Promote users error:", errorMessage);
 
       toast.error("Failed to promote users", {

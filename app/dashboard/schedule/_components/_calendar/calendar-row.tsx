@@ -4,21 +4,14 @@ import type { UseItemDialogReturn } from "@/hooks";
 
 import { getCalendarItems } from "../../_lib";
 import { ROW_HEIGHT } from "../../constants";
-import type {
-  CalendarDay,
-  CalendarRowConfig,
-  Event,
-} from "../../types";
+import type { CalendarDay, CalendarRowConfig, Event } from "../../types";
 
 type CalendarRowProps = {
   events: Event[];
   overlapGroups: Map<Event["id"], Set<Event["id"]>>;
   calendarDayStartMs: CalendarDay["startMs"];
 } & CalendarRowConfig &
-  Pick<
-    UseItemDialogReturn<Event>,
-    "handleSelectItem" | "handleKeyDown"
-  >;
+  Pick<UseItemDialogReturn<Event>, "handleSelectItem" | "handleKeyDown">;
 
 const CalendarRow = ({
   events,

@@ -29,8 +29,7 @@ const RootLayout = async ({
   children: React.ReactNode;
 }>) => {
   // Reading the request headers renders every page per request, which the CSP nonce needs.
-  const nonce =
-    (await headers()).get(NONCE_HEADER) ?? undefined;
+  const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -50,9 +49,7 @@ const RootLayout = async ({
           <div className="min-h-screen w-full relative root-background">
             <div className="absolute inset-0 z-0 root-background-gradient" />
             <div className="relative z-10">
-              <div className="flex flex-col min-h-screen">
-                {children}
-              </div>
+              <div className="flex flex-col min-h-screen">{children}</div>
             </div>
             <Toaster />
           </div>

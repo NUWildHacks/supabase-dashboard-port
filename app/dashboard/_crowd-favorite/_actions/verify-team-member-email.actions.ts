@@ -12,10 +12,7 @@ import {
   isWithinRateLimit,
   RATE_LIMIT_TOO_MANY_ATTEMPTS,
 } from "@/lib/rate-limit.lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 
 import { getCrowdFavoriteProjectForUser } from "../_lib";
 
@@ -34,8 +31,7 @@ const verifyTeamMemberEmail = async (
     const caller = await getAuthenticatedUser(redirectPath);
 
     const roleCheck = requireRole(caller, PARTICIPANT);
-    if (roleCheck)
-      return roleCheck as { success: false; error: string };
+    if (roleCheck) return roleCheck as { success: false; error: string };
 
     if (
       !(await isWithinRateLimit(
@@ -50,9 +46,7 @@ const verifyTeamMemberEmail = async (
       };
     }
 
-    const normalizedEmail = String(email)
-      .trim()
-      .toLowerCase();
+    const normalizedEmail = String(email).trim().toLowerCase();
     if (!normalizedEmail) {
       return { success: false, error: "Email is required" };
     }
@@ -96,18 +90,12 @@ const verifyTeamMemberEmail = async (
     };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Verify crowd favorite teammate email error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Verify crowd favorite teammate email error:", detailedError);
 
     return {
       success: false,
-      error:
-        "Could not verify teammate email. Please try again.",
+      error: "Could not verify teammate email. Please try again.",
     };
   }
 };

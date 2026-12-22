@@ -1,15 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  SubmitHandler,
-  useForm,
-  UseFormReturn,
-} from "react-hook-form";
+import { SubmitHandler, useForm, UseFormReturn } from "react-hook-form";
 import { toast } from "sonner";
 
-import type {
-  JudgeUser,
-  JudgeAndMentorUser,
-} from "@/types";
+import type { JudgeUser, JudgeAndMentorUser } from "@/types";
 
 import { editProfile } from "../_actions";
 import {
@@ -41,14 +34,9 @@ export const useEditJudgeMentorProfileForm = (
     defaultValues: user,
   });
 
-  const onSubmit = async (
-    data: EditJudgeMentorProfileFormSchema
-  ) => {
+  const onSubmit = async (data: EditJudgeMentorProfileFormSchema) => {
     try {
-      const result =
-        await editProfile<EditJudgeMentorProfileFormSchema>(
-          data
-        );
+      const result = await editProfile<EditJudgeMentorProfileFormSchema>(data);
       const { success } = result;
 
       if (!success) {
@@ -68,9 +56,7 @@ export const useEditJudgeMentorProfileForm = (
       toast.success("Profile updated successfully");
     } catch (error) {
       const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
+        error instanceof Error ? error.message : "An unknown error occurred";
       console.error("Edit profile error:", errorMessage);
 
       toast.error("Failed to update profile", {

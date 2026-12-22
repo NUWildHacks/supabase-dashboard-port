@@ -15,11 +15,7 @@ import {
   isWithinRateLimit,
   RATE_LIMIT_TOO_MANY_ATTEMPTS,
 } from "@/lib/rate-limit.lib";
-import {
-  getAuthenticatedUser,
-  getConfig,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig, requireRole } from "@/lib/server";
 import type { ActionResult } from "@/types";
 
 // Postgres error code for a unique constraint violation
@@ -30,11 +26,7 @@ const VALID_EXPERIENCE_LEVELS = [
   "intermediate",
   "experienced",
 ] as const;
-const VALID_WORK_STYLES = [
-  "competitive",
-  "casual",
-  "in_between",
-] as const;
+const VALID_WORK_STYLES = ["competitive", "casual", "in_between"] as const;
 const VALID_GENDER_PREFERENCES = [
   "no_preference",
   "prefer_mixed",
@@ -112,8 +104,7 @@ export const submitTeamMatchingIntake = async (
     if (data.consent !== true) {
       return {
         success: false,
-        error:
-          "You must consent to participate in team matching.",
+        error: "You must consent to participate in team matching.",
       };
     }
 
@@ -132,16 +123,12 @@ export const submitTeamMatchingIntake = async (
       !Array.isArray(data.preferred_roles) ||
       data.preferred_roles.length === 0 ||
       data.preferred_roles.some(
-        (r) =>
-          !VALID_ROLES.includes(
-            r as (typeof VALID_ROLES)[number]
-          )
+        (r) => !VALID_ROLES.includes(r as (typeof VALID_ROLES)[number])
       )
     ) {
       return {
         success: false,
-        error:
-          "At least one valid preferred role is required.",
+        error: "At least one valid preferred role is required.",
       };
     }
 
@@ -150,10 +137,7 @@ export const submitTeamMatchingIntake = async (
       data.skills === null ||
       Array.isArray(data.skills) ||
       Object.keys(data.skills).some(
-        (k) =>
-          !VALID_SKILLS.includes(
-            k as (typeof VALID_SKILLS)[number]
-          )
+        (k) => !VALID_SKILLS.includes(k as (typeof VALID_SKILLS)[number])
       ) ||
       Object.values(data.skills).some(
         (v) => typeof v !== "number" || v < 0 || v > 5
@@ -231,8 +215,7 @@ export const submitTeamMatchingIntake = async (
 
     if (
       typeof data.additional_notes !== "string" ||
-      data.additional_notes.length >
-        MAX_ADDITIONAL_NOTES_LENGTH
+      data.additional_notes.length > MAX_ADDITIONAL_NOTES_LENGTH
     ) {
       return {
         success: false,
@@ -242,11 +225,8 @@ export const submitTeamMatchingIntake = async (
 
     if (
       !Array.isArray(data.required_teammates) ||
-      data.required_teammates.length >
-        MAX_REQUIRED_TEAMMATES ||
-      data.required_teammates.some(
-        (e) => typeof e !== "string" || !e.trim()
-      )
+      data.required_teammates.length > MAX_REQUIRED_TEAMMATES ||
+      data.required_teammates.some((e) => typeof e !== "string" || !e.trim())
     ) {
       return {
         success: false,
@@ -254,25 +234,21 @@ export const submitTeamMatchingIntake = async (
       };
     }
 
-    const teammateEmails = data.required_teammates.map(
-      (e) => e.trim().toLowerCase()
+    const teammateEmails = data.required_teammates.map((e) =>
+      e.trim().toLowerCase()
     );
 
     if (teammateEmails.includes(user.email.toLowerCase())) {
       return {
         success: false,
-        error:
-          "You cannot add yourself as a required teammate.",
+        error: "You cannot add yourself as a required teammate.",
       };
     }
 
-    if (
-      new Set(teammateEmails).size !== teammateEmails.length
-    ) {
+    if (new Set(teammateEmails).size !== teammateEmails.length) {
       return {
         success: false,
-        error:
-          "Duplicate required teammates are not allowed.",
+        error: "Duplicate required teammates are not allowed.",
       };
     }
 
@@ -287,8 +263,7 @@ export const submitTeamMatchingIntake = async (
     if (existingIntake) {
       return {
         success: false,
-        error:
-          "You have already submitted the team matching survey.",
+        error: "You have already submitted the team matching survey.",
       };
     }
 
@@ -317,20 +292,12 @@ export const submitTeamMatchingIntake = async (
         .not("first_name", "is", null)
         .throwOnError();
       const idByEmail = new Map(
-        (teammates ?? []).map((row) => [
-          row.email as string,
-          row.id as string,
-        ])
+        (teammates ?? []).map((row) => [row.email as string, row.id as string])
       );
-      if (
-        teammateEmails.some(
-          (email) => !idByEmail.has(email)
-        )
-      ) {
+      if (teammateEmails.some((email) => !idByEmail.has(email))) {
         return {
           success: false,
-          error:
-            "One or more required teammates could not be found.",
+          error: "One or more required teammates could not be found.",
         };
       }
       requiredTeammateIds = teammateEmails.map(
@@ -358,14 +325,10 @@ export const submitTeamMatchingIntake = async (
         })
         .throwOnError();
     } catch (err) {
-      if (
-        err instanceof PostgrestError &&
-        err.code === UNIQUE_VIOLATION
-      ) {
+      if (err instanceof PostgrestError && err.code === UNIQUE_VIOLATION) {
         return {
           success: false,
-          error:
-            "You have already submitted the team matching survey.",
+          error: "You have already submitted the team matching survey.",
         };
       }
       throw err;
@@ -374,16 +337,10 @@ export const submitTeamMatchingIntake = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Team matching intake error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Team matching intake error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

@@ -11,8 +11,8 @@ const Closed = () => {
         Welcome to WildHacks! 🚀
       </h2>
       <p>
-        Registration is open! Join us and 100+ other hackers
-        this January for an amazing day.
+        Registration is open! Join us and 100+ other hackers this January for an
+        amazing day.
       </p>
       <div className="flex justify-center items-center gap-2 flex-wrap">
         <Button asChild>

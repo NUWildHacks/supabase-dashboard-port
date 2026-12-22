@@ -15,10 +15,7 @@ import { AssignedProjectItem } from ".";
 
 type AssignedProjectListProps = {
   judgingAssignmentsWithProjects: JudgingAssignmentWithProject[];
-} & Pick<
-  UseJudgingFormSheetReturn,
-  "handleOpenJudgingForm" | "handleKeyDown"
->;
+} & Pick<UseJudgingFormSheetReturn, "handleOpenJudgingForm" | "handleKeyDown">;
 
 const AssignedProjectList = ({
   judgingAssignmentsWithProjects,
@@ -34,8 +31,7 @@ const AssignedProjectList = ({
           </EmptyMedia>
           <EmptyTitle>No assigned projects</EmptyTitle>
           <EmptyDescription>
-            Could not find projects assigned to you. Check
-            back later!
+            Could not find projects assigned to you. Check back later!
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -44,18 +40,14 @@ const AssignedProjectList = ({
 
   return (
     <div className="flex flex-col gap-4">
-      {judgingAssignmentsWithProjects.map(
-        (judgingAssignmentWithProject) => (
-          <AssignedProjectItem
-            key={judgingAssignmentWithProject.id}
-            handleOpenJudgingForm={handleOpenJudgingForm}
-            handleKeyDown={handleKeyDown}
-            judgingAssignmentWithProject={
-              judgingAssignmentWithProject
-            }
-          />
-        )
-      )}
+      {judgingAssignmentsWithProjects.map((judgingAssignmentWithProject) => (
+        <AssignedProjectItem
+          key={judgingAssignmentWithProject.id}
+          handleOpenJudgingForm={handleOpenJudgingForm}
+          handleKeyDown={handleKeyDown}
+          judgingAssignmentWithProject={judgingAssignmentWithProject}
+        />
+      ))}
     </div>
   );
 };

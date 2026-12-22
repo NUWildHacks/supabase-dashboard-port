@@ -12,11 +12,7 @@ import {
 } from "@/constants";
 import { fromRow } from "@/lib";
 import { isAuthUserId } from "@/lib/auth-user.lib";
-import {
-  JudgeUser,
-  JudgeAndMentorUser,
-  User,
-} from "@/types";
+import { JudgeUser, JudgeAndMentorUser, User } from "@/types";
 
 const getCurrentTimestamp = () => Date.now();
 
@@ -70,14 +66,13 @@ const registerJudgeMentorWithEmail = async (
     .limit(1)
     .throwOnError();
   if (userRowsByEmail && userRowsByEmail.length > 0) {
-    const { id: oldId, ...data } = fromRow<
-      JudgeUser | JudgeAndMentorUser
-    >(userRowsByEmail[0]);
+    const { id: oldId, ...data } = fromRow<JudgeUser | JudgeAndMentorUser>(
+      userRowsByEmail[0]
+    );
 
     // A row that already belongs to another sign-in account is not a pre-created row.
     if (
-      (data?.role === JUDGE ||
-        data?.role === JUDGE_AND_MENTOR) &&
+      (data?.role === JUDGE || data?.role === JUDGE_AND_MENTOR) &&
       !(await isAuthUserId(oldId))
     ) {
       const { data: claimed } = await supabaseAdmin

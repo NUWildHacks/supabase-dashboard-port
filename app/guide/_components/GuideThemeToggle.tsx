@@ -29,35 +29,20 @@ const GuideThemeToggle = () => {
   if (!mounted) {
     return (
       <div className="guide-theme-toggle" aria-hidden>
-        <span className="guide-theme-toggle-label">
-          Theme
-        </span>
+        <span className="guide-theme-toggle-label">Theme</span>
       </div>
     );
   }
 
   const currentTheme = theme ?? "system";
   const ThemeIcon =
-    currentTheme === "dark"
-      ? Moon
-      : currentTheme === "light"
-        ? Sun
-        : Monitor;
+    currentTheme === "dark" ? Moon : currentTheme === "light" ? Sun : Monitor;
 
   return (
-    <Select
-      value={currentTheme}
-      onValueChange={(v) => setTheme(v)}
-    >
-      <SelectTrigger
-        className="guide-theme-trigger"
-        aria-label="Change theme"
-      >
+    <Select value={currentTheme} onValueChange={(v) => setTheme(v)}>
+      <SelectTrigger className="guide-theme-trigger" aria-label="Change theme">
         <SelectValue placeholder="Theme">
-          <ThemeIcon
-            className="guide-theme-icon"
-            aria-hidden
-          />
+          <ThemeIcon className="guide-theme-icon" aria-hidden />
         </SelectValue>
       </SelectTrigger>
       <SelectContent
@@ -73,10 +58,7 @@ const GuideThemeToggle = () => {
               value={opt.value}
               className="guide-theme-option"
             >
-              <Icon
-                className="guide-theme-option-icon"
-                aria-hidden
-              />
+              <Icon className="guide-theme-option-icon" aria-hidden />
               {opt.label}
             </SelectItem>
           );

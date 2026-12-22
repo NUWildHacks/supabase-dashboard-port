@@ -11,11 +11,7 @@ import {
   ROW_HEIGHT,
   ROW_WIDTH_PERCENTAGE,
 } from "../constants";
-import type {
-  CalendarDay,
-  CalendarRowConfig,
-  Event,
-} from "../types";
+import type { CalendarDay, CalendarRowConfig, Event } from "../types";
 
 /**
  * Get the start of a day (midnight) in milliseconds for a given timestamp.
@@ -28,9 +24,7 @@ import type {
  * const dayStart = getDayStart(timestamp); // Returns midnight (00:00:00) of April 11, 2026
  * ```
  */
-const getDayStartFromMilliseconds = (
-  milliseconds: number
-): number => {
+const getDayStartFromMilliseconds = (milliseconds: number): number => {
   const date = new Date(milliseconds);
   date.setHours(0, 0, 0, 0);
   return date.getTime();
@@ -79,28 +73,17 @@ const millisecondsToMinutesInDay = (
 const createOverlapGroups = (
   events: Event[]
 ): Map<Event["id"], Set<Event["id"]>> => {
-  const overlapGroups = new Map<
-    Event["id"],
-    Set<Event["id"]>
-  >();
+  const overlapGroups = new Map<Event["id"], Set<Event["id"]>>();
 
   // Sort events by start time
-  const sortedEvents = [...events].sort(
-    (a, b) => a.start_time - b.start_time
-  );
+  const sortedEvents = [...events].sort((a, b) => a.start_time - b.start_time);
 
   let currentEvent = undefined;
   for (let i = 0; i < sortedEvents.length; i++) {
     const event = sortedEvents[i]!;
-    if (
-      !currentEvent ||
-      event.start_time >= currentEvent.end_time
-    ) {
+    if (!currentEvent || event.start_time >= currentEvent.end_time) {
       currentEvent = event;
-      overlapGroups.set(
-        currentEvent.id,
-        new Set<Event["id"]>()
-      );
+      overlapGroups.set(currentEvent.id, new Set<Event["id"]>());
 
       continue;
     }
@@ -147,14 +130,8 @@ const getVisibleCalendarRows = (
   calendarDayStartMs: CalendarDay["startMs"],
   calendarDayEndMs: CalendarDay["endMs"]
 ): CalendarRowConfig[] => {
-  const eventStartOnDay = Math.max(
-    wildhacksStartTime,
-    calendarDayStartMs
-  );
-  const eventEndOnDay = Math.min(
-    wildhacksEndTime,
-    calendarDayEndMs
-  );
+  const eventStartOnDay = Math.max(wildhacksStartTime, calendarDayStartMs);
+  const eventEndOnDay = Math.min(wildhacksEndTime, calendarDayEndMs);
 
   const startMinutes = millisecondsToMinutesInDay(
     eventStartOnDay,
@@ -167,20 +144,15 @@ const getVisibleCalendarRows = (
 
   const firstVisibleRowIndex = CALENDAR_ROWS.findIndex(
     (interval) =>
-      interval.startMin <= startMinutes &&
-      interval.endMin > startMinutes
+      interval.startMin <= startMinutes && interval.endMin > startMinutes
   );
   const lastVisibleRowIndex =
     CALENDAR_ROWS.findIndex(
       (interval) =>
-        interval.startMin < endMinutes &&
-        interval.endMin >= endMinutes
+        interval.startMin < endMinutes && interval.endMin >= endMinutes
     ) + 1;
 
-  return CALENDAR_ROWS.slice(
-    firstVisibleRowIndex,
-    lastVisibleRowIndex + 1
-  );
+  return CALENDAR_ROWS.slice(firstVisibleRowIndex, lastVisibleRowIndex + 1);
 };
 
 /**
@@ -211,12 +183,8 @@ const calculateItemHeight = (
     event.start_time,
     dayStart
   );
-  const eventEndMinutes = millisecondsToMinutesInDay(
-    event.end_time,
-    dayStart
-  );
-  const eventDurationMinutes =
-    eventEndMinutes - eventStartMinutes;
+  const eventEndMinutes = millisecondsToMinutesInDay(event.end_time, dayStart);
+  const eventDurationMinutes = eventEndMinutes - eventStartMinutes;
   const numberOfSlots = eventDurationMinutes / slotDuration;
   return numberOfSlots * ROW_HEIGHT;
 };
@@ -276,10 +244,7 @@ const findOverlapGroupAnchor = (
 ): Event["id"] | null => {
   if (overlapGroups.has(eventId)) return eventId;
 
-  for (const [
-    anchorId,
-    groupSet,
-  ] of overlapGroups.entries()) {
+  for (const [anchorId, groupSet] of overlapGroups.entries()) {
     if (groupSet.has(eventId)) return anchorId;
   }
 
@@ -336,14 +301,10 @@ const isStandaloneEvent = (
   eventId: Event["id"],
   overlapGroups: Map<Event["id"], Set<Event["id"]>>
 ): boolean => {
-  const anchorId = findOverlapGroupAnchor(
-    eventId,
-    overlapGroups
-  );
+  const anchorId = findOverlapGroupAnchor(eventId, overlapGroups);
   if (!anchorId) return true;
 
-  const groupSize =
-    (overlapGroups.get(anchorId)?.size || 0) + 1;
+  const groupSize = (overlapGroups.get(anchorId)?.size || 0) + 1;
   return groupSize === 1;
 };
 
@@ -383,8 +344,7 @@ const getCalendarItems = (
   calendarDayStartMs: CalendarDay["startMs"]
 ): JSX.Element[] => {
   const calendarItems: JSX.Element[] = [];
-  const slotDuration =
-    calendarRowEndMin - calendarRowStartMin;
+  const slotDuration = calendarRowEndMin - calendarRowStartMin;
 
   // Convert event times to minutes and filter by the calendar row time range
   const filteredEvents = events
@@ -401,8 +361,7 @@ const getCalendarItems = (
     }))
     .filter(
       ({ startMinutes }) =>
-        startMinutes >= calendarRowStartMin &&
-        startMinutes < calendarRowEndMin
+        startMinutes >= calendarRowStartMin && startMinutes < calendarRowEndMin
     )
     .sort((a, b) => a.startMinutes - b.startMinutes)
     .map(({ event }) => event);
@@ -416,11 +375,7 @@ const getCalendarItems = (
       slotDuration,
       calendarDayStartMs
     );
-    const height = calculateItemHeight(
-      event,
-      slotDuration,
-      calendarDayStartMs
-    );
+    const height = calculateItemHeight(event, slotDuration, calendarDayStartMs);
 
     let zIndex = BASE_Z_INDEX;
     for (let j = 0; j < i; j++) {
@@ -450,10 +405,7 @@ const getCalendarItems = (
       continue;
     }
 
-    const anchorId = findOverlapGroupAnchor(
-      event.id,
-      overlapGroups
-    );
+    const anchorId = findOverlapGroupAnchor(event.id, overlapGroups);
     if (!anchorId) {
       calendarItems.push(
         <CalendarItem
@@ -472,20 +424,13 @@ const getCalendarItems = (
     }
 
     // Get ALL events in the overlap group
-    const groupEvents = getOverlapGroupEvents(
-      anchorId,
-      events,
-      overlapGroups
-    );
+    const groupEvents = getOverlapGroupEvents(anchorId, events, overlapGroups);
 
     // Find the index of the current event within the group (based on start time)
-    const eventIndexInGroup = groupEvents.findIndex(
-      (e) => e.id === event.id
-    );
+    const eventIndexInGroup = groupEvents.findIndex((e) => e.id === event.id);
 
     // Width is based on the TOTAL number of events in the group
-    const columnWidth =
-      ROW_WIDTH_PERCENTAGE / groupEvents.length;
+    const columnWidth = ROW_WIDTH_PERCENTAGE / groupEvents.length;
 
     calendarItems.push(
       <CalendarItem

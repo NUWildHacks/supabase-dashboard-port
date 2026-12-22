@@ -1,11 +1,7 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import {
-  ChevronUp,
-  ChevronDown,
-  MoreHorizontal,
-} from "lucide-react";
+import { ChevronUp, ChevronDown, MoreHorizontal } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,10 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  UseConfirmDeleteDialogReturn,
-  UseItemDialogReturn,
-} from "@/hooks";
+import { UseConfirmDeleteDialogReturn, UseItemDialogReturn } from "@/hooks";
 import { getEventTimeRange } from "@/lib";
 
 import { UseEventFormDialogReturn } from "../_hooks";
@@ -52,21 +45,16 @@ export const getEventsColumns = (
         <Checkbox
           checked={
             table.getIsAllPageRowsSelected() ||
-            (table.getIsSomePageRowsSelected() &&
-              "indeterminate")
+            (table.getIsSomePageRowsSelected() && "indeterminate")
           }
-          onCheckedChange={(value) =>
-            table.toggleAllPageRowsSelected(!!value)
-          }
+          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
           aria-label="Select all"
         />
       ),
       cell: ({ row }) => (
         <Checkbox
           checked={row.getIsSelected()}
-          onCheckedChange={(value) =>
-            row.toggleSelected(!!value)
-          }
+          onCheckedChange={(value) => row.toggleSelected(!!value)}
           aria-label="Select row"
         />
       ),
@@ -79,18 +67,10 @@ export const getEventsColumns = (
         return (
           <Button
             variant="ghost"
-            onClick={() =>
-              column.toggleSorting(
-                column.getIsSorted() === "asc"
-              )
-            }
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Title
-            {column.getIsSorted() === "asc" ? (
-              <ChevronUp />
-            ) : (
-              <ChevronDown />
-            )}
+            {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
           </Button>
         );
       },
@@ -108,28 +88,17 @@ export const getEventsColumns = (
         return (
           <Button
             variant="ghost"
-            onClick={() =>
-              column.toggleSorting(
-                column.getIsSorted() === "asc"
-              )
-            }
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Time
-            {column.getIsSorted() === "asc" ? (
-              <ChevronUp />
-            ) : (
-              <ChevronDown />
-            )}
+            {column.getIsSorted() === "asc" ? <ChevronUp /> : <ChevronDown />}
           </Button>
         );
       },
       cell: ({ row }) => {
         return (
           <div className="text-left text-muted-foreground">
-            {getEventTimeRange(
-              row.original.start_time,
-              row.original.end_time
-            )}
+            {getEventTimeRange(row.original.start_time, row.original.end_time)}
           </div>
         );
       },
@@ -140,9 +109,7 @@ export const getEventsColumns = (
       cell: ({ row }) => {
         return (
           <div className="text-left">
-            <Badge variant="secondary">
-              {row.original.category}
-            </Badge>
+            <Badge variant="secondary">{row.original.category}</Badge>
           </div>
         );
       },
@@ -175,43 +142,31 @@ export const getEventsColumns = (
                 Actions
               </DropdownMenuLabel>
               <DropdownMenuItem
-                onClick={() =>
-                  handleSelectItem(row.original.id)
-                }
+                onClick={() => handleSelectItem(row.original.id)}
               >
                 View event
               </DropdownMenuItem>
               <DropdownMenuItem
-                onClick={() =>
-                  handleOpenEventFormDialog(row.original)
-                }
+                onClick={() => handleOpenEventFormDialog(row.original)}
               >
                 Edit event
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() =>
-                  navigator.clipboard.writeText(
-                    row.original.id
-                  )
-                }
+                onClick={() => navigator.clipboard.writeText(row.original.id)}
               >
                 Copy event ID
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() =>
-                  navigator.clipboard.writeText(
-                    row.original.title
-                  )
+                  navigator.clipboard.writeText(row.original.title)
                 }
               >
                 Copy event title
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() =>
-                  navigator.clipboard.writeText(
-                    row.original.location
-                  )
+                  navigator.clipboard.writeText(row.original.location)
                 }
               >
                 Copy event location
@@ -219,11 +174,7 @@ export const getEventsColumns = (
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 variant="destructive"
-                onClick={() =>
-                  handleOpenConfirmDeleteDialog([
-                    row.original.id,
-                  ])
-                }
+                onClick={() => handleOpenConfirmDeleteDialog([row.original.id])}
               >
                 Delete event
               </DropdownMenuItem>

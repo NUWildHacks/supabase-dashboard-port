@@ -8,14 +8,8 @@ import {
   TEAM_MATCHING_RUNS_TABLE,
   TEAM_MATCHING_RUNS_TABLE_PROD,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  TeamMatchingMode,
-} from "@/types";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
+import type { ActionResult, TeamMatchingMode } from "@/types";
 
 export const renameRun = async (
   runId: string,
@@ -51,9 +45,7 @@ export const renameRun = async (
     return { success: true };
   } catch (error) {
     const msg =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     return { success: false, error: msg };
   }
 };

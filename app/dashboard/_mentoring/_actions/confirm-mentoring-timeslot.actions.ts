@@ -10,14 +10,8 @@ import {
   MENTORING_TIMESLOTS,
   USERS_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  MentoringTimeslot,
-} from "@/types";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
+import type { ActionResult, MentoringTimeslot } from "@/types";
 
 import { TIMESLOT_CONFIRMATION_DEADLINE } from "../constants";
 
@@ -42,8 +36,7 @@ export const confirmMentoringTimeslot = async (
     if (now > TIMESLOT_CONFIRMATION_DEADLINE) {
       return {
         success: false,
-        error:
-          "The timeslot confirmation deadline has passed.",
+        error: "The timeslot confirmation deadline has passed.",
       };
     }
 
@@ -72,16 +65,10 @@ export const confirmMentoringTimeslot = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Confirm mentoring timeslot error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Confirm mentoring timeslot error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

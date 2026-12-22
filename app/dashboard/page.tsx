@@ -37,10 +37,7 @@ import {
 } from "@/constants";
 import { cn, fromRows, selectAllRows } from "@/lib";
 import { createCheckInCode } from "@/lib/check-in-code.lib";
-import {
-  getAuthenticatedUser,
-  getConfig,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig } from "@/lib/server";
 import { calculateStatistics } from "@/lib/statistics.lib";
 import type {
   MatchedTeam,
@@ -83,18 +80,16 @@ async function fetchTopSuggestions(
       rank: (results.length + 1) as 1 | 2 | 3,
       team_id: team.id,
       // The card shows only names and roles, so do not send other members' survey answers.
-      members: team.members.map(
-        ({ user_id, name, roles }) => ({
-          user_id,
-          name,
-          roles,
-          skills: {},
-          experience_level: "",
-          work_style: "",
-          gender_preference: "",
-          where_staying: "",
-        })
-      ),
+      members: team.members.map(({ user_id, name, roles }) => ({
+        user_id,
+        name,
+        roles,
+        skills: {},
+        experience_level: "",
+        work_style: "",
+        gender_preference: "",
+        where_staying: "",
+      })),
       score: team.score,
       match_reasons: team.match_reasons,
       where_to_meet: team.where_to_meet,
@@ -113,8 +108,8 @@ async function fetchTopSuggestions(
         .range(from, to)
         .throwOnError()
     );
-    const primary = fromRows<MatchedTeam>(teamRows).find(
-      (t) => t.members.some((m) => m.user_id === userId)
+    const primary = fromRows<MatchedTeam>(teamRows).find((t) =>
+      t.members.some((m) => m.user_id === userId)
     );
     if (primary) tryAdd(primary);
 
@@ -128,9 +123,9 @@ async function fetchTopSuggestions(
         [1, 2].map((i) => `${run.id}_alt${i}`)
       )
       .throwOnError();
-    const formations = fromRows<TeamFormation>(
-      formationRows
-    ).sort((a, b) => a.formation_index - b.formation_index);
+    const formations = fromRows<TeamFormation>(formationRows).sort(
+      (a, b) => a.formation_index - b.formation_index
+    );
     for (const formation of formations) {
       if (results.length >= 3) continue;
       const altTeam = formation.teams.find((t) =>
@@ -154,18 +149,13 @@ const DashboardPage = async () => {
     email,
     ...userProfile
   } = await getAuthenticatedUser(redirectPath);
-  const school =
-    "school" in userProfile ? userProfile.school : "";
+  const school = "school" in userProfile ? userProfile.school : "";
   const field_of_study =
-    "field_of_study" in userProfile
-      ? userProfile.field_of_study
-      : "";
+    "field_of_study" in userProfile ? userProfile.field_of_study : "";
 
   const wildhacksConfig = await getConfig();
   const wildHacksStatistics =
-    role === ADMIN
-      ? await calculateStatistics()
-      : undefined;
+    role === ADMIN ? await calculateStatistics() : undefined;
 
   const resumeMetadata = await getResumeMetadata(userId);
   const fileName = resumeMetadata?.file_name;
@@ -218,8 +208,7 @@ const DashboardPage = async () => {
     hasSubmittedTeamMatching = intake !== null;
   }
 
-  const adminMode =
-    wildhacksConfig.team_matching_mode ?? "dev";
+  const adminMode = wildhacksConfig.team_matching_mode ?? "dev";
   const suggestionCollections =
     role === PARTICIPANT
       ? {
@@ -243,12 +232,8 @@ const DashboardPage = async () => {
   // otherwise carry them to the browser early.
   const initialSuggestions =
     role === ADMIN ||
-    (role === PARTICIPANT &&
-      wildhacksConfig.results_released === true)
-      ? await fetchTopSuggestions(
-          userId,
-          suggestionCollections
-        )
+    (role === PARTICIPANT && wildhacksConfig.results_released === true)
+      ? await fetchTopSuggestions(userId, suggestionCollections)
       : [];
 
   const now = new Date().getTime();
@@ -323,23 +308,21 @@ const DashboardPage = async () => {
         </div>
       )}
 
-      {role === ADMIN &&
-        now < end &&
-        hasSubmittedTeamMatching && (
-          <div className="md:col-span-1">
-            <TeamMatchingGate
-              hasSubmitted={hasSubmittedTeamMatching}
-              initialSuggestions={initialSuggestions}
-              releasedField="results_released_dev"
-              firstName={first_name}
-              lastName={last_name}
-              email={email}
-              school={school as string}
-              fieldOfStudy={field_of_study as string}
-              eventStartTime={wildhacksConfig.start_time}
-            />
-          </div>
-        )}
+      {role === ADMIN && now < end && hasSubmittedTeamMatching && (
+        <div className="md:col-span-1">
+          <TeamMatchingGate
+            hasSubmitted={hasSubmittedTeamMatching}
+            initialSuggestions={initialSuggestions}
+            releasedField="results_released_dev"
+            firstName={first_name}
+            lastName={last_name}
+            email={email}
+            school={school as string}
+            fieldOfStudy={field_of_study as string}
+            eventStartTime={wildhacksConfig.start_time}
+          />
+        </div>
+      )}
 
       <div
         className={cn(
@@ -348,9 +331,7 @@ const DashboardPage = async () => {
         )}
       >
         <UpcomingEvents />
-        {wildHacksStatistics && (
-          <Statistics {...wildHacksStatistics} />
-        )}
+        {wildHacksStatistics && <Statistics {...wildHacksStatistics} />}
       </div>
     </>
   );

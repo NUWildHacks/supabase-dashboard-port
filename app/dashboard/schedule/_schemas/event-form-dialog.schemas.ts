@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-import {
-  plainTextMultiLineSchema,
-  plainTextSingleLineSchema,
-} from "@/lib";
+import { plainTextMultiLineSchema, plainTextSingleLineSchema } from "@/lib";
 
 import { EVENT_CATEGORIES } from "../constants";
 
@@ -41,15 +38,12 @@ export const eventFormDialogBaseSchema = z.object({
     }),
 });
 
-export const eventFormDialogSchema =
-  eventFormDialogBaseSchema.refine(
-    (data) => data.end_time > data.start_time,
-    {
-      message: "End time must be after start time",
-      path: ["end_time"],
-    }
-  );
+export const eventFormDialogSchema = eventFormDialogBaseSchema.refine(
+  (data) => data.end_time > data.start_time,
+  {
+    message: "End time must be after start time",
+    path: ["end_time"],
+  }
+);
 
-export type EventFormDialogSchema = z.infer<
-  typeof eventFormDialogSchema
->;
+export type EventFormDialogSchema = z.infer<typeof eventFormDialogSchema>;

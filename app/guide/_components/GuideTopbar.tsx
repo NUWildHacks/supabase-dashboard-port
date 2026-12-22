@@ -36,33 +36,23 @@ const GuideTopbar = ({
             className="guide-topbar-logo"
             aria-hidden
           />
-          <span className="guide-topbar-title">
-            WildHacks Guide
-          </span>
+          <span className="guide-topbar-title">WildHacks Guide</span>
         </Link>
         <div className="guide-topbar-actions">
           <button
             type="button"
             className="guide-topbar-menu-button"
             aria-label={
-              isNavigationOpen
-                ? "Close guide menu"
-                : "Open guide menu"
+              isNavigationOpen ? "Close guide menu" : "Open guide menu"
             }
             aria-controls="guide-navigation-panel"
             aria-expanded={isNavigationOpen}
             onClick={onToggleNavigation}
           >
             {isNavigationOpen ? (
-              <X
-                className="guide-topbar-menu-icon"
-                aria-hidden
-              />
+              <X className="guide-topbar-menu-icon" aria-hidden />
             ) : (
-              <Menu
-                className="guide-topbar-menu-icon"
-                aria-hidden
-              />
+              <Menu className="guide-topbar-menu-icon" aria-hidden />
             )}
           </button>
           <GuideThemeToggle />

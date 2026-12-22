@@ -3,10 +3,7 @@
 import { Loader2, TriangleAlert } from "lucide-react";
 import { useMemo } from "react";
 
-import {
-  Alert,
-  AlertDescription,
-} from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -65,27 +62,21 @@ const ConfirmPromoteUsersDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Promote to participant?</DialogTitle>
-          <DialogDescription>
-            {descriptionText}
-          </DialogDescription>
+          <DialogDescription>{descriptionText}</DialogDescription>
         </DialogHeader>
         <SelectedUsersList users={selectedUsers} />
         {overBy > 0 && (
           <Alert variant="destructive">
             <TriangleAlert />
             <AlertDescription>
-              This promotion will put the number of
-              participants at {countAfter}, which is over
-              the original limit of {maxParticipants}.
+              This promotion will put the number of participants at {countAfter}
+              , which is over the original limit of {maxParticipants}.
             </AlertDescription>
           </Alert>
         )}
         <DialogFooter>
           <DialogClose asChild>
-            <Button
-              variant="outline"
-              disabled={isPromoting}
-            >
+            <Button variant="outline" disabled={isPromoting}>
               Go Back
             </Button>
           </DialogClose>

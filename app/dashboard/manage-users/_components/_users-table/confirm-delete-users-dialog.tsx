@@ -48,8 +48,7 @@ const ConfirmDeleteUsersDialog = ({
   }, [users, selectedItemIds]);
   const count = selectedItemIds.length;
 
-  const cannotDelete =
-    isDeleting || selectedItemIds.includes(userId);
+  const cannotDelete = isDeleting || selectedItemIds.includes(userId);
 
   const titleText = hasMultipleItems
     ? `Confirm delete ${count} users`
@@ -68,9 +67,7 @@ const ConfirmDeleteUsersDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{titleText}</DialogTitle>
-          <DialogDescription>
-            {descriptionText}
-          </DialogDescription>
+          <DialogDescription>{descriptionText}</DialogDescription>
         </DialogHeader>
         <SelectedUsersList users={selectedUsers} />
         <DialogFooter>

@@ -10,17 +10,10 @@ import {
   RESUMES_BUCKET,
   RESUMES_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  getConfig,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig, requireRole } from "@/lib/server";
 import { ActionResult } from "@/types";
 
-import {
-  MAX_FILE_SIZE,
-  RESUME_MIME_TYPE,
-} from "../constants";
+import { MAX_FILE_SIZE, RESUME_MIME_TYPE } from "../constants";
 import { ResumeMetadata } from "../types";
 
 /**
@@ -36,9 +29,7 @@ const toStorageSafeName = (fileName: string) =>
 // Every PDF file starts with these bytes.
 const PDF_SIGNATURE = Buffer.from("%PDF-");
 
-export const uploadResume = async (
-  resume: File
-): Promise<ActionResult> => {
+export const uploadResume = async (resume: File): Promise<ActionResult> => {
   const now = Date.now();
 
   if (!(resume instanceof File))
@@ -78,19 +69,14 @@ export const uploadResume = async (
 
     // The browser sets the file type, so also check that the content is a PDF.
     const buffer = Buffer.from(await resume.arrayBuffer());
-    if (
-      !buffer
-        .subarray(0, PDF_SIGNATURE.length)
-        .equals(PDF_SIGNATURE)
-    ) {
+    if (!buffer.subarray(0, PDF_SIGNATURE.length).equals(PDF_SIGNATURE)) {
       return {
         success: false,
         error: "Only PDFs are allowed",
       };
     }
 
-    const bucket =
-      supabaseAdmin.storage.from(RESUMES_BUCKET);
+    const bucket = supabaseAdmin.storage.from(RESUMES_BUCKET);
     const newFileName = `${first_name} ${last_name} - Resume.pdf`;
     const newStoragePath = `${id}/${toStorageSafeName(newFileName)}`;
 
@@ -102,14 +88,10 @@ export const uploadResume = async (
       .throwOnError();
 
     // Upload first so a failed upload never leaves the row pointing at a deleted file.
-    const { error: uploadError } = await bucket.upload(
-      newStoragePath,
-      buffer,
-      {
-        contentType: RESUME_MIME_TYPE,
-        upsert: true,
-      }
-    );
+    const { error: uploadError } = await bucket.upload(newStoragePath, buffer, {
+      contentType: RESUME_MIME_TYPE,
+      upsert: true,
+    });
     if (uploadError) throw uploadError;
 
     if (resumeRow) {
@@ -123,12 +105,12 @@ export const uploadResume = async (
         .eq("id", id)
         .throwOnError();
 
-      const { storage_path: oldStoragePath } =
-        resumeRow as Omit<ResumeMetadata, "id">;
+      const { storage_path: oldStoragePath } = resumeRow as Omit<
+        ResumeMetadata,
+        "id"
+      >;
       if (oldStoragePath !== newStoragePath) {
-        const { error: removeError } = await bucket.remove([
-          oldStoragePath,
-        ]);
+        const { error: removeError } = await bucket.remove([oldStoragePath]);
         if (removeError)
           console.error(
             `Old resume ${oldStoragePath} remove failed — orphaned file:`,
@@ -153,13 +135,10 @@ export const uploadResume = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     console.error("Upload resume error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

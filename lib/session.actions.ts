@@ -25,9 +25,7 @@ export async function deleteSession() {
     if (error) throw error;
   } catch (e) {
     const errorMessage =
-      e instanceof Error
-        ? e.message
-        : "An unknown error occurred";
+      e instanceof Error ? e.message : "An unknown error occurred";
     console.error(errorMessage);
   } finally {
     redirect(ROOT_PATH);

@@ -10,15 +10,8 @@ import {
   FIFTEEN_MINUTES,
   LOGIN_PATH,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  getConfig,
-  requireRole,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  WildHacksConfig,
-} from "@/types";
+import { getAuthenticatedUser, getConfig, requireRole } from "@/lib/server";
+import type { ActionResult, WildHacksConfig } from "@/types";
 
 import {
   eventFormDialogBaseSchema,
@@ -82,20 +75,12 @@ export const saveEvent = async (
     }
 
     // Read the event window from the database instead of trusting the values sent by the browser.
-    const {
-      start_time: wildHacksStartTime,
-      end_time: wildHacksEndTime,
-    } = await getConfig();
+    const { start_time: wildHacksStartTime, end_time: wildHacksEndTime } =
+      await getConfig();
 
-    const { start_time: startTimeMs, end_time: endTimeMs } =
-      parsed.data;
+    const { start_time: startTimeMs, end_time: endTimeMs } = parsed.data;
 
-    if (
-      !startTimeMs ||
-      !endTimeMs ||
-      startTimeMs <= 0 ||
-      endTimeMs <= 0
-    ) {
+    if (!startTimeMs || !endTimeMs || startTimeMs <= 0 || endTimeMs <= 0) {
       return {
         success: false,
         error: "Invalid time values",
@@ -109,8 +94,7 @@ export const saveEvent = async (
     if (startTimeMs < wildHacksStartTime) {
       return {
         success: false,
-        error:
-          "Event cannot start before WildHacks start time",
+        error: "Event cannot start before WildHacks start time",
         field: "start_time" as const,
       };
     }
@@ -155,8 +139,7 @@ export const saveEvent = async (
       if (updatedRows.length === 0) {
         return {
           success: false,
-          error:
-            "This event no longer exists. Refresh the page and try again.",
+          error: "This event no longer exists. Refresh the page and try again.",
         };
       }
     } else {
@@ -173,13 +156,10 @@ export const saveEvent = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     console.error("Save event error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

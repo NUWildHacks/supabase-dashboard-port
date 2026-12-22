@@ -8,11 +8,7 @@ import type { UseFiltersReturnWithAll } from "@/hooks";
 import { fromRows, selectAllRows } from "@/lib/db.lib";
 
 import { EVENT_FIELDS } from "../constants";
-import type {
-  CalendarDay,
-  Event,
-  EventCategory,
-} from "../types";
+import type { CalendarDay, Event, EventCategory } from "../types";
 
 export type UseEventsSettings = {
   category?: UseFiltersReturnWithAll<EventCategory>["category"];
@@ -28,19 +24,11 @@ export type UseEventsReturn = {
   isLoading: boolean;
 };
 
-export const useEvents = (
-  settings: UseEventsSettings
-): UseEventsReturn => {
+export const useEvents = (settings: UseEventsSettings): UseEventsReturn => {
   const [allEvents, setAllEvents] = useState<Event[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const {
-    category,
-    search,
-    selectedDay,
-    limitCount,
-    upcomingOnly,
-  } = settings;
+  const { category, search, selectedDay, limitCount, upcomingOnly } = settings;
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -50,8 +38,7 @@ export const useEvents = (
 
     const queryEvents = (from: number, to: number) => {
       let q = supabase.from(EVENTS_TABLE).select();
-      if (upcomingOnly)
-        q = q.gt(EVENT_FIELDS.end_time, Date.now());
+      if (upcomingOnly) q = q.gt(EVENT_FIELDS.end_time, Date.now());
       return q
         .order(EVENT_FIELDS.start_time, { ascending: true })
         .order("id", { ascending: true })
@@ -64,9 +51,7 @@ export const useEvents = (
       try {
         const rows = limitCount
           ? (await queryEvents(0, limitCount - 1)).data
-          : await selectAllRows((from, to) =>
-              queryEvents(from, to)
-            );
+          : await selectAllRows((from, to) => queryEvents(from, to));
         if (!isActive || request !== latestRequest) return;
 
         setAllEvents(fromRows<Event>(rows));
@@ -113,9 +98,7 @@ export const useEvents = (
     let result = allEvents;
 
     if (category && category !== "all") {
-      result = result.filter(
-        (event) => event.category === category
-      );
+      result = result.filter((event) => event.category === category);
     }
 
     if (search && search !== "") {
@@ -124,9 +107,7 @@ export const useEvents = (
         return (
           event.title.toLowerCase().includes(searchLower) ||
           event.body.toLowerCase().includes(searchLower) ||
-          event.category
-            .toLowerCase()
-            .includes(searchLower) ||
+          event.category.toLowerCase().includes(searchLower) ||
           event.location.toLowerCase().includes(searchLower)
         );
       });

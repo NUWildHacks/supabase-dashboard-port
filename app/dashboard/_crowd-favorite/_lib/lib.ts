@@ -8,15 +8,11 @@ import {
   USERS_TABLE,
 } from "@/constants";
 import { fromRow, fromRows, selectAllRows } from "@/lib";
-import type {
-  CrowdFavoriteProject,
-  ParticipantUser,
-} from "@/types";
+import type { CrowdFavoriteProject, ParticipantUser } from "@/types";
 
-type CrowdFavoriteProjectWithVotes =
-  CrowdFavoriteProject & {
-    vote_count: number;
-  };
+type CrowdFavoriteProjectWithVotes = CrowdFavoriteProject & {
+  vote_count: number;
+};
 
 const getCrowdFavoriteProject = async (
   projectId: string
@@ -49,9 +45,7 @@ const getCrowdFavoriteProjectForUser = async (
   return fromRow<CrowdFavoriteProject>(data);
 };
 
-const getAllParticipantUsers = async (): Promise<
-  ParticipantUser[]
-> => {
+const getAllParticipantUsers = async (): Promise<ParticipantUser[]> => {
   const data = await selectAllRows((from, to) =>
     supabaseAdmin
       .from(USERS_TABLE)
@@ -62,9 +56,7 @@ const getAllParticipantUsers = async (): Promise<
       .throwOnError()
   );
 
-  return fromRows<ParticipantUser>(data).filter(
-    (user) => user.first_name
-  );
+  return fromRows<ParticipantUser>(data).filter((user) => user.first_name);
 };
 
 const getAllCrowdFavoriteProjects = async (): Promise<
@@ -105,10 +97,7 @@ const getCrowdFavoriteProjectsWithVoteCount = async (
         crowd_favorite_id: string;
         vote_count: number;
       }[]
-    ).map((row) => [
-      row.crowd_favorite_id,
-      Number(row.vote_count),
-    ])
+    ).map((row) => [row.crowd_favorite_id, Number(row.vote_count)])
   );
 
   const projectVoteCounts = projects.map((project) => ({

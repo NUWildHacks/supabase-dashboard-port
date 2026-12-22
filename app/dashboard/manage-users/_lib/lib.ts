@@ -11,11 +11,7 @@ import { fromRows, selectAllRows } from "@/lib";
 import type { User } from "@/types";
 
 import { ROUND_1, ROUND_2 } from "../../judging/constants";
-import {
-  JudgingAssignment,
-  JudgingRound,
-  Project,
-} from "../../judging/types";
+import { JudgingAssignment, JudgingRound, Project } from "../../judging/types";
 
 /**
  * Get all users from the database.
@@ -44,9 +40,7 @@ const getUsers = async (): Promise<User[]> => {
 
   // ensure that incomplete rows (e.g. new participants)
   // are not included so it doesn't break
-  return fromRows<User>(userRows).filter(
-    (user) => user.first_name
-  );
+  return fromRows<User>(userRows).filter((user) => user.first_name);
 };
 
 /**
@@ -60,32 +54,26 @@ const getJudgingAssignmentsMap = async (): Promise<
   Map<JudgingRound, JudgingAssignment[]>
 > => {
   // Rows keep `null` for room_id and judging_form, matching the JudgingAssignment type.
-  const judgingAssignmentRows = (await selectAllRows(
-    (from, to) =>
-      supabaseAdmin
-        .from(JUDGING_ASSIGNMENTS_TABLE)
-        .select()
-        .order("id")
-        .range(from, to)
-        .throwOnError()
+  const judgingAssignmentRows = (await selectAllRows((from, to) =>
+    supabaseAdmin
+      .from(JUDGING_ASSIGNMENTS_TABLE)
+      .select()
+      .order("id")
+      .range(from, to)
+      .throwOnError()
   )) as JudgingAssignment[];
 
-  const judgingAssignments = new Map<
-    JudgingRound,
-    JudgingAssignment[]
-  >();
+  const judgingAssignments = new Map<JudgingRound, JudgingAssignment[]>();
   judgingAssignments.set(
     ROUND_1,
     judgingAssignmentRows.filter(
-      (judgingAssignment) =>
-        judgingAssignment.judging_round === ROUND_1
+      (judgingAssignment) => judgingAssignment.judging_round === ROUND_1
     )
   );
   judgingAssignments.set(
     ROUND_2,
     judgingAssignmentRows.filter(
-      (judgingAssignment) =>
-        judgingAssignment.judging_round === ROUND_2
+      (judgingAssignment) => judgingAssignment.judging_round === ROUND_2
     )
   );
 
@@ -106,9 +94,7 @@ const getJudgingAssignmentsMap = async (): Promise<
  * });
  * ```
  */
-const getProjectsMap = async (): Promise<
-  Map<JudgingRound, Project[]>
-> => {
+const getProjectsMap = async (): Promise<Map<JudgingRound, Project[]>> => {
   const projectRows = await selectAllRows((from, to) =>
     supabaseAdmin
       .from(PROJECTS_TABLE)

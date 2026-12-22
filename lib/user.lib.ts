@@ -38,9 +38,7 @@ import { verifySession } from "./session.lib";
  * // User is guaranteed to be authenticated and exist in database
  * ```
  */
-const getAuthenticatedUser = async (
-  redirectPath?: string
-): Promise<User> => {
+const getAuthenticatedUser = async (redirectPath?: string): Promise<User> => {
   const userInfo = await verifySession();
   if (!userInfo) {
     const path = redirectPath || LOGIN_PATH;
@@ -118,12 +116,9 @@ const requireRole = (
 
   if (user.role !== requiredRole) {
     const defaultMessages: Record<User["role"], string> = {
-      [PARTICIPANT]:
-        "You must be a participant to perform this action",
-      [WAITLISTED]:
-        "You must be on the waitlist to perform this action",
-      [ADMIN]:
-        "You must be an administrator to perform this action",
+      [PARTICIPANT]: "You must be a participant to perform this action",
+      [WAITLISTED]: "You must be on the waitlist to perform this action",
+      [ADMIN]: "You must be an administrator to perform this action",
       [JUDGE]: "You must be a judge to perform this action",
       [JUDGE_AND_MENTOR]:
         "You must be a judge and mentor to perform this action",
@@ -157,9 +152,7 @@ const requireRole = (
  * }
  * ```
  */
-const onboardUser = async (
-  id: User["id"]
-): Promise<boolean> => {
+const onboardUser = async (id: User["id"]): Promise<boolean> => {
   const now = Date.now();
 
   // Only let callers onboard themselves.

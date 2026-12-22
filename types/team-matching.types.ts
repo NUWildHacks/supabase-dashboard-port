@@ -17,27 +17,23 @@ export type TeamMatchingSettings = {
   updated_at: number;
 };
 
-export const DEFAULT_TEAM_MATCHING_SETTINGS: TeamMatchingSettings =
-  {
-    default_team_size: 4,
-    enforce_mutual_requirement: true,
-    enforce_tech_member: true,
-    where_to_meet: "",
-    weight_role_diversity: 0.25,
-    weight_work_style: 0.2,
-    weight_skills_complementarity: 0.25,
-    weight_experience_mix: 0.15,
-    weight_gender_preference: 0.075,
-    weight_proximity: 0.075,
-    weight_size_preference: 0.05,
-    updated_at: 0,
-  };
+export const DEFAULT_TEAM_MATCHING_SETTINGS: TeamMatchingSettings = {
+  default_team_size: 4,
+  enforce_mutual_requirement: true,
+  enforce_tech_member: true,
+  where_to_meet: "",
+  weight_role_diversity: 0.25,
+  weight_work_style: 0.2,
+  weight_skills_complementarity: 0.25,
+  weight_experience_mix: 0.15,
+  weight_gender_preference: 0.075,
+  weight_proximity: 0.075,
+  weight_size_preference: 0.05,
+  updated_at: 0,
+};
 
 export type TeamMatchingRunWarning = {
-  type:
-    | "oversized_cluster"
-    | "no_technical_member"
-    | "missing_teammate";
+  type: "oversized_cluster" | "no_technical_member" | "missing_teammate";
   user_ids: string[];
   message: string;
 };

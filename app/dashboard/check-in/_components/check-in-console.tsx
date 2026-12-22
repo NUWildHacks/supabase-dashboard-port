@@ -9,23 +9,11 @@ import {
   Ticket,
   Users,
 } from "lucide-react";
-import {
-  useCallback,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import {
-  QRScanner,
-  type QRScannerError,
-} from "@/components/qr-scanner";
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert";
+import { QRScanner, type QRScannerError } from "@/components/qr-scanner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,17 +30,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EVENT_NAME_YEAR } from "@/constants";
-import {
-  getEventTimeRange,
-  getSendTime,
-  getTimeFromMilliseconds,
-} from "@/lib";
+import { getEventTimeRange, getSendTime, getTimeFromMilliseconds } from "@/lib";
 import type { Role } from "@/types";
 
 import {
@@ -79,10 +59,7 @@ const DUPLICATE_SCAN_WINDOW_MS = 1500;
 const RECENT_ACTIVITY_LIMIT = 12;
 
 const cToast = {
-  success: (
-    title: string,
-    opts: { description?: string } = {}
-  ) =>
+  success: (title: string, opts: { description?: string } = {}) =>
     toast.success(title, {
       ...opts,
       style: {
@@ -92,10 +69,7 @@ const cToast = {
       },
       classNames: { description: "text-green-100!" },
     }),
-  error: (
-    title: string,
-    opts: { description?: string } = {}
-  ) =>
+  error: (title: string, opts: { description?: string } = {}) =>
     toast.error(title, {
       ...opts,
       style: {
@@ -105,10 +79,7 @@ const cToast = {
       },
       classNames: { description: "text-red-100!" },
     }),
-  warning: (
-    title: string,
-    opts: { description?: string } = {}
-  ) =>
+  warning: (title: string, opts: { description?: string } = {}) =>
     toast.warning(title, {
       ...opts,
       style: {
@@ -120,38 +91,25 @@ const cToast = {
     }),
 };
 
-const formatRoleLabel = (
-  role: Role | undefined
-): string => {
+const formatRoleLabel = (role: Role | undefined): string => {
   if (!role) return "Unknown role";
 
-  const normalizedRole = role
-    .toLowerCase()
-    .replaceAll("_", " ");
-  return (
-    normalizedRole.charAt(0).toUpperCase() +
-    normalizedRole.slice(1)
-  );
+  const normalizedRole = role.toLowerCase().replaceAll("_", " ");
+  return normalizedRole.charAt(0).toUpperCase() + normalizedRole.slice(1);
 };
 
-const CheckInConsole = ({
-  events,
-}: CheckInConsoleProps) => {
-  const [checkInMode, setCheckInMode] = useState<
-    "event" | "wildhacks"
-  >("event");
-  const [selectedEventId, setSelectedEventId] =
-    useState("");
-  const [isScannerEnabled, setIsScannerEnabled] =
-    useState(false);
+const CheckInConsole = ({ events }: CheckInConsoleProps) => {
+  const [checkInMode, setCheckInMode] = useState<"event" | "wildhacks">(
+    "event"
+  );
+  const [selectedEventId, setSelectedEventId] = useState("");
+  const [isScannerEnabled, setIsScannerEnabled] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isRefreshingRecent, setIsRefreshingRecent] =
-    useState(false);
-  const [lastScannedValue, setLastScannedValue] =
-    useState("");
-  const [recentActivity, setRecentActivity] = useState<
-    RecentActivityItem[]
-  >([]);
+  const [isRefreshingRecent, setIsRefreshingRecent] = useState(false);
+  const [lastScannedValue, setLastScannedValue] = useState("");
+  const [recentActivity, setRecentActivity] = useState<RecentActivityItem[]>(
+    []
+  );
 
   const inFlightScanRef = useRef(false);
   const lastSubmissionRef = useRef<{
@@ -160,9 +118,7 @@ const CheckInConsole = ({
   } | null>(null);
 
   const selectedEvent = useMemo(() => {
-    return events.find(
-      (event) => event.id === selectedEventId
-    );
+    return events.find((event) => event.id === selectedEventId);
   }, [events, selectedEventId]);
 
   // Effective event ID based on mode. A selected event that is no longer
@@ -172,57 +128,50 @@ const CheckInConsole = ({
       ? WILDHACKS_EVENT_ID
       : (selectedEvent?.id ?? "");
 
-  const refreshRecentActivity = useCallback(
-    async (eventId: string) => {
-      if (!eventId) {
+  const refreshRecentActivity = useCallback(async (eventId: string) => {
+    if (!eventId) {
+      setRecentActivity([]);
+      return;
+    }
+
+    setIsRefreshingRecent(true);
+
+    try {
+      const result = await getRecentEventCheckIns({
+        eventId,
+        limitCount: RECENT_ACTIVITY_LIMIT,
+      });
+
+      if (!result.success) {
         setRecentActivity([]);
+        cToast.error("Unable to load recent check-ins", {
+          description: result.error ?? "Please try refreshing recent activity.",
+        });
         return;
       }
 
-      setIsRefreshingRecent(true);
+      const activity = (result.check_ins ?? []).map((checkIn) => ({
+        id: checkIn.id,
+        userId: checkIn.user_id,
+        fullName: checkIn.scan_payload.full_name,
+        email: checkIn.scan_payload.email,
+        role: checkIn.scan_payload.role,
+        processedAt: checkIn.checked_in_at,
+      }));
 
-      try {
-        const result = await getRecentEventCheckIns({
-          eventId,
-          limitCount: RECENT_ACTIVITY_LIMIT,
-        });
-
-        if (!result.success) {
-          setRecentActivity([]);
-          cToast.error("Unable to load recent check-ins", {
-            description:
-              result.error ??
-              "Please try refreshing recent activity.",
-          });
-          return;
-        }
-
-        const activity = (result.check_ins ?? []).map(
-          (checkIn) => ({
-            id: checkIn.id,
-            userId: checkIn.user_id,
-            fullName: checkIn.scan_payload.full_name,
-            email: checkIn.scan_payload.email,
-            role: checkIn.scan_payload.role,
-            processedAt: checkIn.checked_in_at,
-          })
-        );
-
-        setRecentActivity(activity);
-      } catch (error) {
-        setRecentActivity([]);
-        cToast.error("Unable to load recent activity", {
-          description:
-            error instanceof Error
-              ? error.message
-              : "An unknown error occurred while loading activity.",
-        });
-      } finally {
-        setIsRefreshingRecent(false);
-      }
-    },
-    []
-  );
+      setRecentActivity(activity);
+    } catch (error) {
+      setRecentActivity([]);
+      cToast.error("Unable to load recent activity", {
+        description:
+          error instanceof Error
+            ? error.message
+            : "An unknown error occurred while loading activity.",
+      });
+    } finally {
+      setIsRefreshingRecent(false);
+    }
+  }, []);
 
   const handleScan = useCallback(
     async (scanPayload: string) => {
@@ -246,8 +195,7 @@ const CheckInConsole = ({
       if (
         previousSubmission &&
         previousSubmission.key === submissionKey &&
-        now - previousSubmission.at <
-          DUPLICATE_SCAN_WINDOW_MS
+        now - previousSubmission.at < DUPLICATE_SCAN_WINDOW_MS
       ) {
         return;
       }
@@ -334,8 +282,7 @@ const CheckInConsole = ({
     []
   );
 
-  const isCameraActive =
-    !!effectiveEventId && isScannerEnabled;
+  const isCameraActive = !!effectiveEventId && isScannerEnabled;
   const hasEventSchedule =
     !!selectedEvent &&
     selectedEvent.start_time > 0 &&
@@ -356,25 +303,20 @@ const CheckInConsole = ({
               Admin check-in console
             </CardTitle>
             <CardDescription>
-              Select an event and scan attendee QR codes to
-              check them in.
+              Select an event and scan attendee QR codes to check them in.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-3">
-              <p className="text-sm font-medium">
-                Check-in Mode
-              </p>
+              <p className="text-sm font-medium">Check-in Mode</p>
               <Tabs
                 value={checkInMode}
                 onValueChange={(value) => {
-                  const mode = value as
-                    "event" | "wildhacks";
+                  const mode = value as "event" | "wildhacks";
                   setCheckInMode(mode);
                   setSelectedEventId("");
                   // Event mode starts with no event, so the camera must stay off.
-                  if (mode === "event")
-                    setIsScannerEnabled(false);
+                  if (mode === "event") setIsScannerEnabled(false);
                 }}
               >
                 <TabsList className="grid w-full grid-cols-2">
@@ -397,14 +339,11 @@ const CheckInConsole = ({
                   value={selectedEvent?.id ?? ""}
                   onValueChange={(eventId) => {
                     // Picking an event after the old one disappeared does not turn the camera on by itself.
-                    if (!effectiveEventId)
-                      setIsScannerEnabled(false);
+                    if (!effectiveEventId) setIsScannerEnabled(false);
                     setSelectedEventId(eventId);
                   }}
                   disabled={
-                    !events.length ||
-                    isSubmitting ||
-                    isRefreshingRecent
+                    !events.length || isSubmitting || isRefreshingRecent
                   }
                 >
                   <SelectTrigger className="w-full">
@@ -412,10 +351,7 @@ const CheckInConsole = ({
                   </SelectTrigger>
                   <SelectContent>
                     {events.map((event) => (
-                      <SelectItem
-                        key={event.id}
-                        value={event.id}
-                      >
+                      <SelectItem key={event.id} value={event.id}>
                         {event.title}
                       </SelectItem>
                     ))}
@@ -426,9 +362,7 @@ const CheckInConsole = ({
 
             {checkInMode === "wildhacks" && (
               <div className="rounded-lg border bg-muted/40 px-3 py-2">
-                <p className="text-sm font-medium">
-                  {EVENT_NAME_YEAR}
-                </p>
+                <p className="text-sm font-medium">{EVENT_NAME_YEAR}</p>
                 <p className="text-xs text-muted-foreground">
                   Main event check-in
                 </p>
@@ -447,9 +381,7 @@ const CheckInConsole = ({
                         selectedEvent.end_time
                       )
                     : "Schedule TBD"}
-                  {selectedEvent.location
-                    ? ` • ${selectedEvent.location}`
-                    : ""}
+                  {selectedEvent.location ? ` • ${selectedEvent.location}` : ""}
                 </p>
               </div>
             )}
@@ -459,14 +391,12 @@ const CheckInConsole = ({
                 <AlertCircle />
                 <AlertTitle>No events available</AlertTitle>
                 <AlertDescription>
-                  Create or import schedule events before
-                  scanning attendees.
+                  Create or import schedule events before scanning attendees.
                 </AlertDescription>
               </Alert>
             )}
 
-            {(events.length > 0 ||
-              checkInMode === "wildhacks") && (
+            {(events.length > 0 || checkInMode === "wildhacks") && (
               <>
                 <div className="flex flex-col gap-2 rounded-lg border bg-muted/40 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs text-muted-foreground">
@@ -482,23 +412,15 @@ const CheckInConsole = ({
                     type="button"
                     variant="outline"
                     size="sm"
-                    disabled={
-                      !effectiveEventId || isSubmitting
-                    }
-                    onClick={() =>
-                      setIsScannerEnabled(
-                        (previous) => !previous
-                      )
-                    }
+                    disabled={!effectiveEventId || isSubmitting}
+                    onClick={() => setIsScannerEnabled((previous) => !previous)}
                   >
                     {isCameraActive ? (
                       <CameraOff className="size-4" />
                     ) : (
                       <Camera className="size-4" />
                     )}
-                    {isCameraActive
-                      ? "Turn camera off"
-                      : "Turn camera on"}
+                    {isCameraActive ? "Turn camera off" : "Turn camera on"}
                   </Button>
                 </div>
 
@@ -512,8 +434,7 @@ const CheckInConsole = ({
                   <p className="min-w-0">
                     Last payload:{" "}
                     <span className="font-mono break-all">
-                      {truncatedScanPayload ||
-                        "No scans yet"}
+                      {truncatedScanPayload || "No scans yet"}
                     </span>
                   </p>
                   {isSubmitting && (
@@ -534,21 +455,14 @@ const CheckInConsole = ({
               <div>
                 <CardTitle>Recent activity</CardTitle>
                 <CardDescription>
-                  Latest check-in records for the selected
-                  event.
+                  Latest check-in records for the selected event.
                 </CardDescription>
               </div>
               <Button
                 variant="outline"
                 size="sm"
-                disabled={
-                  !effectiveEventId || isRefreshingRecent
-                }
-                onClick={() =>
-                  void refreshRecentActivity(
-                    effectiveEventId
-                  )
-                }
+                disabled={!effectiveEventId || isRefreshingRecent}
+                onClick={() => void refreshRecentActivity(effectiveEventId)}
               >
                 {isRefreshingRecent ? (
                   <Loader2 className="size-4 animate-spin" />
@@ -562,9 +476,7 @@ const CheckInConsole = ({
           <CardContent className="space-y-2">
             {!effectiveEventId && (
               <p className="text-sm text-muted-foreground">
-                {checkInMode === "event"
-                  ? "Select an event"
-                  : "Select a mode"}{" "}
+                {checkInMode === "event" ? "Select an event" : "Select a mode"}{" "}
                 to load recent activity.
               </p>
             )}
@@ -578,38 +490,25 @@ const CheckInConsole = ({
               )}
 
             {recentActivity.map((activityItem) => (
-              <div
-                key={activityItem.id}
-                className="rounded-lg border p-3"
-              >
+              <div key={activityItem.id} className="rounded-lg border p-3">
                 <div className="flex items-center justify-between gap-2">
                   <p className="truncate text-sm font-medium min-w-0">
                     {activityItem.fullName ??
                       activityItem.email ??
                       activityItem.userId}
                   </p>
-                  <Badge variant="secondary">
-                    Checked in
-                  </Badge>
+                  <Badge variant="secondary">Checked in</Badge>
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                   {activityItem.email && (
-                    <span className="break-all">
-                      {activityItem.email}
-                    </span>
+                    <span className="break-all">{activityItem.email}</span>
                   )}
                   {activityItem.role && (
-                    <span>
-                      {formatRoleLabel(activityItem.role)}
-                    </span>
+                    <span>{formatRoleLabel(activityItem.role)}</span>
                   )}
+                  <span>{getSendTime(activityItem.processedAt)}</span>
                   <span>
-                    {getSendTime(activityItem.processedAt)}
-                  </span>
-                  <span>
-                    {getTimeFromMilliseconds(
-                      activityItem.processedAt
-                    )}
+                    {getTimeFromMilliseconds(activityItem.processedAt)}
                   </span>
                 </div>
               </div>

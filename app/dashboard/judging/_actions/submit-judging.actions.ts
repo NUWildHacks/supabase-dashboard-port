@@ -12,16 +12,10 @@ import {
   DASHBOARD_JUDGING_ROUND_2_PATH,
   JUDGE_AND_MENTOR,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import type { ActionResult, JudgeUser } from "@/types";
 
-import {
-  judgingFormSchema,
-  type JudgingFormSchema,
-} from "../_schemas";
+import { judgingFormSchema, type JudgingFormSchema } from "../_schemas";
 import type {
   JudgingAssignment,
   JudgingForm,
@@ -29,8 +23,7 @@ import type {
   Project,
 } from "../types";
 
-export type SubmitJudgingResult =
-  ActionResult<JudgingFormSchema>;
+export type SubmitJudgingResult = ActionResult<JudgingFormSchema>;
 
 export const submitJudging = async (
   data: JudgingFormSchema,
@@ -66,8 +59,7 @@ export const submitJudging = async (
     if (user.id !== judgeId) {
       return {
         success: false,
-        error:
-          "You are not authorized to submit judging form for this judge",
+        error: "You are not authorized to submit judging form for this judge",
       };
     }
 
@@ -75,9 +67,7 @@ export const submitJudging = async (
     if (!parsed.success) {
       return {
         success: false,
-        error:
-          parsed.error.issues[0]?.message ??
-          "Invalid judging form",
+        error: parsed.error.issues[0]?.message ?? "Invalid judging form",
       };
     }
 
@@ -140,16 +130,10 @@ export const submitJudging = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Submit judging form error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Submit judging form error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

@@ -15,9 +15,7 @@ type GuideContentFooterProps = {
   entries: GuideSearchEntry[];
 };
 
-const GuideContentFooter = ({
-  entries,
-}: GuideContentFooterProps) => {
+const GuideContentFooter = ({ entries }: GuideContentFooterProps) => {
   const pathname = usePathname() ?? "/guide";
   const normalizedPath =
     pathname === "/guide" || pathname === "/guide/"
@@ -28,20 +26,14 @@ const GuideContentFooter = ({
     (e) =>
       e.href === normalizedPath ||
       e.href === pathname ||
-      (e.href === "/guide" &&
-        (pathname === "/guide" || pathname === "/guide/"))
+      (e.href === "/guide" && (pathname === "/guide" || pathname === "/guide/"))
   );
   const prev = index > 0 ? entries[index - 1] : null;
   const next =
-    index >= 0 && index < entries.length - 1
-      ? entries[index + 1]
-      : null;
+    index >= 0 && index < entries.length - 1 ? entries[index + 1] : null;
 
   return (
-    <footer
-      className="guide-content-footer"
-      role="contentinfo"
-    >
+    <footer className="guide-content-footer" role="contentinfo">
       <nav
         className="guide-content-footer-nav"
         aria-label="Guide page navigation"
@@ -52,17 +44,11 @@ const GuideContentFooter = ({
               href={prev.href}
               className="guide-content-footer-link guide-content-footer-prev"
             >
-              <ArrowLeft
-                className="guide-content-footer-arrow"
-                aria-hidden
-              />
+              <ArrowLeft className="guide-content-footer-arrow" aria-hidden />
               <span>{prev.title}</span>
             </Link>
           ) : (
-            <span
-              aria-hidden
-              className="guide-content-footer-spacer"
-            />
+            <span aria-hidden className="guide-content-footer-spacer" />
           )}
           {next ? (
             <Link
@@ -70,16 +56,10 @@ const GuideContentFooter = ({
               className="guide-content-footer-link guide-content-footer-next"
             >
               <span>{next.title}</span>
-              <ArrowRight
-                className="guide-content-footer-arrow"
-                aria-hidden
-              />
+              <ArrowRight className="guide-content-footer-arrow" aria-hidden />
             </Link>
           ) : (
-            <span
-              aria-hidden
-              className="guide-content-footer-spacer"
-            />
+            <span aria-hidden className="guide-content-footer-spacer" />
           )}
         </div>
       </nav>

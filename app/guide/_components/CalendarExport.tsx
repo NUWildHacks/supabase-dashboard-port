@@ -54,10 +54,7 @@ const CalendarExport = ({
     <section className="guide-calendar">
       <header className="guide-calendar-header">
         <h3>📅 Add to Calendar</h3>
-        <p>
-          Add every {EVENT_NAME_YEAR} milestone to your
-          personal calendar.
-        </p>
+        <p>Add every {EVENT_NAME_YEAR} milestone to your personal calendar.</p>
       </header>
       <div className="guide-calendar-actions">
         <button

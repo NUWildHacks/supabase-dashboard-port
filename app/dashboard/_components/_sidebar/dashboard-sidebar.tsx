@@ -3,11 +3,7 @@
 import { ChevronRight, Settings } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ComponentProps,
-  PropsWithChildren,
-  ReactNode,
-} from "react";
+import { ComponentProps, PropsWithChildren, ReactNode } from "react";
 
 import {
   DashboardBannerSlot,
@@ -31,10 +27,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import {
-  DISCORD_INVITE_PATH,
-  DASHBOARD_SETTINGS_PATH,
-} from "@/constants";
+import { DISCORD_INVITE_PATH, DASHBOARD_SETTINGS_PATH } from "@/constants";
 import { cn } from "@/lib";
 import { Role } from "@/types";
 
@@ -55,12 +48,8 @@ const DashboardSidebar = ({
   className,
   ...props
 }: DashboardSidebarProps) => {
-  const {
-    openSubMenus,
-    handleOpenSubMenu,
-    isPathActive,
-    headerText,
-  } = useDashboardSidebar();
+  const { openSubMenus, handleOpenSubMenu, isPathActive, headerText } =
+    useDashboardSidebar();
 
   // --dashboard-banner-height is 0px when there is no banner (see DashboardBannerSlot).
   return (
@@ -96,24 +85,19 @@ const DashboardSidebar = ({
             <SidebarGroup className="flex flex-col gap-4">
               <SidebarMenu className="gap-2">
                 {SIDEBAR_ITEMS.map((item) => {
-                  if (!item.visibleTo.includes(role))
-                    return null;
+                  if (!item.visibleTo.includes(role)) return null;
                   if (item.hasSubItems) {
-                    const hasActiveSubItem =
-                      item.subItems.some((subItem) =>
-                        isPathActive(subItem.url)
-                      );
+                    const hasActiveSubItem = item.subItems.some((subItem) =>
+                      isPathActive(subItem.url)
+                    );
                     const isSubMenuOpen =
-                      openSubMenus[item.title] ??
-                      hasActiveSubItem;
+                      openSubMenus[item.title] ?? hasActiveSubItem;
 
                     return (
                       <SidebarMenuItem key={item.title}>
                         <SidebarMenuButton
                           className="font-regular"
-                          onClick={() =>
-                            handleOpenSubMenu(item.title)
-                          }
+                          onClick={() => handleOpenSubMenu(item.title)}
                         >
                           <item.icon />
                           <span>{item.title}</span>
@@ -123,24 +107,18 @@ const DashboardSidebar = ({
                         </SidebarMenuButton>
                         {isSubMenuOpen && (
                           <SidebarMenuSub>
-                            {item.subItems.map(
-                              (subItem) => (
-                                <SidebarMenuSubItem
-                                  key={subItem.title}
-                                >
-                                  <SidebarMenuSubButton
-                                    asChild
+                            {item.subItems.map((subItem) => (
+                              <SidebarMenuSubItem key={subItem.title}>
+                                <SidebarMenuSubButton asChild>
+                                  <Link
+                                    href={subItem.url}
+                                    className="font-regular"
                                   >
-                                    <Link
-                                      href={subItem.url}
-                                      className="font-regular"
-                                    >
-                                      {subItem.title}
-                                    </Link>
-                                  </SidebarMenuSubButton>
-                                </SidebarMenuSubItem>
-                              )
-                            )}
+                                    {subItem.title}
+                                  </Link>
+                                </SidebarMenuSubButton>
+                              </SidebarMenuSubItem>
+                            ))}
                           </SidebarMenuSub>
                         )}
                       </SidebarMenuItem>
@@ -149,10 +127,7 @@ const DashboardSidebar = ({
                   return (
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton asChild>
-                        <Link
-                          href={item.url}
-                          className="font-regular"
-                        >
+                        <Link href={item.url} className="font-regular">
                           <item.icon />
                           {item.title}
                         </Link>
@@ -179,10 +154,7 @@ const DashboardSidebar = ({
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <Link
-                    href={DASHBOARD_SETTINGS_PATH}
-                    className="font-regular"
-                  >
+                  <Link href={DASHBOARD_SETTINGS_PATH} className="font-regular">
                     <Settings />
                     Settings
                   </Link>
@@ -204,9 +176,7 @@ const DashboardSidebar = ({
               />
               <p className="flex-1">{headerText}</p>
             </div>
-            <main className="flex-1 flex flex-col gap-4 p-4">
-              {children}
-            </main>
+            <main className="flex-1 flex flex-col gap-4 p-4">{children}</main>
           </div>
         </SidebarInset>
       </SidebarProvider>

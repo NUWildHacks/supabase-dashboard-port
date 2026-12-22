@@ -13,14 +13,8 @@ import { toast } from "sonner";
 import { JudgeUser } from "@/types";
 
 import { submitJudging } from "../_actions";
-import {
-  judgingFormSchema,
-  JudgingFormSchema,
-} from "../_schemas";
-import type {
-  JudgingAssignmentWithProject,
-  JudgingRound,
-} from "../types";
+import { judgingFormSchema, JudgingFormSchema } from "../_schemas";
+import type { JudgingAssignmentWithProject, JudgingRound } from "../types";
 
 export type UseJudgingFormSheetReturn = {
   isOpen: boolean;
@@ -48,9 +42,7 @@ export const useJudgingFormSheet = (
   const [
     selectedJudgingAssignmentWithProject,
     setSelectedJudgingAssignmentWithProject,
-  ] = useState<JudgingAssignmentWithProject | undefined>(
-    undefined
-  );
+  ] = useState<JudgingAssignmentWithProject | undefined>(undefined);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const {
@@ -103,13 +95,8 @@ export const useJudgingFormSheet = (
       setIsOpen(false);
     } catch (error) {
       const errorMessage =
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred";
-      console.error(
-        "Submit judging form error:",
-        errorMessage
-      );
+        error instanceof Error ? error.message : "An unknown error occurred";
+      console.error("Submit judging form error:", errorMessage);
 
       toast.error("Failed to submit judging form", {
         description: errorMessage,
@@ -130,30 +117,18 @@ export const useJudgingFormSheet = (
   const handleOpenJudgingForm = (
     judgingAssignmentWithProject?: JudgingAssignmentWithProject
   ) => {
-    setSelectedJudgingAssignmentWithProject(
-      judgingAssignmentWithProject
-    );
+    setSelectedJudgingAssignmentWithProject(judgingAssignmentWithProject);
     setIsOpen(true);
 
     reset({
       technical_complexity:
-        judgingAssignmentWithProject?.judging_form
-          ?.technical_complexity ?? 0,
-      usefulness:
-        judgingAssignmentWithProject?.judging_form
-          ?.usefulness ?? 0,
-      originality:
-        judgingAssignmentWithProject?.judging_form
-          ?.originality ?? 0,
-      design:
-        judgingAssignmentWithProject?.judging_form
-          ?.design ?? 0,
+        judgingAssignmentWithProject?.judging_form?.technical_complexity ?? 0,
+      usefulness: judgingAssignmentWithProject?.judging_form?.usefulness ?? 0,
+      originality: judgingAssignmentWithProject?.judging_form?.originality ?? 0,
+      design: judgingAssignmentWithProject?.judging_form?.design ?? 0,
       presentation:
-        judgingAssignmentWithProject?.judging_form
-          ?.presentation ?? 0,
-      comments:
-        judgingAssignmentWithProject?.judging_form
-          ?.comments ?? "",
+        judgingAssignmentWithProject?.judging_form?.presentation ?? 0,
+      comments: judgingAssignmentWithProject?.judging_form?.comments ?? "",
     });
   };
 

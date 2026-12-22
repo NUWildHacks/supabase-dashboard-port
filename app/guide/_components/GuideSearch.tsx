@@ -31,10 +31,7 @@ const normalize = (s: string) =>
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "");
 
-const matchQuery = (
-  entry: GuideSearchEntry,
-  q: string
-): boolean => {
+const matchQuery = (entry: GuideSearchEntry, q: string): boolean => {
   if (!q.trim()) return true;
   const nq = normalize(q);
   const nTitle = normalize(entry.title);
@@ -68,8 +65,7 @@ const GuideSearch = ({ entries }: GuideSearchProps) => {
       }
     };
     window.addEventListener("keydown", down);
-    return () =>
-      window.removeEventListener("keydown", down);
+    return () => window.removeEventListener("keydown", down);
   }, []);
 
   return (
@@ -80,13 +76,8 @@ const GuideSearch = ({ entries }: GuideSearchProps) => {
           className="guide-search-trigger"
           aria-label="Search guide pages (⌘K)"
         >
-          <SearchIcon
-            className="guide-search-icon"
-            aria-hidden
-          />
-          <span className="guide-search-trigger-text">
-            Search guide...
-          </span>
+          <SearchIcon className="guide-search-icon" aria-hidden />
+          <span className="guide-search-trigger-text">Search guide...</span>
           <kbd className="guide-search-kbd">⌘K</kbd>
         </button>
       </PopoverTrigger>
@@ -95,10 +86,7 @@ const GuideSearch = ({ entries }: GuideSearchProps) => {
         align="end"
         sideOffset={8}
       >
-        <Command
-          className="guide-search-command"
-          shouldFilter={false}
-        >
+        <Command className="guide-search-command" shouldFilter={false}>
           <CommandInput
             placeholder="Search pages..."
             value={query}

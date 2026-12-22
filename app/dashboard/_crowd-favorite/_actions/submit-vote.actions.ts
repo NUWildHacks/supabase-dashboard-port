@@ -16,11 +16,7 @@ import {
   RATE_LIMIT_TOO_MANY_ATTEMPTS,
 } from "@/lib/rate-limit.lib";
 import { getSecrets } from "@/lib/secrets.lib";
-import {
-  getAuthenticatedUser,
-  getConfig,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig, requireRole } from "@/lib/server";
 import type { ActionResult } from "@/types";
 
 import { getCrowdFavoriteProject } from "../_lib";
@@ -33,8 +29,7 @@ import { isCrowdFavoriteVotingOpen } from "../constants";
 // The voting password is shared, so limit how often one account can try it.
 const PASSWORD_ATTEMPT_LIMIT = 10;
 
-type SubmitCrowdFavoriteVoteResult =
-  ActionResult<CrowdFavoriteVoteFormSchema>;
+type SubmitCrowdFavoriteVoteResult = ActionResult<CrowdFavoriteVoteFormSchema>;
 
 const submitCrowdFavoriteVote = async (
   rawData: CrowdFavoriteVoteFormSchema
@@ -46,10 +41,7 @@ const submitCrowdFavoriteVote = async (
     const roleCheck = requireRole(caller, PARTICIPANT);
     if (roleCheck) return roleCheck;
 
-    const [config, secrets] = await Promise.all([
-      getConfig(),
-      getSecrets(),
-    ]);
+    const [config, secrets] = await Promise.all([getConfig(), getSecrets()]);
 
     if (!(await isCrowdFavoriteVotingOpen(config))) {
       return {
@@ -58,8 +50,7 @@ const submitCrowdFavoriteVote = async (
       };
     }
 
-    const parsed =
-      crowdFavoriteVoteFormSchema.safeParse(rawData);
+    const parsed = crowdFavoriteVoteFormSchema.safeParse(rawData);
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0];
       const firstField = firstIssue.path[0];
@@ -90,10 +81,7 @@ const submitCrowdFavoriteVote = async (
       };
     }
 
-    if (
-      secrets.crowd_favorite_password !==
-      data.crowd_favorite_password
-    ) {
+    if (secrets.crowd_favorite_password !== data.crowd_favorite_password) {
       return {
         success: false,
         error: "Incorrect crowd favorite password",
@@ -129,16 +117,10 @@ const submitCrowdFavoriteVote = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
-    console.error(
-      "Crowd favorite submit vote error:",
-      detailedError
-    );
+      error instanceof Error ? error.message : "An unknown error occurred";
+    console.error("Crowd favorite submit vote error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

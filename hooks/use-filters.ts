@@ -40,9 +40,7 @@ export function useFilters<T extends string>(
 
 // Overload for includeAll: true or omitted (defaultCategory optional)
 export function useFilters<T extends string>(
-  options?:
-    | UseFiltersOptionsWithAll<T>
-    | UseFiltersOptionsDefault<T>
+  options?: UseFiltersOptionsWithAll<T> | UseFiltersOptionsDefault<T>
 ): UseFiltersReturnWithAll<T>;
 
 // Implementation
@@ -51,9 +49,7 @@ export function useFilters<T extends string>(
     | UseFiltersOptionsWithAll<T>
     | UseFiltersOptionsWithoutAll<T>
     | UseFiltersOptionsDefault<T>
-):
-  | UseFiltersReturnWithAll<T>
-  | UseFiltersReturnWithoutAll<T> {
+): UseFiltersReturnWithAll<T> | UseFiltersReturnWithoutAll<T> {
   const includeAll = options?.includeAll ?? true;
   const defaultCategory = options?.defaultCategory;
 
@@ -61,17 +57,15 @@ export function useFilters<T extends string>(
     ? ("all" as CategoryWithAll<T>)
     : (defaultCategory as T);
 
-  const [category, setCategory] = useState<
-    CategoryWithAll<T> | T
-  >(initialCategory);
+  const [category, setCategory] = useState<CategoryWithAll<T> | T>(
+    initialCategory
+  );
   const [search, setSearch] = useState<string>("");
 
   if (includeAll) {
     return {
       category: category as CategoryWithAll<T>,
-      setCategory: setCategory as (
-        category: CategoryWithAll<T>
-      ) => void,
+      setCategory: setCategory as (category: CategoryWithAll<T>) => void,
       search,
       setSearch,
     } as UseFiltersReturnWithAll<T>;

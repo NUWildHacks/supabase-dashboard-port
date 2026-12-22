@@ -72,8 +72,7 @@ const CrowdFavoriteOptInForm = ({
           <CardTitle>Opt into Crowd Favorite</CardTitle>
           <CardDescription>
             Submit once for your whole team. Max{" "}
-            {CROWD_FAVORITE_MAX_TEAM_MEMBERS} members total
-            including you.
+            {CROWD_FAVORITE_MAX_TEAM_MEMBERS} members total including you.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -82,18 +81,12 @@ const CrowdFavoriteOptInForm = ({
             onSubmit={handleSubmit(onPrepareSubmit)}
           >
             <FieldGroup>
-              <FieldSet
-                disabled={
-                  isSubmitting || isValidatingMembers
-                }
-              >
+              <FieldSet disabled={isSubmitting || isValidatingMembers}>
                 <Controller
                   name="project_name"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:ml-0.5 after:text-red-500 after:content-['*']"
@@ -120,9 +113,7 @@ const CrowdFavoriteOptInForm = ({
                   name="devpost_url"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:ml-0.5 after:text-red-500 after:content-['*']"
@@ -147,17 +138,14 @@ const CrowdFavoriteOptInForm = ({
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <FieldLabel>
-                      Team Member Emails
-                    </FieldLabel>
+                    <FieldLabel>Team Member Emails</FieldLabel>
                     <Button
                       type="button"
                       variant="outline"
                       size="sm"
                       onClick={handleAddTeamMember}
                       disabled={
-                        fields.length >=
-                        CROWD_FAVORITE_MAX_ADDITIONAL_MEMBERS
+                        fields.length >= CROWD_FAVORITE_MAX_ADDITIONAL_MEMBERS
                       }
                     >
                       <Plus className="size-4" />
@@ -165,10 +153,8 @@ const CrowdFavoriteOptInForm = ({
                     </Button>
                   </div>
                   <FieldDescription>
-                    Add up to{" "}
-                    {CROWD_FAVORITE_MAX_ADDITIONAL_MEMBERS}{" "}
-                    teammates. We validate each email before
-                    submit.
+                    Add up to {CROWD_FAVORITE_MAX_ADDITIONAL_MEMBERS} teammates.
+                    We validate each email before submit.
                   </FieldDescription>
 
                   {fields.length === 0 && (
@@ -183,17 +169,13 @@ const CrowdFavoriteOptInForm = ({
                       name={`team_members.${index}.email`}
                       control={control}
                       render={({ field, fieldState }) => (
-                        <Field
-                          data-invalid={fieldState.invalid}
-                        >
+                        <Field data-invalid={fieldState.invalid}>
                           <div className="flex gap-2">
                             <Input
                               {...field}
                               id={`team-member-${index}`}
                               placeholder="teammate@school.edu"
-                              aria-invalid={
-                                fieldState.invalid
-                              }
+                              aria-invalid={fieldState.invalid}
                             />
                             <Button
                               type="button"
@@ -243,24 +225,18 @@ const CrowdFavoriteOptInForm = ({
         </CardFooter>
       </Card>
 
-      <Dialog
-        open={isConfirmDialogOpen}
-        onOpenChange={setIsConfirmDialogOpen}
-      >
+      <Dialog open={isConfirmDialogOpen} onOpenChange={setIsConfirmDialogOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Confirm team opt-in</DialogTitle>
             <DialogDescription>
-              This action updates crowd favorite status for
-              all members listed below. Everyone will see
-              the same team status.
+              This action updates crowd favorite status for all members listed
+              below. Everyone will see the same team status.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-2 text-sm">
-            <p className="font-medium">
-              Validated team members
-            </p>
+            <p className="font-medium">Validated team members</p>
             <ul className="space-y-1 text-muted-foreground">
               {displayedTeamMembers.map((member) => (
                 <li key={member.email}>
@@ -277,9 +253,7 @@ const CrowdFavoriteOptInForm = ({
             >
               Cancel
             </Button>
-            <Button onClick={onConfirmSubmit}>
-              Confirm opt-in
-            </Button>
+            <Button onClick={onConfirmSubmit}>Confirm opt-in</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

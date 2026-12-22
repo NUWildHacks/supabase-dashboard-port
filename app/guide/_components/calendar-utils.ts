@@ -19,20 +19,11 @@ const escapeICS = (text: string) =>
 
 const formatICSDate = (date: Date) => {
   const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(
-    2,
-    "0"
-  );
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
   const day = String(date.getUTCDate()).padStart(2, "0");
   const hours = String(date.getUTCHours()).padStart(2, "0");
-  const minutes = String(date.getUTCMinutes()).padStart(
-    2,
-    "0"
-  );
-  const seconds = String(date.getUTCSeconds()).padStart(
-    2,
-    "0"
-  );
+  const minutes = String(date.getUTCMinutes()).padStart(2, "0");
+  const seconds = String(date.getUTCSeconds()).padStart(2, "0");
 
   return `${year}${month}${day}T${hours}${minutes}${seconds}Z`;
 };
@@ -76,10 +67,7 @@ export const generateICS = (
   return ics;
 };
 
-const makeAbsoluteURL = (
-  url: string | undefined,
-  baseURL: string
-) => {
+const makeAbsoluteURL = (url: string | undefined, baseURL: string) => {
   if (!url) {
     return undefined;
   }
@@ -88,28 +76,19 @@ const makeAbsoluteURL = (
   const isCalendarSubscriptionURL =
     normalized.startsWith("webcal://") ||
     normalized.includes("/calendar/ical/") ||
-    normalized.includes(
-      "calendar.google.com/calendar/embed?src="
-    ) ||
-    normalized.includes(
-      "calendar.google.com/calendar/u/0?cid="
-    ) ||
+    normalized.includes("calendar.google.com/calendar/embed?src=") ||
+    normalized.includes("calendar.google.com/calendar/u/0?cid=") ||
     /\.ics($|[?#])/.test(normalized);
 
   if (isCalendarSubscriptionURL) {
     return undefined;
   }
 
-  if (
-    url.startsWith("http://") ||
-    url.startsWith("https://")
-  ) {
+  if (url.startsWith("http://") || url.startsWith("https://")) {
     return url;
   }
 
-  const base = baseURL.endsWith("/")
-    ? baseURL.slice(0, -1)
-    : baseURL;
+  const base = baseURL.endsWith("/") ? baseURL.slice(0, -1) : baseURL;
   const path = url.startsWith("/") ? url : `/${url}`;
 
   return `${base}${path}`;
@@ -119,10 +98,7 @@ export const downloadICS = (
   events: CalendarEvent[],
   filename = "wildhacks-2027.ics"
 ) => {
-  const baseURL =
-    typeof window !== "undefined"
-      ? window.location.origin
-      : "";
+  const baseURL = typeof window !== "undefined" ? window.location.origin : "";
   const eventsWithAbsoluteURLs = events.map((event) => ({
     ...event,
     url: makeAbsoluteURL(event.url, baseURL),
@@ -144,27 +120,16 @@ export const downloadICS = (
 
 const formatGoogleDate = (date: Date) => {
   const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(
-    2,
-    "0"
-  );
+  const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(
-    2,
-    "0"
-  );
-  const seconds = String(date.getSeconds()).padStart(
-    2,
-    "0"
-  );
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const seconds = String(date.getSeconds()).padStart(2, "0");
 
   return `${year}${month}${day}T${hours}${minutes}${seconds}`;
 };
 
-export const generateGoogleCalendarURL = (
-  event: CalendarEvent
-) => {
+export const generateGoogleCalendarURL = (event: CalendarEvent) => {
   const params = new URLSearchParams();
   params.set("action", "TEMPLATE");
   params.set("text", event.title);
@@ -184,9 +149,7 @@ export const generateGoogleCalendarURL = (
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 };
 
-export const generateGoogleCalendarURLForEvents = (
-  events: CalendarEvent[]
-) => {
+export const generateGoogleCalendarURLForEvents = (events: CalendarEvent[]) => {
   if (events.length === 0) {
     return "https://calendar.google.com/calendar/render";
   }
@@ -194,32 +157,19 @@ export const generateGoogleCalendarURLForEvents = (
   return generateGoogleCalendarURL(events[0]);
 };
 
-export const parseTimeRange = (
-  timeStr: string,
-  date: Date
-) => {
+export const parseTimeRange = (timeStr: string, date: Date) => {
   const timeMatch = timeStr.match(
     /(\d{1,2}):(\d{2})\s*(AM|PM)\s*-\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i
   );
 
   if (!timeMatch) {
-    const singleTimeMatch = timeStr.match(
-      /(\d{1,2}):(\d{2})\s*(AM|PM)/i
-    );
+    const singleTimeMatch = timeStr.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
 
     if (singleTimeMatch) {
       const hour = parseInt(singleTimeMatch[1], 10);
       const minute = parseInt(singleTimeMatch[2], 10);
-      const isPM =
-        singleTimeMatch[3].toUpperCase() === "PM";
-      const hour24 =
-        hour === 12
-          ? isPM
-            ? 12
-            : 0
-          : isPM
-            ? hour + 12
-            : hour;
+      const isPM = singleTimeMatch[3].toUpperCase() === "PM";
+      const hour24 = hour === 12 ? (isPM ? 12 : 0) : isPM ? hour + 12 : hour;
       const start = new Date(date);
       start.setHours(hour24, minute, 0, 0);
       const end = new Date(start);
@@ -246,13 +196,7 @@ export const parseTimeRange = (
         ? startHour + 12
         : startHour;
   const endHour24 =
-    endHour === 12
-      ? endIsPM
-        ? 12
-        : 0
-      : endIsPM
-        ? endHour + 12
-        : endHour;
+    endHour === 12 ? (endIsPM ? 12 : 0) : endIsPM ? endHour + 12 : endHour;
 
   const start = new Date(date);
   start.setHours(startHour24, startMinute, 0, 0);

@@ -30,11 +30,7 @@ type EventDialogProps = {
   handleOpenEventFormDialog?: UseEventFormDialogReturn["handleOpenEventFormDialog"];
 } & Pick<
   UseItemDialogReturn<Event>,
-  | "isOpen"
-  | "setIsOpen"
-  | "selectedItem"
-  | "isDeleting"
-  | "handleDeleteItem"
+  "isOpen" | "setIsOpen" | "selectedItem" | "isDeleting" | "handleDeleteItem"
 >;
 
 const EventDialog = ({
@@ -48,14 +44,8 @@ const EventDialog = ({
 }: EventDialogProps) => {
   if (!selectedItem) return null;
 
-  const {
-    category,
-    title,
-    body,
-    location,
-    start_time,
-    end_time,
-  } = selectedItem;
+  const { category, title, body, location, start_time, end_time } =
+    selectedItem;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -69,9 +59,7 @@ const EventDialog = ({
           <DialogDescription asChild>
             <div className="flex flex-col gap-4 [&_strong]:text-foreground [&_strong]:font-semibold">
               <div className="flex justify-center sm:justify-start items-center gap-3">
-                <Badge variant="secondary">
-                  {category}
-                </Badge>
+                <Badge variant="secondary">{category}</Badge>
                 <span className="flex items-center gap-1 text-xs font-medium text-nowrap">
                   <Clock className="size-3" />
                   {getEventTimeRange(start_time, end_time)}
@@ -95,9 +83,7 @@ const EventDialog = ({
                   variant="destructive"
                   onClick={() => {
                     setIsOpen(false);
-                    handleOpenConfirmDeleteDialog([
-                      selectedItem.id,
-                    ]);
+                    handleOpenConfirmDeleteDialog([selectedItem.id]);
                   }}
                 >
                   Delete event

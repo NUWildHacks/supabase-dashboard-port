@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  CalendarDays,
-  Table2,
-  SearchIcon,
-} from "lucide-react";
+import { CalendarDays, Table2, SearchIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -19,17 +15,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ADMIN } from "@/constants";
-import {
-  useItemDialog,
-  useFilters,
-  useConfirmDeleteDialog,
-} from "@/hooks";
+import { useItemDialog, useFilters, useConfirmDeleteDialog } from "@/hooks";
 import type { CategoryWithAll } from "@/hooks";
 import { User, WildHacksConfig } from "@/types";
 
@@ -60,13 +48,8 @@ const ScheduleDisplay = ({
   start_time,
   end_time,
 }: ScheduleDisplayProps) => {
-  const {
-    selectedDay,
-    availableDays,
-    handleSelectDay,
-    display,
-    setDisplay,
-  } = useScheduleDisplay(start_time, end_time);
+  const { selectedDay, availableDays, handleSelectDay, display, setDisplay } =
+    useScheduleDisplay(start_time, end_time);
   const { label } = selectedDay;
 
   const { category, setCategory, search, setSearch } =
@@ -79,10 +62,7 @@ const ScheduleDisplay = ({
   });
   const { events } = useEventsReturn;
 
-  const useEventDialogReturn = useItemDialog<Event>(
-    events,
-    "event"
-  );
+  const useEventDialogReturn = useItemDialog<Event>(events, "event");
   const { handleSelectItem } = useEventDialogReturn;
 
   const useEventFormDialogReturn = useEventFormDialog(
@@ -90,13 +70,13 @@ const ScheduleDisplay = ({
     end_time,
     availableDays
   );
-  const { handleOpenEventFormDialog } =
-    useEventFormDialogReturn;
+  const { handleOpenEventFormDialog } = useEventFormDialogReturn;
 
-  const useConfirmDeleteDialogReturn =
-    useConfirmDeleteDialog<Event>(deleteEvents, "events");
-  const { handleOpenConfirmDeleteDialog } =
-    useConfirmDeleteDialogReturn;
+  const useConfirmDeleteDialogReturn = useConfirmDeleteDialog<Event>(
+    deleteEvents,
+    "events"
+  );
+  const { handleOpenConfirmDeleteDialog } = useConfirmDeleteDialogReturn;
 
   const useEventsTableReturn = useEventsTable(
     events,
@@ -104,8 +84,7 @@ const ScheduleDisplay = ({
     handleOpenEventFormDialog,
     handleOpenConfirmDeleteDialog
   );
-  const { selectedEventIds, eventsColumns, table } =
-    useEventsTableReturn;
+  const { selectedEventIds, eventsColumns, table } = useEventsTableReturn;
 
   return (
     <>
@@ -126,9 +105,7 @@ const ScheduleDisplay = ({
                 <Button
                   variant="destructive"
                   onClick={() =>
-                    handleOpenConfirmDeleteDialog(
-                      selectedEventIds
-                    )
+                    handleOpenConfirmDeleteDialog(selectedEventIds)
                   }
                   className="w-full md:w-auto"
                 >
@@ -137,19 +114,14 @@ const ScheduleDisplay = ({
               )}
             <Select
               value={label}
-              onValueChange={(value) =>
-                handleSelectDay(value)
-              }
+              onValueChange={(value) => handleSelectDay(value)}
             >
               <SelectTrigger className="min-w-[165px] lg:w-[165px] w-full">
                 <SelectValue placeholder="Select day" />
               </SelectTrigger>
               <SelectContent>
                 {availableDays.map((day) => (
-                  <SelectItem
-                    key={day.label}
-                    value={day.label}
-                  >
+                  <SelectItem key={day.label} value={day.label}>
                     {day.label}
                   </SelectItem>
                 ))}
@@ -158,9 +130,7 @@ const ScheduleDisplay = ({
             <Select
               value={category}
               onValueChange={(value) =>
-                setCategory(
-                  value as CategoryWithAll<EventCategory>
-                )
+                setCategory(value as CategoryWithAll<EventCategory>)
               }
             >
               <SelectTrigger className="min-w-[125px] lg:w-[125px] w-full">
@@ -219,21 +189,14 @@ const ScheduleDisplay = ({
           />
         )}
         {display === "table" && userRole === ADMIN && (
-          <EventsTable
-            columns={eventsColumns}
-            table={table}
-          />
+          <EventsTable columns={eventsColumns} table={table} />
         )}
       </div>
       <EventDialog
         userRole={userRole}
-        handleOpenConfirmDeleteDialog={
-          handleOpenConfirmDeleteDialog
-        }
+        handleOpenConfirmDeleteDialog={handleOpenConfirmDeleteDialog}
         handleOpenEventFormDialog={
-          userRole === ADMIN
-            ? handleOpenEventFormDialog
-            : undefined
+          userRole === ADMIN ? handleOpenEventFormDialog : undefined
         }
         {...useEventDialogReturn}
       />
@@ -243,9 +206,7 @@ const ScheduleDisplay = ({
             availableDays={availableDays}
             {...useEventFormDialogReturn}
           />
-          <ConfirmDeleteEventsDialog
-            {...useConfirmDeleteDialogReturn}
-          />
+          <ConfirmDeleteEventsDialog {...useConfirmDeleteDialogReturn} />
         </>
       )}
     </>

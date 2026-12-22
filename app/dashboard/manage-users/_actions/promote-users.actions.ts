@@ -12,10 +12,7 @@ import {
   WAITLISTED,
 } from "@/constants";
 import { chunkList } from "@/lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import type { ActionResult, User } from "@/types";
 
 import { promoteUsersSchema } from "../_schemas";
@@ -48,17 +45,13 @@ export const promoteUsers = async (
     if (!parsed.success) {
       return {
         success: false,
-        error:
-          parsed.error.issues[0]?.message ??
-          "Invalid user ids",
+        error: parsed.error.issues[0]?.message ?? "Invalid user ids",
       };
     }
 
     const now = Date.now();
     let promoted = 0;
-    for (const ids of chunkList([
-      ...new Set(parsed.data),
-    ])) {
+    for (const ids of chunkList([...new Set(parsed.data)])) {
       const { data: rows } = await supabaseAdmin
         .from(USERS_TABLE)
         .update({ role: PARTICIPANT, updated_at: now })
@@ -74,13 +67,10 @@ export const promoteUsers = async (
     return { success: true, promoted };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     console.error("Promote users error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

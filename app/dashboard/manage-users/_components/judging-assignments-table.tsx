@@ -28,11 +28,7 @@ import { IN_PERSON_MODALITY } from "@/constants";
 import { JudgeAndMentorUser, JudgeUser } from "@/types";
 
 import { useJudgingAssignmentsTable } from "../_hooks";
-import {
-  ROUND_1,
-  ROUND_2,
-  ROUNDS,
-} from "../../judging/constants";
+import { ROUND_1, ROUND_2, ROUNDS } from "../../judging/constants";
 import type {
   JudgingAssignment,
   JudgingRound,
@@ -40,10 +36,7 @@ import type {
 } from "../../judging/types";
 
 type JudgingAssignmentsTableProps = {
-  judgingAssignmentsMap: Map<
-    JudgingRound,
-    JudgingAssignment[]
-  >;
+  judgingAssignmentsMap: Map<JudgingRound, JudgingAssignment[]>;
   projectsMap: Map<JudgingRound, Project[]>;
   judges: (JudgeUser | JudgeAndMentorUser)[];
 };
@@ -65,10 +58,7 @@ const JudgingAssignmentsTable = ({
     fileInputRef,
     handleUploadAssignments,
     handleFileChange,
-  } = useJudgingAssignmentsTable(
-    judgingAssignmentsMap,
-    projectsMap
-  );
+  } = useJudgingAssignmentsTable(judgingAssignmentsMap, projectsMap);
 
   const filteredJudges = judges.filter((judge) => {
     if (round === ROUND_2) {
@@ -103,9 +93,7 @@ const JudgingAssignmentsTable = ({
           />
           <Select
             value={round}
-            onValueChange={(value) =>
-              setRound(value as JudgingRound)
-            }
+            onValueChange={(value) => setRound(value as JudgingRound)}
           >
             <SelectTrigger
               id="round-filter"
@@ -126,24 +114,19 @@ const JudgingAssignmentsTable = ({
             items={filteredJudges}
             value={selectedJudge}
             onValueChange={setSelectedJudge}
-            itemToStringLabel={(
-              judge: JudgeUser | JudgeAndMentorUser
-            ) => `${judge.first_name} ${judge.last_name}`}
+            itemToStringLabel={(judge: JudgeUser | JudgeAndMentorUser) =>
+              `${judge.first_name} ${judge.last_name}`
+            }
           >
             <ComboboxInput
               placeholder="Select a judge"
               className="w-full md:w-auto min-w-[200px]"
             />
             <ComboboxContent>
-              <ComboboxEmpty>
-                No judges found.
-              </ComboboxEmpty>
+              <ComboboxEmpty>No judges found.</ComboboxEmpty>
               <ComboboxList>
                 {(judge: JudgeUser) => (
-                  <ComboboxItem
-                    key={judge.id}
-                    value={judge}
-                  >
+                  <ComboboxItem key={judge.id} value={judge}>
                     {`${judge.first_name} ${judge.last_name}`}
                   </ComboboxItem>
                 )}
@@ -165,10 +148,7 @@ const JudgingAssignmentsTable = ({
           </InputGroupAddon>
         </InputGroup>
       </div>
-      <DataTable
-        columns={judgingAssignmentsColumns}
-        table={table}
-      />
+      <DataTable columns={judgingAssignmentsColumns} table={table} />
       <div className="flex justify-between items-center">
         <div className="text-muted-foreground text-sm">
           {table.getFilteredRowModel().rows.length} row(s)

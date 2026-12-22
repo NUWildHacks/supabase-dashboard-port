@@ -9,9 +9,7 @@ type SingleColumnRow = {
   readonly option: InlineSegment[];
 };
 
-const text = (content: string): InlineSegment[] => [
-  { content },
-];
+const text = (content: string): InlineSegment[] => [{ content }];
 
 // TODO: update Saturday breakfast options
 export const saturdayBreakfastOptions: MealOptionRow[] = [

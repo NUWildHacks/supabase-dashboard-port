@@ -9,14 +9,8 @@ import {
   LOGIN_PATH,
   WILDHACKS_CONFIG_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  TeamMatchingMode,
-} from "@/types";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
+import type { ActionResult, TeamMatchingMode } from "@/types";
 
 // Dev mode: sets results_released_dev (only admins see this; participants are unaffected)
 // Prod mode: sets results_released (participants see results)
@@ -33,10 +27,7 @@ export const setResultsReleased = async (
     if (typeof released !== "boolean")
       return { success: false, error: "Invalid value." };
 
-    const field =
-      mode === "prod"
-        ? "results_released"
-        : "results_released_dev";
+    const field = mode === "prod" ? "results_released" : "results_released_dev";
     const { data: updatedRows } = await supabaseAdmin
       .from(WILDHACKS_CONFIG_TABLE)
       .update({
@@ -53,9 +44,7 @@ export const setResultsReleased = async (
     return { success: true };
   } catch (error) {
     const msg =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     return { success: false, error: msg };
   }
 };

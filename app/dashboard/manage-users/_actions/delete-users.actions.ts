@@ -11,16 +11,10 @@ import {
 } from "@/constants";
 import { chunkList } from "@/lib";
 import { isAuthUserIdFormat } from "@/lib/auth-user.lib";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
 import type { ActionResult, User } from "@/types";
 
-import {
-  getResumeStoragePaths,
-  removeResumeFiles,
-} from "../../_lib/resume";
+import { getResumeStoragePaths, removeResumeFiles } from "../../_lib/resume";
 
 export type DeleteUsersResult = ActionResult;
 
@@ -61,20 +55,11 @@ export const deleteUsers = async (
       // Pre-created rows (keyed by email before first login) have no auth user, so skip ids that
       // are not auth user ids and ignore "user not found" errors.
       const authResults = await Promise.allSettled(
-        ids
-          .filter(isAuthUserIdFormat)
-          .map(async (userId) => {
-            const { error } =
-              await supabaseAdmin.auth.admin.deleteUser(
-                userId
-              );
-            if (
-              error &&
-              error.status !== 404 &&
-              error.code !== "user_not_found"
-            )
-              throw error;
-          })
+        ids.filter(isAuthUserIdFormat).map(async (userId) => {
+          const { error } = await supabaseAdmin.auth.admin.deleteUser(userId);
+          if (error && error.status !== 404 && error.code !== "user_not_found")
+            throw error;
+        })
       );
       failedAuthDeletes += authResults.filter(
         (result) => result.status === "rejected"
@@ -92,13 +77,10 @@ export const deleteUsers = async (
     return { success: true };
   } catch (error) {
     const detailedError =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     console.error("Delete users error:", detailedError);
 
-    const isProduction =
-      process.env.APP_ENV === "production";
+    const isProduction = process.env.APP_ENV === "production";
     const errorMessage = isProduction
       ? "An unknown error occurred. Please try again."
       : detailedError;

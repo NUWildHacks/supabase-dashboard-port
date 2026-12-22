@@ -9,14 +9,8 @@ import {
   TEAM_MATCHING_RUNS_TABLE_PROD,
   WILDHACKS_CONFIG_TABLE,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  requireRole,
-} from "@/lib/server";
-import type {
-  ActionResult,
-  TeamMatchingMode,
-} from "@/types";
+import { getAuthenticatedUser, requireRole } from "@/lib/server";
+import type { ActionResult, TeamMatchingMode } from "@/types";
 
 export const toggleTopRun = async (
   runId: string,
@@ -37,14 +31,11 @@ export const toggleTopRun = async (
       .maybeSingle()
       .throwOnError();
     const released =
-      mode === "prod"
-        ? config?.results_released
-        : config?.results_released_dev;
+      mode === "prod" ? config?.results_released : config?.results_released_dev;
     if (released)
       return {
         success: false,
-        error:
-          "Unrelease the results before changing top choices.",
+        error: "Unrelease the results before changing top choices.",
       };
 
     const table =
@@ -63,9 +54,7 @@ export const toggleTopRun = async (
     return { success: true };
   } catch (error) {
     const msg =
-      error instanceof Error
-        ? error.message
-        : "An unknown error occurred";
+      error instanceof Error ? error.message : "An unknown error occurred";
     return { success: false, error: msg };
   }
 };

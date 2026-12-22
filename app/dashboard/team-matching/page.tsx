@@ -6,18 +6,11 @@ import {
   DASHBOARD_TEAM_MATCHING_PATH,
   LOGIN_PATH,
 } from "@/constants";
-import {
-  getAuthenticatedUser,
-  getConfig,
-} from "@/lib/server";
+import { getAuthenticatedUser, getConfig } from "@/lib/server";
 import type { TeamMatchingMode } from "@/types";
 
 import { TeamMatchingAdmin } from "./_components/team-matching-admin";
-import {
-  getIntakeEntries,
-  getRuns,
-  getSettings,
-} from "./_lib/lib";
+import { getIntakeEntries, getRuns, getSettings } from "./_lib/lib";
 
 const TeamMatchingPage = async () => {
   const redirectPath = `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_TEAM_MATCHING_PATH)}`;
@@ -25,8 +18,7 @@ const TeamMatchingPage = async () => {
   if (role !== ADMIN) redirect(DASHBOARD_PATH);
 
   const config = await getConfig();
-  const mode: TeamMatchingMode =
-    config.team_matching_mode ?? "dev";
+  const mode: TeamMatchingMode = config.team_matching_mode ?? "dev";
 
   const [runs, settings, entries] = await Promise.all([
     getRuns(mode),

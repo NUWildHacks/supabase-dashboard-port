@@ -2,12 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type TocItem = {
   id: string;
@@ -26,15 +21,10 @@ const isScrollableElement = (element: HTMLElement) => {
     styles.overflowY === "auto" ||
     styles.overflowY === "scroll" ||
     styles.overflowY === "overlay";
-  return (
-    canScroll &&
-    element.scrollHeight > element.clientHeight + 1
-  );
+  return canScroll && element.scrollHeight > element.clientHeight + 1;
 };
 
-const getScrollableAncestor = (
-  element: HTMLElement
-): HTMLElement | null => {
+const getScrollableAncestor = (element: HTMLElement): HTMLElement | null => {
   let current: HTMLElement | null = element.parentElement;
 
   while (current) {
@@ -63,9 +53,7 @@ const GuideOnThisPage = () => {
 
   const stopAnimation = useCallback(() => {
     if (animationFrameRef.current !== null) {
-      window.cancelAnimationFrame(
-        animationFrameRef.current
-      );
+      window.cancelAnimationFrame(animationFrameRef.current);
       animationFrameRef.current = null;
     }
   }, []);
@@ -88,24 +76,19 @@ const GuideOnThisPage = () => {
 
       const step = (timestamp: number) => {
         const elapsed = timestamp - startedAt;
-        const progress = Math.min(
-          elapsed / SCROLL_DURATION_MS,
-          1
-        );
+        const progress = Math.min(elapsed / SCROLL_DURATION_MS, 1);
         const eased = easeInOutCubic(progress);
 
         setPosition(origin + delta * eased);
 
         if (progress < 1) {
-          animationFrameRef.current =
-            window.requestAnimationFrame(step);
+          animationFrameRef.current = window.requestAnimationFrame(step);
         } else {
           animationFrameRef.current = null;
         }
       };
 
-      animationFrameRef.current =
-        window.requestAnimationFrame(step);
+      animationFrameRef.current = window.requestAnimationFrame(step);
     },
     [stopAnimation]
   );
@@ -139,8 +122,7 @@ const GuideOnThisPage = () => {
       const scrollContainer = getScrollableAncestor(target);
       if (scrollContainer) {
         const offset = 14;
-        const containerRect =
-          scrollContainer.getBoundingClientRect();
+        const containerRect = scrollContainer.getBoundingClientRect();
         const targetRect = target.getBoundingClientRect();
         const destination = Math.max(
           0,
@@ -160,17 +142,11 @@ const GuideOnThisPage = () => {
       }
 
       const topbarHeight =
-        (
-          document.querySelector(
-            ".guide-topbar"
-          ) as HTMLElement | null
-        )?.offsetHeight ?? 0;
+        (document.querySelector(".guide-topbar") as HTMLElement | null)
+          ?.offsetHeight ?? 0;
       const destination = Math.max(
         0,
-        window.scrollY +
-          target.getBoundingClientRect().top -
-          topbarHeight -
-          12
+        window.scrollY + target.getBoundingClientRect().top - topbarHeight - 12
       );
 
       animateScrollPosition(
@@ -183,9 +159,7 @@ const GuideOnThisPage = () => {
   );
 
   useEffect(() => {
-    const article = document.getElementById(
-      "guide-content-article"
-    );
+    const article = document.getElementById("guide-content-article");
     if (!article) {
       return;
     }
@@ -202,10 +176,7 @@ const GuideOnThisPage = () => {
           return null;
         }
 
-        const baseId =
-          heading.id ||
-          slugify(text) ||
-          `section-${index + 1}`;
+        const baseId = heading.id || slugify(text) || `section-${index + 1}`;
         const seen = (seenIds.get(baseId) ?? 0) + 1;
         seenIds.set(baseId, seen);
         const id = seen > 1 ? `${baseId}-${seen}` : baseId;
@@ -252,9 +223,7 @@ const GuideOnThisPage = () => {
             <a
               href={`#${item.id}`}
               className="guide-toc-link"
-              onClick={(event) =>
-                onTocClick(event, item.id)
-              }
+              onClick={(event) => onTocClick(event, item.id)}
             >
               {item.title}
             </a>

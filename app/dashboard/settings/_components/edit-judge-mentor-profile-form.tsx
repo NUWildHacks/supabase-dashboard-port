@@ -5,11 +5,7 @@ import { Controller } from "react-hook-form";
 
 import { useEditJudgeMentorProfileForm } from "@/app/dashboard/settings/_hooks";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   FieldGroup,
   FieldSet,
@@ -37,10 +33,7 @@ import {
 } from "@/components/ui/select";
 import { DIETARY_RESTRICTIONS } from "@/constants";
 import { MODALITIES } from "@/constants/user.constants";
-import type {
-  JudgeUser,
-  JudgeAndMentorUser,
-} from "@/types";
+import type { JudgeUser, JudgeAndMentorUser } from "@/types";
 
 type EditJudgeMentorProfileFormProps = {
   user: JudgeUser | JudgeAndMentorUser;
@@ -61,10 +54,7 @@ const EditJudgeMentorProfileForm = ({
   return (
     <Card className="shadow-sm">
       <CardContent>
-        <form
-          id="edit-profile-form"
-          onSubmit={handleSubmit(onSubmit)}
-        >
+        <form id="edit-profile-form" onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup>
             <FieldSet disabled={isSubmitting}>
               <FieldGroup>
@@ -73,9 +63,7 @@ const EditJudgeMentorProfileForm = ({
                     name="first_name"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -103,9 +91,7 @@ const EditJudgeMentorProfileForm = ({
                     name="last_name"
                     control={control}
                     render={({ field, fieldState }) => (
-                      <Field
-                        data-invalid={fieldState.invalid}
-                      >
+                      <Field data-invalid={fieldState.invalid}>
                         <FieldLabel
                           htmlFor={field.name}
                           className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -137,11 +123,7 @@ const EditJudgeMentorProfileForm = ({
                   >
                     Email
                   </FieldLabel>
-                  <Input
-                    id="email"
-                    value={user.email}
-                    disabled
-                  />
+                  <Input id="email" value={user.email} disabled />
                 </Field>
 
                 <Field>
@@ -151,11 +133,7 @@ const EditJudgeMentorProfileForm = ({
                   >
                     Role
                   </FieldLabel>
-                  <Input
-                    id="role"
-                    value={user.role}
-                    disabled
-                  />
+                  <Input id="role" value={user.role} disabled />
                 </Field>
 
                 <FieldSeparator />
@@ -164,9 +142,7 @@ const EditJudgeMentorProfileForm = ({
                   name="affiliated_company"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -198,9 +174,7 @@ const EditJudgeMentorProfileForm = ({
                   name="modality"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -219,16 +193,11 @@ const EditJudgeMentorProfileForm = ({
                           <SelectValue placeholder="Select your modality" />
                         </SelectTrigger>
                         <SelectContent>
-                          {MODALITIES.map(
-                            (modality: string) => (
-                              <SelectItem
-                                key={modality}
-                                value={modality}
-                              >
-                                {modality}
-                              </SelectItem>
-                            )
-                          )}
+                          {MODALITIES.map((modality: string) => (
+                            <SelectItem key={modality} value={modality}>
+                              {modality}
+                            </SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       {fieldState.invalid && (
@@ -248,12 +217,9 @@ const EditJudgeMentorProfileForm = ({
               control={control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>
-                    Other Modality
-                  </FieldLabel>
+                  <FieldLabel htmlFor={field.name}>Other Modality</FieldLabel>
                   <FieldDescription className="w-full text-start">
-                    If you selected &quot;Other&quot;,
-                    please specify below
+                    If you selected &quot;Other&quot;, please specify below
                   </FieldDescription>
                   <Input
                     {...field}
@@ -280,9 +246,7 @@ const EditJudgeMentorProfileForm = ({
                   name="dietary_restrictions"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel
                         htmlFor={field.name}
                         className="after:content-['*'] after:ml-0.5 after:text-red-500"
@@ -302,18 +266,14 @@ const EditJudgeMentorProfileForm = ({
                         </MultiSelectTrigger>
                         <MultiSelectContent>
                           <MultiSelectGroup>
-                            {DIETARY_RESTRICTIONS.map(
-                              (dietary_restriction) => (
-                                <MultiSelectItem
-                                  key={dietary_restriction}
-                                  value={
-                                    dietary_restriction
-                                  }
-                                >
-                                  {dietary_restriction}
-                                </MultiSelectItem>
-                              )
-                            )}
+                            {DIETARY_RESTRICTIONS.map((dietary_restriction) => (
+                              <MultiSelectItem
+                                key={dietary_restriction}
+                                value={dietary_restriction}
+                              >
+                                {dietary_restriction}
+                              </MultiSelectItem>
+                            ))}
                           </MultiSelectGroup>
                         </MultiSelectContent>
                       </MultiSelect>
@@ -331,15 +291,12 @@ const EditJudgeMentorProfileForm = ({
                   name="other_dietary_restrictions"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                    >
+                    <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor={field.name}>
                         Other Dietary Restrictions
                       </FieldLabel>
                       <FieldDescription className="w-full text-start">
-                        If you selected &quot;Other&quot;,
-                        please specify below
+                        If you selected &quot;Other&quot;, please specify below
                       </FieldDescription>
                       <Input
                         {...field}
@@ -363,10 +320,7 @@ const EditJudgeMentorProfileForm = ({
         </form>
       </CardContent>
       <CardFooter>
-        <Field
-          orientation="horizontal"
-          className="flex-row-reverse"
-        >
+        <Field orientation="horizontal" className="flex-row-reverse">
           <Button
             type="submit"
             form="edit-profile-form"

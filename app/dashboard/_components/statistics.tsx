@@ -86,18 +86,11 @@ const Statistics = ({
     [participants, waitlisted, judges, mentors, admins]
   );
 
-  const [activeName, setActiveName] = React.useState(
-    pieData[0].name
-  );
+  const [activeName, setActiveName] = React.useState(pieData[0].name);
 
-  const activeIndex = pieData.findIndex(
-    (item) => item.name === activeName
-  );
+  const activeIndex = pieData.findIndex((item) => item.name === activeName);
 
-  const activeShape = ({
-    outerRadius = 0,
-    ...props
-  }: PieSectorDataItem) => (
+  const activeShape = ({ outerRadius = 0, ...props }: PieSectorDataItem) => (
     <g>
       <Sector {...props} outerRadius={outerRadius + 10} />
       <Sector
@@ -118,10 +111,7 @@ const Statistics = ({
             User breakdown and project progress.
           </CardDescription>
         </div>
-        <Select
-          value={activeName}
-          onValueChange={setActiveName}
-        >
+        <Select value={activeName} onValueChange={setActiveName}>
           <SelectTrigger
             className="ml-auto h-7 w-[130px] rounded-lg pl-2.5"
             aria-label="Select a role"
@@ -130,10 +120,7 @@ const Statistics = ({
           </SelectTrigger>
           <SelectContent align="end" className="rounded-xl">
             {pieData.map(({ name }) => {
-              const config =
-                chartConfig[
-                  name as keyof typeof chartConfig
-                ];
+              const config = chartConfig[name as keyof typeof chartConfig];
               if (!config) return null;
               return (
                 <SelectItem
@@ -178,11 +165,7 @@ const Statistics = ({
             >
               <Label
                 content={({ viewBox }) => {
-                  if (
-                    viewBox &&
-                    "cx" in viewBox &&
-                    "cy" in viewBox
-                  ) {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
                     return (
                       <text
                         x={viewBox.cx}
@@ -195,9 +178,7 @@ const Statistics = ({
                           y={viewBox.cy}
                           className="fill-foreground text-3xl font-bold"
                         >
-                          {pieData[
-                            activeIndex
-                          ].value.toLocaleString()}
+                          {pieData[activeIndex].value.toLocaleString()}
                         </tspan>
                         <tspan
                           x={viewBox.cx}
@@ -205,9 +186,8 @@ const Statistics = ({
                           className="fill-muted-foreground"
                         >
                           {
-                            chartConfig[
-                              activeName as keyof typeof chartConfig
-                            ].label
+                            chartConfig[activeName as keyof typeof chartConfig]
+                              .label
                           }
                         </tspan>
                       </text>
@@ -221,17 +201,11 @@ const Statistics = ({
       </CardContent>
       <div className="grid grid-cols-2 gap-3 px-6 pb-6 pt-4">
         <div className="flex flex-col items-center justify-center rounded-lg bg-muted/50 p-4 text-center">
-          <span className="text-3xl font-bold">
-            {projects}
-          </span>
-          <span className="mt-1 text-xs text-muted-foreground">
-            Projects
-          </span>
+          <span className="text-3xl font-bold">{projects}</span>
+          <span className="mt-1 text-xs text-muted-foreground">Projects</span>
         </div>
         <div className="flex flex-col items-center justify-center rounded-lg bg-muted/50 p-4 text-center">
-          <span className="text-3xl font-bold">
-            {submissions}
-          </span>
+          <span className="text-3xl font-bold">{submissions}</span>
           <span className="mt-1 text-xs text-muted-foreground">
             Submissions
           </span>

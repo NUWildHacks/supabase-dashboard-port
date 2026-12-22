@@ -38,9 +38,7 @@ const assertAdmin = async () => {
     `${LOGIN_PATH}?redirect=${encodeURIComponent(DASHBOARD_TEAM_MATCHING_PATH)}`
   );
   if (user.role !== ADMIN) {
-    throw new Error(
-      "You are not authorized to view team matching data"
-    );
+    throw new Error("You are not authorized to view team matching data");
   }
 };
 
@@ -59,15 +57,9 @@ type UserNameRow = {
 // Keep each `.in()` filter short enough for the request URL.
 const USER_LOOKUP_CHUNK_SIZE = 200;
 
-const getUsersByIds = async (
-  ids: string[]
-): Promise<UserNameRow[]> => {
+const getUsersByIds = async (ids: string[]): Promise<UserNameRow[]> => {
   const rows: UserNameRow[] = [];
-  for (
-    let i = 0;
-    i < ids.length;
-    i += USER_LOOKUP_CHUNK_SIZE
-  ) {
+  for (let i = 0; i < ids.length; i += USER_LOOKUP_CHUNK_SIZE) {
     const { data } = await supabaseAdmin
       .from(USERS_TABLE)
       .select("id, first_name, last_name, gender")
@@ -79,9 +71,7 @@ const getUsersByIds = async (
 };
 
 const toDisplayName = (row: UserNameRow | undefined) =>
-  row
-    ? `${row.first_name ?? ""} ${row.last_name ?? ""}`.trim()
-    : "Unknown";
+  row ? `${row.first_name ?? ""} ${row.last_name ?? ""}`.trim() : "Unknown";
 
 export const getIntakeEntries = async (
   mode: TeamMatchingMode = "dev"
@@ -101,31 +91,19 @@ export const getIntakeEntries = async (
   );
 
   // Collect intake user IDs and all required teammate IDs, then look up their names in one pass
-  const userIds = intakes.map(
-    (row) => row.user_id as string
-  );
+  const userIds = intakes.map((row) => row.user_id as string);
   const allRequiredIds = intakes.flatMap(
     (row) => (row.required_teammates ?? []) as string[]
   );
-  const lookupIds = [
-    ...new Set([...userIds, ...allRequiredIds]),
-  ];
+  const lookupIds = [...new Set([...userIds, ...allRequiredIds])];
   const userRows = await getUsersByIds(lookupIds);
-  const userMap = new Map(
-    userRows.map((row) => [row.id, row])
-  );
+  const userMap = new Map(userRows.map((row) => [row.id, row]));
 
   const nameMap = new Map(
-    lookupIds.map((id) => [
-      id,
-      toDisplayName(userMap.get(id)),
-    ])
+    lookupIds.map((id) => [id, toDisplayName(userMap.get(id))])
   );
   const genderMap = new Map(
-    userIds.map((id) => [
-      id,
-      userMap.get(id)?.gender ?? undefined,
-    ])
+    userIds.map((id) => [id, userMap.get(id)?.gender ?? undefined])
   );
 
   // Intake rows are kept when a user is deleted, so skip rows whose user no longer exists.
@@ -133,8 +111,7 @@ export const getIntakeEntries = async (
     .filter((d) => userMap.has(d.user_id as string))
     .map((d) => {
       const userId = d.user_id as string;
-      const requiredTeammates: string[] =
-        d.required_teammates ?? [];
+      const requiredTeammates: string[] = d.required_teammates ?? [];
       return {
         user_id: userId,
         name: nameMap.get(userId) ?? "Unknown",
@@ -149,8 +126,7 @@ export const getIntakeEntries = async (
         ),
         additional_notes: d.additional_notes ?? "",
         gender: genderMap.get(userId),
-        gender_preference:
-          d.gender_preference ?? "no_preference",
+        gender_preference: d.gender_preference ?? "no_preference",
         where_staying: d.where_staying ?? "unsure",
         submitted_at: d.created_at ?? 0,
       };
@@ -162,9 +138,7 @@ export const getRuns = async (
 ): Promise<TeamMatchingRun[]> => {
   await assertAdmin();
   const table =
-    mode === "prod"
-      ? TEAM_MATCHING_RUNS_TABLE_PROD
-      : TEAM_MATCHING_RUNS_TABLE;
+    mode === "prod" ? TEAM_MATCHING_RUNS_TABLE_PROD : TEAM_MATCHING_RUNS_TABLE;
   const { data } = await supabaseAdmin
     .from(table)
     .select()
@@ -191,9 +165,7 @@ export const getRunTeams = async (
       .range(from, to)
       .throwOnError()
   );
-  return fromRows<MatchedTeam>(data).sort(
-    (a, b) => b.score - a.score
-  );
+  return fromRows<MatchedTeam>(data).sort((a, b) => b.score - a.score);
 };
 
 export const getRunFormations = async (
@@ -233,21 +205,20 @@ export const getResultsReleased = async (
     : (data?.results_released_dev ?? false);
 };
 
-export const getSettings =
-  async (): Promise<TeamMatchingSettings> => {
-    await assertAdmin();
-    const { data } = await supabaseAdmin
-      .from(TEAM_MATCHING_SETTINGS_TABLE)
-      .select()
-      .eq("id", "team_matching_settings")
-      .maybeSingle()
-      .throwOnError();
-    if (!data) return DEFAULT_TEAM_MATCHING_SETTINGS;
+export const getSettings = async (): Promise<TeamMatchingSettings> => {
+  await assertAdmin();
+  const { data } = await supabaseAdmin
+    .from(TEAM_MATCHING_SETTINGS_TABLE)
+    .select()
+    .eq("id", "team_matching_settings")
+    .maybeSingle()
+    .throwOnError();
+  if (!data) return DEFAULT_TEAM_MATCHING_SETTINGS;
 
-    const settings: Record<string, unknown> = { ...data };
-    delete settings.id;
-    return {
-      ...DEFAULT_TEAM_MATCHING_SETTINGS,
-      ...fromRow<Partial<TeamMatchingSettings>>(settings),
-    };
+  const settings: Record<string, unknown> = { ...data };
+  delete settings.id;
+  return {
+    ...DEFAULT_TEAM_MATCHING_SETTINGS,
+    ...fromRow<Partial<TeamMatchingSettings>>(settings),
   };
+};

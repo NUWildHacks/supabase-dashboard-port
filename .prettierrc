@@ -1,6 +1,6 @@
 {
   "singleQuote": false,
-  "printWidth": 60,
+  "printWidth": 80,
   "proseWrap": "always",
   "trailingComma": "es5",
   "tabWidth": 2,

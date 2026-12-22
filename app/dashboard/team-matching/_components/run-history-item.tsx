@@ -17,10 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib";
-import type {
-  TeamMatchingMode,
-  TeamMatchingRun,
-} from "@/types";
+import type { TeamMatchingMode, TeamMatchingRun } from "@/types";
 
 import { deleteRun } from "../_actions/delete-run.actions";
 import { renameRun } from "../_actions/rename-run.actions";
@@ -32,10 +29,7 @@ type RunHistoryItemProps = {
   isSelected?: boolean;
   onSelect?: () => void;
   onDeleted: (runId: string) => void;
-  onUpdated: (
-    runId: string,
-    patch: Partial<TeamMatchingRun>
-  ) => void;
+  onUpdated: (runId: string, patch: Partial<TeamMatchingRun>) => void;
   resultsReleased?: boolean;
   atTopLimit?: boolean;
   duplicateRunNames?: string[];
@@ -57,9 +51,7 @@ export const RunHistoryItem = ({
   const [showWarnings, setShowWarnings] = useState(false);
 
   const [editing, setEditing] = useState(false);
-  const [nameInput, setNameInput] = useState(
-    run.name ?? ""
-  );
+  const [nameInput, setNameInput] = useState(run.name ?? "");
   const [savingName, setSavingName] = useState(false);
 
   const handleDelete = async () => {
@@ -83,11 +75,7 @@ export const RunHistoryItem = ({
     setTogglingTop(false);
     if (result.success) {
       onUpdated(run.id, { is_top: next });
-      toast.success(
-        next
-          ? "Marked as top choice"
-          : "Removed from top choice"
-      );
+      toast.success(next ? "Marked as top choice" : "Removed from top choice");
     } else {
       toast.error("Failed to update", {
         description: result.error,
@@ -116,18 +104,14 @@ export const RunHistoryItem = ({
   };
 
   const warningCount = run.warnings?.length ?? 0;
-  const displayName =
-    run.name ||
-    new Date(run.run_at).toLocaleString("en-US");
+  const displayName = run.name || new Date(run.run_at).toLocaleString("en-US");
 
   return (
     <div
       className={cn(
         "flex flex-col rounded-lg border transition-colors",
         isSelected && "border-primary bg-accent/30",
-        onSelect &&
-          !isSelected &&
-          "cursor-pointer hover:bg-accent/20"
+        onSelect && !isSelected && "cursor-pointer hover:bg-accent/20"
       )}
     >
       <div
@@ -138,8 +122,7 @@ export const RunHistoryItem = ({
         onKeyDown={
           onSelect
             ? (e) => {
-                if (e.key === "Enter" || e.key === " ")
-                  onSelect();
+                if (e.key === "Enter" || e.key === " ") onSelect();
               }
             : undefined
         }
@@ -152,13 +135,10 @@ export const RunHistoryItem = ({
                 <Input
                   className="h-6 text-sm py-0 px-2 w-40"
                   value={nameInput}
-                  onChange={(e) =>
-                    setNameInput(e.target.value)
-                  }
+                  onChange={(e) => setNameInput(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleSaveName();
-                    if (e.key === "Escape")
-                      handleCancelEdit();
+                    if (e.key === "Escape") handleCancelEdit();
                   }}
                 />
                 <button
@@ -207,11 +187,7 @@ export const RunHistoryItem = ({
           {/* Meta row */}
           <div className="flex items-center gap-2 flex-wrap">
             <Badge
-              variant={
-                run.status === "published"
-                  ? "default"
-                  : "secondary"
-              }
+              variant={run.status === "published" ? "default" : "secondary"}
               className="capitalize"
             >
               {run.status}
@@ -254,17 +230,15 @@ export const RunHistoryItem = ({
             )}
             {run.name && (
               <span className="text-xs text-muted-foreground">
-                {new Date(run.run_at).toLocaleString(
-                  "en-US"
-                )}
+                {new Date(run.run_at).toLocaleString("en-US")}
               </span>
             )}
           </div>
 
           <p className="text-sm text-muted-foreground">
             {run.stats.total_teams} teams &middot;{" "}
-            {run.stats.total_participants} participants
-            &middot; {run.stats.unmatched_count} unmatched
+            {run.stats.total_participants} participants &middot;{" "}
+            {run.stats.unmatched_count} unmatched
           </p>
         </div>
 
@@ -295,12 +269,7 @@ export const RunHistoryItem = ({
             {togglingTop ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
-              <Star
-                className={cn(
-                  "size-4",
-                  run.is_top && "fill-current"
-                )}
-              />
+              <Star className={cn("size-4", run.is_top && "fill-current")} />
             )}
             {run.is_top ? "Top Choice" : "Mark Top Choice"}
           </Button>
@@ -311,20 +280,10 @@ export const RunHistoryItem = ({
               e.stopPropagation();
               handleDelete();
             }}
-            disabled={
-              togglingTop || deleting || resultsReleased
-            }
-            title={
-              resultsReleased
-                ? "Unrelease results to delete"
-                : undefined
-            }
+            disabled={togglingTop || deleting || resultsReleased}
+            title={resultsReleased ? "Unrelease results to delete" : undefined}
           >
-            {deleting ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              "Delete"
-            )}
+            {deleting ? <Loader2 className="size-4 animate-spin" /> : "Delete"}
           </Button>
         </div>
       </div>

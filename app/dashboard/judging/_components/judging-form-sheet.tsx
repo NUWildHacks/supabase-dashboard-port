@@ -59,8 +59,7 @@ const JudgingFormSheet = ({
   } = selectedJudgingAssignmentWithProject;
 
   const isPastRound1Deadline =
-    judging_round === ROUND_1 &&
-    new Date().getTime() > ROUND_1_DEADLINE;
+    judging_round === ROUND_1 && new Date().getTime() > ROUND_1_DEADLINE;
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -79,10 +78,7 @@ const JudgingFormSheet = ({
               )}
               {room_id && (
                 <span className="flex items-center gap-1 text-xs font-medium text-nowrap">
-                  <MapPin
-                    className="size-3 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <MapPin className="size-3 shrink-0" aria-hidden="true" />
                   {room_id}
                 </span>
               )}
@@ -104,19 +100,12 @@ const JudgingFormSheet = ({
           className="flex-1 overflow-y-auto px-4"
         >
           <FieldGroup>
-            <FieldSet
-              disabled={
-                isSubmitting || isPastRound1Deadline
-              }
-            >
+            <FieldSet disabled={isSubmitting || isPastRound1Deadline}>
               <Controller
                 name="technical_complexity"
                 control={control}
                 render={({ field, fieldState }) => (
-                  <Field
-                    data-invalid={fieldState.invalid}
-                    className="w-auto"
-                  >
+                  <Field data-invalid={fieldState.invalid} className="w-auto">
                     <FieldLabel
                       htmlFor={field.name}
                       className="after:content-['*'] after:ml-0.5 after:text-red-500 text-nowrap"
@@ -124,9 +113,8 @@ const JudgingFormSheet = ({
                       Technical Complexity
                     </FieldLabel>
                     <FieldDescription>
-                      Measures technical impressiveness:
-                      frameworks, APIs, algorithms, and
-                      functioning code with a working demo.
+                      Measures technical impressiveness: frameworks, APIs,
+                      algorithms, and functioning code with a working demo.
                     </FieldDescription>
                     <Rating
                       fieldName={field.name}
@@ -147,10 +135,7 @@ const JudgingFormSheet = ({
                 name="usefulness"
                 control={control}
                 render={({ field, fieldState }) => (
-                  <Field
-                    data-invalid={fieldState.invalid}
-                    className="w-auto"
-                  >
+                  <Field data-invalid={fieldState.invalid} className="w-auto">
                     <FieldLabel
                       htmlFor={field.name}
                       className="after:content-['*'] after:ml-0.5 after:text-red-500 text-nowrap"
@@ -158,8 +143,8 @@ const JudgingFormSheet = ({
                       Usefulness
                     </FieldLabel>
                     <FieldDescription>
-                      Measures potential for everyday use.
-                      Should be intuitive and easy to use.
+                      Measures potential for everyday use. Should be intuitive
+                      and easy to use.
                     </FieldDescription>
                     <Rating
                       fieldName={field.name}
@@ -180,10 +165,7 @@ const JudgingFormSheet = ({
                 name="originality"
                 control={control}
                 render={({ field, fieldState }) => (
-                  <Field
-                    data-invalid={fieldState.invalid}
-                    className="w-auto"
-                  >
+                  <Field data-invalid={fieldState.invalid} className="w-auto">
                     <FieldLabel
                       htmlFor={field.name}
                       className="after:content-['*'] after:ml-0.5 after:text-red-500 text-nowrap"
@@ -191,9 +173,8 @@ const JudgingFormSheet = ({
                       Originality
                     </FieldLabel>
                     <FieldDescription>
-                      Measures uniqueness and novelty, from
-                      new spins on existing ideas to
-                      completely original concepts.
+                      Measures uniqueness and novelty, from new spins on
+                      existing ideas to completely original concepts.
                     </FieldDescription>
                     <Rating
                       fieldName={field.name}
@@ -214,10 +195,7 @@ const JudgingFormSheet = ({
                 name="design"
                 control={control}
                 render={({ field, fieldState }) => (
-                  <Field
-                    data-invalid={fieldState.invalid}
-                    className="w-auto"
-                  >
+                  <Field data-invalid={fieldState.invalid} className="w-auto">
                     <FieldLabel
                       htmlFor={field.name}
                       className="after:content-['*'] after:ml-0.5 after:text-red-500 text-nowrap"
@@ -225,8 +203,8 @@ const JudgingFormSheet = ({
                       Design
                     </FieldLabel>
                     <FieldDescription>
-                      Measures how polished and professional
-                      the project looks and functions.
+                      Measures how polished and professional the project looks
+                      and functions.
                     </FieldDescription>
                     <Rating
                       fieldName={field.name}
@@ -247,10 +225,7 @@ const JudgingFormSheet = ({
                 name="presentation"
                 control={control}
                 render={({ field, fieldState }) => (
-                  <Field
-                    data-invalid={fieldState.invalid}
-                    className="w-auto"
-                  >
+                  <Field data-invalid={fieldState.invalid} className="w-auto">
                     <FieldLabel
                       htmlFor={field.name}
                       className="after:content-['*'] after:ml-0.5 after:text-red-500 text-nowrap"
@@ -258,9 +233,8 @@ const JudgingFormSheet = ({
                       Presentation
                     </FieldLabel>
                     <FieldDescription>
-                      Measures the demo video&apos;s clarity
-                      in explaining the problem statement
-                      and solution.
+                      Measures the demo video&apos;s clarity in explaining the
+                      problem statement and solution.
                     </FieldDescription>
                     <Rating
                       fieldName={field.name}
@@ -282,9 +256,7 @@ const JudgingFormSheet = ({
                 control={control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>
-                      Comments
-                    </FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Comments</FieldLabel>
                     <Textarea
                       {...field}
                       id={field.name}
@@ -307,22 +279,13 @@ const JudgingFormSheet = ({
         </form>
         <Separator />
         <SheetFooter>
-          <Field
-            orientation="horizontal"
-            className="flex-row-reverse"
-          >
+          <Field orientation="horizontal" className="flex-row-reverse">
             <Button
               type="submit"
               form="judging-form"
-              disabled={
-                isSubmitting || isPastRound1Deadline
-              }
+              disabled={isSubmitting || isPastRound1Deadline}
             >
-              {isSubmitting ? (
-                <Loader2 className="animate-spin" />
-              ) : (
-                "Submit"
-              )}
+              {isSubmitting ? <Loader2 className="animate-spin" /> : "Submit"}
             </Button>
             <SheetClose asChild>
               <Button variant="outline">Go back</Button>

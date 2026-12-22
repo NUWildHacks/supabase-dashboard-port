@@ -20,20 +20,14 @@ type OnboardingDialogProps = {
   onboarded: boolean;
 };
 
-const OnboardingDialog = ({
-  role,
-  onboarded,
-}: OnboardingDialogProps) => {
-  const [
-    isOnboardingDialogOpen,
-    setIsOnboardingDialogOpen,
-  ] = useState(!onboarded);
+const OnboardingDialog = ({ role, onboarded }: OnboardingDialogProps) => {
+  const [isOnboardingDialogOpen, setIsOnboardingDialogOpen] =
+    useState(!onboarded);
 
   const descriptionText =
     "project assignments will appear here once judging begins!";
 
-  const roleText =
-    role === JUDGE ? "Judge" : "Judge and Mentor";
+  const roleText = role === JUDGE ? "Judge" : "Judge and Mentor";
 
   return (
     <Dialog
@@ -44,21 +38,17 @@ const OnboardingDialog = ({
         <DialogHeader>
           <DialogTitle>Welcome!</DialogTitle>
           <DialogDescription>
-            You&apos;re now officially a {EVENT_NAME_YEAR}{" "}
-            {roleText}! Please take a moment to review your
-            personal details and modality under settings.
+            You&apos;re now officially a {EVENT_NAME_YEAR} {roleText}! Please
+            take a moment to review your personal details and modality under
+            settings.
             <br /> <br />
-            You can now close this dialog and explore the
-            dashboard -- {descriptionText}
+            You can now close this dialog and explore the dashboard --{" "}
+            {descriptionText}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <DialogClose asChild>
-            <Button
-              onClick={() =>
-                setIsOnboardingDialogOpen(false)
-              }
-            >
+            <Button onClick={() => setIsOnboardingDialogOpen(false)}>
               Close
             </Button>
           </DialogClose>

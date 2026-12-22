@@ -11,10 +11,7 @@ import {
 } from "@tanstack/react-table";
 import { useState } from "react";
 
-import {
-  UseConfirmDeleteDialogReturn,
-  UseItemDialogReturn,
-} from "@/hooks";
+import { UseConfirmDeleteDialogReturn, UseItemDialogReturn } from "@/hooks";
 
 import { getEventsColumns } from "../_lib";
 import type { Event } from "../types";
