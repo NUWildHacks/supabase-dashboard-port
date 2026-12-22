@@ -11,68 +11,144 @@ type SingleColumnRow = {
 
 const text = (content: string): InlineSegment[] => [{ content }];
 
-// TODO: update Saturday breakfast options
 export const saturdayBreakfastOptions: MealOptionRow[] = [
   {
-    option: text("Plain"),
+    option: text("Plain Bagel"),
   },
+
+  {
+    option: text("Everything Bagel"),
+  },
+
+  {
+    option: text("Sesame Seed Bagel"),
+  },
+
+  {
+    option: text("Cinnamon Raisin Bagel"),
+  },
+
+  {
+    option: text("Blueberry Bagel"),
+  },
+
+  {
+    option: text("Plain Shmear"),
+  },
+
   {
     option: text("Garden Veggie Shmear"),
   },
+
   {
     option: text("Strawberry Shmear"),
   },
+
   {
     option: text("To be Announced"),
     notes: text("Dairy Free Friendly"),
   },
 ];
 
-// TODO: update Saturday lunch options
 export const saturdayLunchOptions: MealOptionRow[] = [
-  { option: text("To be Announced") },
-  // { option: text("Carne Asada Burrito") },
-  // { option: text("Grilled Chicken Burrito") },
-  // { option: text("Fried Tofu Burrito") },
-  // {
-  //   option: text("Chicken Tinga Burrito"),
-  //   notes: text("Halal Friendly"),
-  // },
-  // {
-  //   option: text("Chicken Al Pastor Bowls"),
-  //   notes: text("Gluten Free Friendly"),
-  // },
-  // {
-  //   option: text("Tilapia Burrito"),
-  //   notes: text("Allergy Free Friendly"),
-  // },
+  {
+    option: text("Chicken Burritos"),
+  },
+
+  {
+    option: text("Steak Burritos"),
+    notes: text("One Has No Garlic/Onion"),
+  },
+
+  {
+    option: text("Meatless Burritos"),
+    notes: text("Vegetarian Friendly"),
+  },
+
+  {
+    option: text("Vegan Burritos"),
+    notes: text("Vegetarian, Vegan Friendly"),
+  },
 ];
 
 export const saturdayDinnerOptions: MealOptionRow[] = [
   {
     option: text("Pepperoni Pizza"),
   },
+
   {
     option: text("Sausage Pizza"),
   },
+
   {
     option: text("Cheese Pizza"),
     notes: text("Vegetarian, Halal, Kosher Friendly"),
   },
+
   {
     option: text("Veggie Pizza"),
     notes: text("Vegetarian, Halal, Kosher Friendly"),
   },
+
   {
     option: text("Veggie Pizza with No Cheese"),
     notes: text("Dairy Free Friendly"),
   },
+
   // {
   //   option: text("Garden Veggie Papa Bowl"),
   //   notes: text(
   //     "Option for no cheese and no Italian seasoning"
   //   ),
   // },
+];
+
+export const snackOptions: MealOptionRow[] = [
+  {
+    option: text("Frito-Lay Variety Bags"),
+  },
+
+  {
+    option: text("Nature Valley Granola Bars"),
+  },
+
+  {
+    option: text("Smartsweets"),
+  },
+
+  {
+    option: text("That's It Bars and Chomps"),
+  },
+];
+
+export const drinkOptions: MealOptionRow[] = [
+  {
+    option: text("Red Bull"),
+  },
+
+  {
+    option: text("Ghost Energy"),
+  },
+
+  {
+    option: text("Sparkling Ice"),
+  },
+
+  {
+    option: text("Electrolit"),
+  },
+
+  {
+    option: text("Metropolis Coffee"),
+  },
+
+  {
+    option: text("La Colombe Coffee"),
+  },
+
+  {
+    option: text("Javvy Coffee"),
+  },
 ];
 
 // export const midnightSnack: MealOptionRow[] = [

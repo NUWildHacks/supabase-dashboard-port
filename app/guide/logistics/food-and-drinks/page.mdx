@@ -5,6 +5,8 @@ import {
   saturdayBreakfastOptions,
   saturdayLunchOptions,
   saturdayDinnerOptions,
+  snackOptions,
+  drinkOptions
 } from "@/app/guide/_data/meal-options-data";
 
 # Meals, Snacks, and Drinks
@@ -27,8 +29,6 @@ See <a href="#meal-options">meal options</a> below for each distribution period.
     submission.
   </strong>
 </Callout>
-
-[//]: # (TODO: update meal options)
 
 ## Meal Options
 
@@ -98,6 +98,44 @@ See <a href="#meal-options">meal options</a> below for each distribution period.
 ## Snacks and Drinks
 
 {logistics.snacks.intro} Find the <a href={logistics.snacks.mapLink}>WildSnacks Station</a> on the map.
+
+<table className="guide-rich-table">
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Dietary Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {snackOptions.map((item, index) => (
+      <tr key={`snack-${index}`}>
+        <td data-label="Option">
+          <InlineSegments segments={item.option} />
+        </td>
+        <td data-label="Dietary Notes">{item.notes ? <InlineSegments segments={item.notes} /> : ""}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<table className="guide-rich-table">
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Dietary Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {drinkOptions.map((item, index) => (
+      <tr key={`drink-${index}`}>
+        <td data-label="Option">
+          <InlineSegments segments={item.option} />
+        </td>
+        <td data-label="Dietary Notes">{item.notes ? <InlineSegments segments={item.notes} /> : ""}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
 
 ## Additional Food and Drinks
 
