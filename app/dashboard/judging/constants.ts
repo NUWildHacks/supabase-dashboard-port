@@ -4,21 +4,13 @@ import {
   JudgingAssignment,
   JudgingForm,
   Project,
-  Track,
 } from "./types";
 
-export const PAST_TRACK = "Past" as const;
-export const PRESENT_TRACK = "Present" as const;
-export const FUTURE_TRACK = "Future" as const;
-export const TRACKS = [
-  PAST_TRACK,
-  PRESENT_TRACK,
-  FUTURE_TRACK,
-] as const;
+export const NO_TRACK = "None" as const;
+export const TRACKS = [NO_TRACK] as const;
 
 export const ROOMS = rooms;
 
-// TODO: double check round 1 judging deadline
 export const ROUND_1_DEADLINE = 1800152100000; // January 16, 2027 8:15 PM CT
 
 export const SUBMITTED_STATUS = "Submitted" as const;
@@ -32,12 +24,6 @@ export const SUBMISSION_STATUSES = [
 export const ROUND_1 = "Round 1" as const;
 export const ROUND_2 = "Round 2" as const;
 export const ROUNDS = [ROUND_1, ROUND_2] as const;
-
-export const TRACKS_MAP = {
-  [PAST_TRACK]: "Childhood Games",
-  [PRESENT_TRACK]: "Community",
-  [FUTURE_TRACK]: "Data Storytelling",
-} as const satisfies Record<Track, string>;
 
 export const JUDGING_FORM_FIELDS = {
   technical_complexity: "technical_complexity",

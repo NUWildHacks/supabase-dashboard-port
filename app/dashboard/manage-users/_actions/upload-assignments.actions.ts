@@ -18,7 +18,7 @@ import {
   judgingAssignmentsCsvArraySchema,
   type JudgingAssignmentsCsvArraySchema,
 } from "../_schemas";
-import { ROUNDS } from "../../judging/constants";
+import { ROUNDS, NO_TRACK } from "../../judging/constants";
 import {
   JudgingAssignment,
   JudgingRound,
@@ -91,7 +91,6 @@ export const uploadAssignments = async (
         judge_id,
         project_id,
         project_name,
-        track,
         devpost_url,
         room_id,
         order,
@@ -103,7 +102,7 @@ export const uploadAssignments = async (
         projects.push({
           id: project_id,
           name: project_name,
-          track,
+          track: NO_TRACK,
           devpost_url,
         } as Project);
       }

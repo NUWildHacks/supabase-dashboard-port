@@ -6,11 +6,7 @@ import {
   userIdSchema,
 } from "@/lib";
 
-import {
-  ROOMS,
-  ROUNDS,
-  TRACKS,
-} from "../../judging/constants";
+import { ROOMS, ROUNDS } from "../../judging/constants";
 
 const judgingAssignmentsCsvSchema = z.object({
   judge_id: userIdSchema,
@@ -21,7 +17,6 @@ const judgingAssignmentsCsvSchema = z.object({
   judge_last_name: plainTextSingleLineSchema
     .min(1, "Last name is required")
     .max(50, "Last name must be 50 characters or less"),
-  track: z.enum(TRACKS, { message: "Invalid track" }),
   project_id: plainTextSingleLineSchema
     .min(1, "Project ID is required")
     .max(100, "Project ID must be 100 characters or less"),

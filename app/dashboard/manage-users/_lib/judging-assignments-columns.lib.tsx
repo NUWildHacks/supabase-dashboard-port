@@ -52,17 +52,6 @@ export const getJudgingAssignmentsColumns =
         },
       },
       {
-        accessorKey: "project.track",
-        header: "Track",
-        cell: ({ row }) => {
-          return (
-            <Badge variant="secondary">
-              {row.original.project.track}
-            </Badge>
-          );
-        },
-      },
-      {
         accessorKey: "project.devpost_url",
         header: "Devpost URL",
         cell: ({ row }) => {

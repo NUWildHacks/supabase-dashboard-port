@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/item";
 
 import { UseJudgingFormSheetReturn } from "../_hooks";
-import { TRACKS_MAP } from "../constants";
 import type { JudgingAssignmentWithProject } from "../types";
 
 type AssignedProjectItemProps = Pick<
@@ -28,7 +27,7 @@ const AssignedProjectItem = ({
 }: AssignedProjectItemProps) => {
   const { project, judging_form, room_id } =
     judgingAssignmentWithProject;
-  const { name, track } = project;
+  const { name } = project;
 
   return (
     <Item
@@ -48,9 +47,6 @@ const AssignedProjectItem = ({
           <span className="truncate">{name}</span>
         </ItemTitle>
         <ItemDescription className="flex flex-row items-center gap-2">
-          <Badge variant="secondary">
-            {TRACKS_MAP[track]}
-          </Badge>
           {judging_form && (
             <Badge
               variant="outline"
