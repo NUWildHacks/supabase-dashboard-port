@@ -59,10 +59,11 @@ export const saturdayDinnerOptions: MealOptionRow[] = [
   },
   {
     option: text("Cheese Pizza"),
+    notes: text("Vegetarian, Halal, Kosher Friendly"),
   },
   {
     option: text("Veggie Pizza"),
-    notes: text("Vegetarian Friendly"),
+    notes: text("Vegetarian, Halal, Kosher Friendly"),
   },
   {
     option: text("Veggie Pizza with No Cheese"),
