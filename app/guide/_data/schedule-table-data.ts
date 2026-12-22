@@ -96,13 +96,12 @@ export type DayScheduleRow = {
 //   },
 // ];
 
-// TODO: update this section with actual locations
 export const saturdayScheduleRows: DayScheduleRow[] = [
   {
     time: "9:00 - 10:00 AM",
     event: [
       {
-        content: "Check-In",
+        content: "Breakfast and Check-In",
         href: "/guide/logistics/checking-in",
       },
     ],
@@ -110,7 +109,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
   },
 
   {
-    time: "9:30 - 10:00 AM",
+    time: "10:00 - 10:30 AM",
     event: [
       {
         content: "Opening Ceremony",
@@ -122,7 +121,7 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
   },
 
   {
-    time: "10:00 AM",
+    time: "10:30 AM",
     event: [
       {
         content: "Hacking Starts",
@@ -131,15 +130,15 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
     ],
   },
 
-  // {
-  //   time: "10:30 - 11:00 AM",
-  //   event: [
-  //     {
-  //       content: "Team Formation Event",
-  //     },
-  //   ],
-  //   location: "Tech L211",
-  // },
+  {
+    time: "10:30 - 11:00 AM",
+    event: [
+      {
+        content: "Team Formation Event",
+      },
+    ],
+    location: "Tech L211",
+  },
 
   {
     time: "12:30 PM",
@@ -177,7 +176,10 @@ export const saturdayScheduleRows: DayScheduleRow[] = [
         content: "Submissions",
         href: "/guide/project-guidelines/submission",
       },
-      { content: " Due and Hacking Ends", bold: true },
+      {
+        content: " Due and Hacking Ends",
+        bold: true,
+      },
     ],
     highlight: "deadline",
   },

@@ -112,25 +112,25 @@ export const scheduleEvents: CalendarEvent[] = [
   {
     title: "Opening Ceremony",
     description: `${EVENT_NAME_YEAR} Opening Ceremony`,
-    start: new Date("2027-01-16T09:30:00-06:00"),
-    end: new Date("2027-01-16T10:00:00-06:00"),
+    start: new Date("2027-01-16T10:00:00-06:00"),
+    end: new Date("2027-01-16T10:30:00-06:00"),
     location: "Tech L211",
   },
 
   {
     title: "Hacking Starts",
     description: "The hackathon officially begins!",
-    start: new Date("2027-01-16T10:00:00-06:00"),
-    end: new Date("2027-01-16T10:00:00-06:00"),
+    start: new Date("2027-01-16T10:30:00-06:00"),
+    end: new Date("2027-01-16T10:30:00-06:00"),
   },
 
   {
     title: "Team Formation Event",
     description:
       "Find teammates for your hackathon project",
-    start: new Date("2027-01-16T10:00:00-06:00"),
-    end: new Date("2027-01-16T10:20:00-06:00"),
-    location: "To be Announced",
+    start: new Date("2027-01-16T10:30:00-06:00"),
+    end: new Date("2027-01-16T11:00:00-06:00"),
+    location: "Tech L211",
   },
 
   {
