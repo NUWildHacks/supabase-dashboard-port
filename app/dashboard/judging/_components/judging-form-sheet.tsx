@@ -27,11 +27,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 
 import { UseJudgingFormSheetReturn } from "../_hooks";
-import {
-  ROUND_1,
-  ROUND_1_DEADLINE,
-  TRACKS_MAP,
-} from "../constants";
+import { ROUND_1, ROUND_1_DEADLINE } from "../constants";
 
 type JudgingFormSheetProps = Pick<
   UseJudgingFormSheetReturn,
@@ -56,7 +52,7 @@ const JudgingFormSheet = ({
   if (!selectedJudgingAssignmentWithProject) return null;
 
   const {
-    project: { name, track, devpost_url },
+    project: { name, devpost_url },
     judging_form,
     room_id,
     judging_round,
@@ -73,9 +69,6 @@ const JudgingFormSheet = ({
           <SheetTitle>{name}</SheetTitle>
           <SheetDescription asChild>
             <div className="flex flex-row items-center gap-2">
-              <Badge variant="secondary">
-                {TRACKS_MAP[track]}
-              </Badge>
               {judging_form && (
                 <Badge
                   variant="outline"
