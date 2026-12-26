@@ -1,4 +1,5 @@
 import prizes from "@/app/guide/_data/prizes.json";
+import { Callout } from "@/app/guide/_components/Callout";
 
 # Prizes
 
@@ -17,40 +18,24 @@ import prizes from "@/app/guide/_data/prizes.json";
     </tr>
   </thead>
   <tbody>
-    {prizes.grandPrizes.map((prize) => (
-      <tr key={prize.title}>
+    {prizes.grandPrizes.map((grandPrize) => (
+      <tr key={grandPrize.title}>
         <td data-label="Prize">
-          {prize.emoji} {prize.title}
+          {grandPrize.emoji} {grandPrize.title}
         </td>
-        <td data-label="Description">{prize.description}</td>
-        <td data-label="Award">{prize.award}</td>
+        <td data-label="Description">{grandPrize.description}</td>
+        <td data-label="Award">{grandPrize.award}</td>
       </tr>
     ))}
   </tbody>
 </table>
 
-## Track Prizes
+## Challenge Prizes
 
-<table className="guide-rich-table">
-  <thead>
-    <tr>
-      <th>Track</th>
-      <th>Award</th>
-    </tr>
-  </thead>
-  <tbody>
-    {prizes.trackPrizes.map((prize) => (
-      <tr key={prize.title}>
-        <td data-label="Track">
-          {prize.title}
-        </td>
-        <td data-label="Award">{prize.award}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
-
-## "Best Use of" Prizes
+<Callout type="info" emoji="⭐">
+  To get a chance to win these prizes, tag the tool on DevPost and judges will
+  pick winners during normal judging. Any team is eligible!
+</Callout>
 
 <table className="guide-rich-table">
   <thead>

@@ -1,7 +1,7 @@
 {
   "notices": {
     "info": "Prizes may be distributed in-person or shipped post-hackathon. Each member of each winning team will get the prize. Prizes will be distributed during closing ceremony.",
-    "warning": "A team may not win more than one prize total from the Grand Prizes and Track Prizes. They may win multiple prizes from Challenge Prizes, even in addition to a grand or track prize."
+    "warning": "A team may not win more than one prize total from the Grand Prizes. They may win multiple prizes from Challenge Prizes, even in addition to a grand prize."
   },
 
   "grandPrizes": [
@@ -33,6 +33,7 @@
       "award": "To be Announced",
       "emoji": "1️⃣"
     },
+
     {
       "title": "Track 2 - Buildkite",
       "award": "To be Announced",
@@ -46,54 +47,76 @@
       "award": "To be Announced",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Notability",
       "award": "Merchandise and a Year of Notability Pro",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Base44",
       "award": "To be Announced",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Clay",
       "award": "4000 Data Credits and 4000 Actions",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Firecrawl",
       "award": "One Month of Firecrawl Standard Plan",
       "emoji": " "
     },
+
     {
       "title": "Best Use of AssemblyAI",
       "award": "$500 in AssemblyAI Credits",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Backboard.io",
       "award": "$100 in Backboard Credits",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Typesense",
       "award": "To be Announced",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Fireflies.ai",
       "award": "To be Announced",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Mobbin",
       "award": "One Year of Mobbin Pro",
       "emoji": " "
     },
+
     {
       "title": "Best Use of Adaption",
       "award": "$1000 in Adaption credits, Builder Tier, Merchandise",
+      "emoji": " "
+    },
+
+    {
+      "title": "Best Use of Chainguard",
+      "award": "To be Announced",
+      "emoji": " "
+    },
+
+    {
+      "title": "Best Use of Tldraw",
+      "award": "To be Announced",
       "emoji": " "
     }
   ]
