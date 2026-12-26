@@ -27,20 +27,6 @@
     }
   ],
 
-  "trackPrizes": [
-    {
-      "title": "Track 1 - Rive",
-      "award": "To be Announced",
-      "emoji": "1️⃣"
-    },
-
-    {
-      "title": "Track 2 - Buildkite",
-      "award": "To be Announced",
-      "emoji": "2️⃣"
-    }
-  ],
-
   "bestUsePrizes": [
     {
       "title": "Best Use of Rive",
